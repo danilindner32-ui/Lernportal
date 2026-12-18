@@ -33,6 +33,40 @@ header .portal:hover{color:#bb451c;border-color:currentColor}
 header .portal:focus-visible{outline:3px solid #e76b36;outline-offset:3px}
 header .portal{margin-left:auto;margin-right:12px}
 @media(max-width:460px){header .portal{margin-right:6px;width:42px;padding:0;flex:none}header .portal span{display:none}header strong{gap:6px}header strong svg{flex:none;width:28px}}
+.learn10,.recap10{margin:20px 0;padding:19px 22px;background:white;border:1px solid #d5dfe6;border-radius:14px;min-width:0}
+.learn10 h3{margin:4px 0 10px;font:normal 1.55rem/1.2 Georgia,serif}
+.learn10 p,.recap10 p{margin:8px 0 12px;line-height:1.55}
+.learn10 p:last-child,.recap10 p:last-child{margin-bottom:0}
+.switch10,.math10{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.switch10 button,.back10{border:1px solid #cedae6;padding:8px 13px;color:#23486c}
+.switch10 button[aria-pressed=true]{background:#203e61;color:white;border-color:#203e61}
+.math10{background:#edf3fa;padding:14px;margin:12px 0;gap:8px 18px;font:1.17rem/1.4 "Cambria Math",Georgia,serif;border-radius:9px}
+.math10 b{color:#264c74}
+.learn10 .lab{padding:14px;background:#edf3fa;border-radius:10px}
+.learn10 svg{display:block;max-width:100%;margin:auto}
+.learn10 input{display:block;width:100%;padding:0;accent-color:#b94616;margin:12px 0}
+.learn10 output{display:block;font:1.2rem "Cambria Math",serif;margin:14px 0}
+.quick10,.quick10 details{border-top:1px solid #d6dfe5;margin-top:12px}
+.quick10 summary{font-size:1rem;padding:13px 0 3px;gap:10px;justify-content:flex-start}
+.quick10 summary span{font-size:.87rem;font-weight:400;color:#536174}
+.quick10 summary:after{margin-left:auto;content:'+'}
+.quick10[open]>summary:after,.quick10 details[open]>summary:after{content:'−'}
+.extra10{display:flex;justify-content:flex-start}
+.extra10 button{padding:7px 0;color:#315b84;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){.learn10,.recap10{padding:14px}.switch10 button{padding:7px 10px}.learn10 h3{font-size:1.35rem}}
+
+.learn10 .lab{border:0;padding:0;background:transparent;margin-top:8px}
+.learn10 .slide9,.bars9>div{display:grid;grid-template-columns:auto minmax(0,1fr) 52px;align-items:center;gap:12px;margin:12px 0}
+.learn10 .slide9 input{margin:0;width:100%;min-width:0}
+.slide9 b,.bars9 b{text-align:right;font-variant-numeric:tabular-nums}
+.bars9>div{grid-template-columns:52px minmax(0,1fr) 52px;margin:6px 0}
+.bars9>div>div{background:#e8eef5;border-radius:4px}
+.bars9 i{height:12px;border-radius:4px;display:block;background:#254b74}
+.bars9>div+div i{background:#d85b26}
+.sketch9 svg{width:360px;max-width:100%;display:block;margin:auto}
+.learn10 .math10{font-size:1.13rem}
+.learn10 .lab label{white-space:normal}
+.learn10 .lab input{width:auto;min-width:50px}
 </style>
 <header><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 30L33 6" stroke="#dc5825" stroke-width="3"/><g fill="#203c60"><circle cx="7" cy="17" r="4"/><circle cx="21" cy="26" r="4"/><circle cx="21" cy="6" r="4"/></g></svg>Machine Learning</strong><a class="portal" href="../index.html" aria-label="Startseite" title="Zurück zur Startseite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9v12h5v-7h4v7h5V9"/></svg><span>Startseite</span></a><button id="openGloss">Glossar</button></header>
 <main>
@@ -286,6 +320,96 @@ function addTerms(){
  }
 }
 let expanded=true
+const study9=[
+['Was kostet ein kleineres Gewicht?',
+'Betrachte eine einzige normierte Merkmalsspalte mit OLS-Gewicht 4. Bei Ridge konkurrieren die Abweichung von 4 und die Strafe für große Gewichte. Verschiebe λ und vergleiche die beiden Beiträge am Minimum.',
+'Mit G = XᵀX gilt (G + λI)ŵ = Gŵ<sub>OLS</sub>. Für G = I schrumpft jedes Gewicht um denselben Faktor 1/(1 + λ). Bei anderen Matrizen musst du die vollständige Gleichung lösen.',
+'Eine einzelne Spalte hat jetzt die quadrierte Länge 3. Der OLS-Wert ist 4 und λ = 1. Welches Gewicht ergibt sich?',
+'Setze G = 3 in die Gleichung ein. Auf der rechten Seite steht G mal dem OLS-Wert.',
+'Es gilt (3 + 1)ŵ = 3 · 4. Also ist ŵ = 3. Das Ergebnis 2 würdest du mit der Formel für eine normierte Spalte erhalten.'],
+['Von welcher Seite kommst du?',
+'Für eine normierte Spalte mit OLS-Wert c = 1 und λ = 2 lautet die Zielfunktion bis auf eine Konstante ½(t − 1)² + 2|t|. Vergleiche die Steigungen links und rechts von null.',
+'Der glatte Anteil hat hier die Steigung t − 1. Der Betrag steuert links −2 und rechts +2 bei. Am Ursprung existiert keine gemeinsame Ableitung. Die beiden einseitigen Steigungen verraten trotzdem, ob dort ein Minimum liegt.',
+'Was passiert am Ursprung, wenn du λ auf 0 setzt und c = 1 beibehältst?',
+'Welcher Summand erzeugt den Knick?',
+'Der Betragsterm entfällt. Übrig bleibt ½(t − 1)² mit der Ableitung t − 1. Beide Seiten liefern bei t = 0 den Wert −1. Das Minimum liegt bei t = 1.'],
+['Wann bleibt das Minimum bei null?',
+'Wähle zuerst B und dann +λ. Beobachte den orangefarbenen Punkt, während du den OLS-Wert knapp über die Schwelle schiebst.',
+'Bei orthonormalen Spalten betrachtet man jede Koordinate einzeln. Bis einschließlich |c| = λ ist das Ergebnis null. Außerhalb dieses Bereichs ziehst du λ vom Betrag ab und behältst das Vorzeichen.',
+'Für λ = 1,5 ändert sich c von −1,5 auf −1,7. Wie weit bewegt sich das Minimum?',
+'Erst an der Schwelle prüfen, dann den verbleibenden Betrag mit dem ursprünglichen Vorzeichen versehen.',
+'Bei −1,5 ist das Ergebnis genau null. Bei −1,7 bleibt vom Betrag 1,7 noch 0,2 übrig. Das Minimum bewegt sich um 0,2 nach links auf −0,2.'],
+['Wie beeinflusst Vorwissen die Strafe?',
+'Die Fehler haben Varianz σ² = 2. Wähle eine Verteilung für die Gewichte und ändere ihre Streuung. Die angezeigte Strafe gilt für ein einzelnes Gewicht w = 3 mit der Skalierung aus Blatt 9.',
+'Die normalverteilten Messfehler führen zum quadratischen Datenterm. Der negative Logarithmus des Priors liefert die Strafe. Der Normalprior ergibt Ridge, der Laplace-Prior Lasso. Beim Skalieren muss derselbe Faktor beide Terme multiplizieren.',
+'Die Fehlervarianz σ² verdoppelt sich. Was geschieht mit λ, wenn die Verteilung der Gewichte gleich bleibt?',
+'In beiden Formeln steht σ² im Zähler. Die Parameter τ² und b bleiben fest.',
+'λ verdoppelt sich in beiden Fällen. Bei stärkerem Messrauschen liefert die Beobachtung weniger Information über das Gewicht. Die Annahme aus dem Prior bekommt relativ mehr Einfluss.'],
+['Wie erkennst du die drei Modelle?',
+'Stelle den Eingang auf 0,5 und anschließend auf 3. Vergleiche die Werte unter dem Diagramm. Mit „Werte aus dem Blatt“ kommst du wieder zur Ausgangslage.',
+'In der Ausgangsabbildung folgt OLS der Diagonalen. Bei Ridge ergibt die Steigung ⅓ den Wert λ = 2. Bei Lasso reicht die waagrechte Strecke von −1 bis +1, also gilt λ = 1.',
+'Eine neue Ridge-Gerade hat Steigung ¼. Die Lasso-Kurve ist von −2 bis +2 null. Wie groß sind die beiden λ-Werte?',
+'Für Ridge gilt Steigung = 1/(1 + λ). Für Lasso zählt der Abstand vom Ursprung zum Knick.',
+'Für Ridge folgt 1 + λ = 4, also λ = 3. Die Nullstrecke von Lasso ist vier Einheiten breit. Die Schwelle beträgt die Hälfte, also λ = 2.']
+]
+function enrich9(i){
+ const [title,lead,end,ask,hint,answer]=study9[i]
+ const host=document.createElement('div')
+ host.className='learn10'
+ host.innerHTML='<small>'+(i===2||i===4?'DIAGRAMM ERKUNDEN':'ANSCHAULICHES BEISPIEL')+'</small><h3>'+title+'</h3><p>'+lead+'</p>'
+ const lab=$('.lab')
+ $('.intro').after(host)
+ if(lab)host.append(lab)
+ const choices=(xs)=>'<div class="switch10">'+xs.map((x,j)=>'<button data-choice="'+j+'">'+x+'</button>').join('')+'</div>'
+ const range=(name,min,max,start,step)=>'<label class="slide9"><span>'+name+'</span><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+start+'"><b></b></label>'
+ if(i===0)host.insertAdjacentHTML('beforeend',range('λ',0,5,1,0.25)+'<div class="bars9">'+['OLS','Ridge'].map(x=>'<div><span>'+x+'</span><div><i></i></div><b></b></div>').join('')+'</div>')
+ if(i===1)host.insertAdjacentHTML('beforeend',choices(['t = −1','t = 0','t = 1'])+'<div class="sketch9"></div>')
+ if(i===3)host.insertAdjacentHTML('beforeend',choices(['Normalprior','Laplace-Prior'])+range('Priorvarianz τ²',0.5,5,2,0.5))
+ host.insertAdjacentHTML('beforeend','<div class="out10" aria-live="polite"></div>')
+ let k=0
+ const draw=()=>{
+ let calc,reason
+ const inp=host.querySelector('.slide9 input'),v=inp?Number(inp.value):0
+ if(inp)host.querySelector('.slide9 b').textContent=fmt(v)
+ host.querySelectorAll('[data-choice]').forEach((btn,j)=>btn.setAttribute('aria-pressed',j===k))
+ if(i===0){
+ const w=4/(1+v)
+ host.querySelectorAll('.bars9>div').forEach((row,j)=>{row.querySelector('i').style.width=(j?w:4)*25+'%';row.querySelector('b').textContent=fmt(j?w:4)})
+ calc='ŵ = 4 / (1 + '+fmt(v)+') ≈ '+fmt(w)
+ reason='Zusätzlicher quadratischer Fehler gegenüber OLS ≈ '+fmt((4-w)**2)+'. Die Strafe λŵ² beträgt etwa '+fmt(v*w*w)+'. '+(v===0?'Ohne Strafe erhältst du wieder OLS.':'Bei diesem positiven OLS-Wert nähert sich das Gewicht mit wachsendem λ der Null, erreicht sie aber für kein endliches λ.')
+ }else if(i===1){
+ const t=k-1,x=160+64*t,y=96-38*Math.abs(t)
+ host.querySelector('.sketch9').innerHTML='<svg viewBox="0 0 320 133" role="img" aria-label="Betragsterm 2 mal Betrag von t, markiert bei t gleich '+t+'"><path d="M22 96H298M160 6V100" stroke="#9eadbd"/><path d="M32 20L160 96L288 20" fill="none" stroke="#274d73" stroke-width="3"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="#db541f"/><g text-anchor="middle" fill="#193956" font-size="13"><text x="96" y="115">−1</text><text x="160" y="115">0</text><text x="224" y="115">1</text><text x="160" y="23">2|t|</text><text x="299" y="115">t</text></g></svg>'
+ calc=['g′(−1) = −2 − 2 = −4','g′(0−) = −3 · g′(0+) = 1','g′(1) = 0 + 2 = 2'][k]
+ reason=['Der blaue Betragsterm fällt mit Steigung −2. Der quadratische Fehler trägt bei t = −1 ebenfalls −2 bei. Beide Beiträge ziehen in dieselbe Richtung.','Die blaue Kurve zeigt nur die Strafe. Addiere links und rechts die Steigung −1 des Fehlers. Die gesamte Funktion fällt bis zur Null und steigt danach. Genau hier ist ihr Minimum.','Der quadratische Fehler hat bei 1 sein Minimum und damit Steigung 0. Die Strafe steigt dort noch mit Steigung 2. Ein kleineres Gewicht senkt also die Gesamtkosten.'][k]
+ }else if(i===3){
+ host.querySelector('.slide9 span').textContent=k?'Laplace-Skala b':'Priorvarianz τ²'
+ const l=2/v
+ calc='λ = 2 / '+fmt(v)+' ≈ '+fmt(l)
+ reason=(k?'Die Strafe λ|w| beträgt für w = 3 etwa '+fmt(3*l)+'. Der Datenterm hat den Faktor ½.':'Die Strafe λw² beträgt für w = 3 etwa '+fmt(9*l)+'. Der Datenterm steht hier ohne Faktor ½.')+' Je größer '+(k?'b':'τ²')+' ist, desto schwächer ist die Strafe. Die beiden Skalen haben unterschiedliche Bedeutungen.'
+ }else{
+ const c=+$('#coord').value,l=+$('#lambda').value,d=Math.abs(c)-l
+ if(i===2){
+ calc='|c| − λ = '+fmt(Math.abs(c))+' − '+fmt(l)+' = '+fmt(d)
+ reason=d===0?'Du bist genau am Rand. Eine einseitige Steigung ist null. Der Knick bleibt das Minimum.':d<0?'Der Betrag des OLS-Werts ist kleiner als λ. Deshalb bleibt das Gewicht genau null. Links vom Knick fällt die Kurve, rechts steigt sie.':('Es bleibt ein Betrag von '+fmt(d)+'. Der OLS-Wert ist '+(c<0?'negativ, deshalb liegt das Minimum links':'positiv, deshalb liegt das Minimum rechts')+' vom Knick.')
+ }else{
+ const r=+$('#ridge').value
+ calc='Ridge-Faktor ≈ '+fmt(1/(1+r))+' · Lasso-Schwelle '+fmt(l)
+ reason=(c===0?'Am Ursprung liefern alle drei Verfahren null.':d<=0?'Lasso setzt dieses Gewicht genau auf null. Ridge behält bei diesem Eingang einen Rest.':'Der Betrag ist größer als die Lasso-Schwelle. Lasso reduziert ihn um '+fmt(l)+' und behält das Vorzeichen.')+(r===0?' Bei λ = 0 fällt die Ridge-Gerade mit OLS zusammen.':'')
+ }}
+ host.querySelector('.out10').innerHTML='<div class="math10">'+calc+'</div><p>'+reason+'</p>'
+ }
+ host.oninput=draw
+ host.onclick=e=>{const btn=e.target.closest('button');if(btn){if(btn.hasAttribute('data-choice'))k=+btn.dataset.choice;draw()}}
+ draw()
+ const recap=document.createElement('div')
+ recap.className='recap10'
+ recap.innerHTML='<small>DAS BLEIBT</small><p>'+end+'</p><details class="quick10"><summary>Kurz prüfen <span>freiwillig</span></summary><p>'+ask+'</p><details><summary>Hinweis</summary><p>'+hint+'</p></details><details><summary>Lösung vergleichen</summary><p>'+answer+'</p><button class="back10">Zurück zum Beispiel ↑</button></details></details>'
+ $('.next').before(recap)
+ recap.querySelector('button').onclick=()=>{host.tabIndex=-1;host.focus({preventScroll:true});host.scrollIntoView({block:'center'})}
+}
+
+
 function render(){
  const i=Math.max(0,lessons.findIndex(t=>t.id===location.hash.slice(1))),t=lessons[i]
  const labels=['a','b (i–ii)','b (iii–iv)','c','d']
@@ -298,6 +422,7 @@ function render(){
  '<button class="next">'+(i===4?'Zurück zu a':'Weiter zu '+labels[i+1])+' · '+next.label+'</button></div><aside><h3>Begriffe &amp; Symbole</h3>'+entries(t.words)+'<footer>Machine Learning · Blatt 9<br>Universität Salzburg · Florian Graf</footer></aside>'
  if(t.plot)initPlot(t.plot)
  addTerms()
+ enrich9(i)
  const steps=Array.from(document.querySelectorAll('.step')),full=()=>steps.every(d=>d.open)
  function sync(){
  $('#all').textContent=full()?'Alle zuklappen':'Alle aufklappen'

@@ -29,9 +29,69 @@ header .portal{margin-left:auto;margin-right:12px}
  header button{justify-content:center;padding:10px 6px}
 }
 @media(max-width:370px){header strong{gap:6px}header strong svg{flex:none;width:25px}#sheets a{font-size:.875rem}}
+#trainer,#studybar,.testlink{font:16px/1.5 "Segoe UI",sans-serif;color:#172942}
+#studybar,.testlink{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#eef3f7;border:1px solid #d5dfe6;padding:10px 14px;border-radius:13px;margin:0 0 15px}
+#studybar[hidden]{display:none}
+#studybar strong,.testlink strong{margin-right:auto}
+#studybar button,.testlink button{background:white;border:1px solid #d3dee6}
+#studybar .primary,.testlink button,#trainer .primary{background:#192f4b;color:white;border:1px solid #192f4b}
+#trainer .primary:hover,#studybar .primary:hover,.testlink button:hover{background:#345877}
+.testlink{margin:22px 0 0;padding:16px}
+#trainer{width:min(780px,96%);padding:0;max-height:92dvh;background:#fafaf7;overscroll-behavior:contain}
+body:has(#trainer[open]){overflow:hidden}
+#trainer .top{background:#fff;position:sticky;top:0;padding:12px 20px;z-index:2;border-bottom:1px solid #d7dfe3}
+#trainer .flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#trainer .top b{margin-right:auto}
+#trainer .tabs{margin-top:10px;gap:3px}
+#trainer .tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:7px 10px}
+#trainer .tabs [aria-pressed=true]{color:#b43e12;border-color:#ed632f}
+#trainer .body{padding:22px}
+#trainer h2{font:normal clamp(1.7rem,4vw,2.2rem)/1.15 Georgia;margin:6px 0 14px}
+#trainer h3{font:600 1.07rem/1.45 "Segoe UI";margin:6px 0 12px}
+#trainer p{padding:0;margin:8px 0 14px}
+#trainer .card{border:1px solid #d7dfe3;background:white;border-radius:12px;margin:12px 0;padding:18px;overflow-wrap:anywhere}
+#trainer label{display:flex;align-items:baseline;gap:10px;border:1px solid #dae2e8;border-radius:9px;padding:10px;margin:7px 0;cursor:pointer}
+#trainer label:has(:checked){background:#eff5fb;border-color:#426b97}
+#trainer input{margin:0;accent-color:#234f7a}
+#trainer input:not([type=text]){width:16px;height:16px;flex:none;align-self:center}
+#trainer .good,#trainer .bad{padding:10px 14px;border-radius:8px;margin:8px 0;background:#e6f4ec;color:#185238}
+#trainer .bad{background:#fff0e8;color:#963c19}
+#trainer .muted{color:#536174;font-size:.92rem}
+#trainer .meter{height:6px;background:#dfe6ed;border-radius:9px;margin:10px 0;overflow:hidden}
+#trainer .meter i{height:100%;display:block;background:#df5b29}
+#trainer .flex button[aria-pressed=true]:not(.tabs button){background:#234f7a;color:white}
+#trainer select{font:inherit;padding:8px;border:1px solid #becad6;border-radius:8px;color:inherit}
+#trainer .timer{color:#ad401a;font-weight:650;font-variant-numeric:tabular-nums}
+#trainer button:disabled{opacity:.55;cursor:default}
+#trainer button:focus-visible,#studybar button:focus-visible{outline:3px solid #ed632f}
+@media(max-width:620px){#studybar strong{width:100%}#studybar button,#trainer button{font-size:.84rem;padding:8px}#studybar{gap:5px;padding:9px}#trainer .top,#trainer .body,#trainer .card{padding:12px}#trainer .tabs button{font-size:.8rem;padding:6px}#trainer .top b{font-size:.89rem}}
+#trainer .training-matrix{display:inline-grid;grid-template-columns:repeat(4,1.8em);text-align:right;padding:3px 12px 3px 2px;border-inline:1.6px solid #264564;border-radius:12px;font:1.03rem/1.35 "Cambria Math",serif;color:#172942;vertical-align:middle}
+#trainer .training-data{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0}
+#trainer .training-data .muted{flex:1 1 165px}
+.learn10,.recap10{margin:20px 0;padding:19px 22px;background:white;border:1px solid #d5dfe6;border-radius:14px;min-width:0}
+.learn10 h3{margin:4px 0 10px;font:normal 1.55rem/1.2 Georgia,serif}
+.learn10 p,.recap10 p{margin:8px 0 12px;line-height:1.55}
+.learn10 p:last-child,.recap10 p:last-child{margin-bottom:0}
+.switch10,.math10{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.switch10 button,.back10{border:1px solid #cedae6;padding:8px 13px;color:#23486c}
+.switch10 button[aria-pressed=true]{background:#203e61;color:white;border-color:#203e61}
+.math10{background:#edf3fa;padding:14px;margin:12px 0;gap:8px 18px;font:1.17rem/1.4 "Cambria Math",Georgia,serif;border-radius:9px}
+.math10 b{color:#264c74}
+.learn10 .lab{padding:14px;background:#edf3fa;border-radius:10px}
+.learn10 svg{display:block;max-width:100%;margin:auto}
+.learn10 input{display:block;width:100%;padding:0;accent-color:#b94616;margin:12px 0}
+.learn10 output{display:block;font:1.2rem "Cambria Math",serif;margin:14px 0}
+.quick10,.quick10 details{border-top:1px solid #d6dfe5;margin-top:12px}
+.quick10 summary{font-size:1rem;padding:13px 0 3px;gap:10px;justify-content:flex-start}
+.quick10 summary span{font-size:.87rem;font-weight:400;color:#536174}
+.quick10 summary:after{margin-left:auto;content:'+'}
+.quick10[open]>summary:after,.quick10 details[open]>summary:after{content:'−'}
+.extra10{display:flex;justify-content:flex-start}
+.extra10 button{padding:7px 0;color:#315b84;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){.learn10,.recap10{padding:14px}.switch10 button{padding:7px 10px}.learn10 h3{font-size:1.35rem}}
 </style>
 <header><strong><svg width="35" height="38" viewBox="0 0 36 38" fill="#192f4b"><path d="M1 27l17-9 17 9-17 9z"/><path fill="#6887ad" d="M1 19l17-9 17 9-17 9z"/><path fill="#ed632f" d="M1 11l17-9 17 9-17 9z"/></svg>Lineare Algebra II und Geometrie</strong><a class="portal" href="../index.html" aria-label="Startseite" title="Zurück zur Startseite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9v12h5v-7h4v7h5V9"/></svg><span>Startseite</span></a><div id="sheets" role="navigation" aria-label="Übungsblätter"><a href="#blatt-10">Blatt 10</a><a href="#blatt-11">Blatt 11</a></div><button onclick="lex.showModal();searchBox.focus()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>Glossar</button></header>
-<main><section><svg id="art" viewBox="0 0 450 220" aria-hidden="true"></svg><small>WS 2026/27 · LVA 405.081</small><h1>Übungsblatt <em>10</em></h1><p>5 Aufgaben · 44 Schritte · 8 interaktive Beispiele</p></section><nav aria-label="Aufgaben"></nav><article></article></main>
+<main><section><svg id="art" viewBox="0 0 450 220" aria-hidden="true"></svg><small>WS 2026/27 · LVA 405.081</small><h1>Übungsblatt <em>10</em></h1><p>5 Aufgaben · 44 Schritte · 13 interaktive Beispiele</p></section><div id="studybar" hidden></div><nav aria-label="Aufgaben"></nav><article></article></main><dialog id="trainer" aria-label="Training zu Blatt 10"></dialog>
 <dialog id="lex"><div class="row"><h3>Glossar</h3><button onclick="lex.close()" aria-label="Schließen">×</button></div><input id="searchBox" placeholder="Begriff oder Symbol suchen" aria-label="Glossar durchsuchen"><div id="defs"></div></dialog>
 <script>
 const $=q=>document.querySelector(q)
@@ -949,7 +1009,7 @@ $('nav').innerHTML=current.map((_,j)=>'<button aria-label="Aufgabe '+(j+1)+'" ar
 $('article').innerHTML='<div><h2>'+title+'</h2><div class="box"><small>AUFGABE '+(i+1)+' · '+steps.length+' SCHRITTE</small><p>'+question+'</p></div><div class="row"><h3>Lösungsweg</h3><button id="all">Alle aufklappen</button></div><label class="filterCalc"><input id="calcSwitch" type="checkbox" onchange="setCalculations(this.checked);updateCalc()">Formeln und Rechenwege einblenden</label>'+steps.map(([k,v],j)=>'<details class="step" '+(j?'':'open')+'><summary><b>'+(j+1)+'</b>'+k+'</summary><div>'+v+(j<steps.length-1?'<button class="advance" onclick="advance(this)">Nächster Schritt</button>':'')+'</div></details>').join('')+'<button class="next" onclick="show('+((i+1)%5)+');window.scrollTo(0,0)">'+(i===4?'Zurück zu Aufgabe 1':'Weiter zu Aufgabe '+(i+2))+'</button></div><aside><h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#385d87" stroke-width="1.8"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>Begriffe &amp; Symbole</h3>'+entries(is11?terms:[...terms,base[[0,3,3,0,3][i]]])+'<footer>'+(is11?'':'Skript · ')+ref+'</footer></aside>'
 explainTerms(i);if(is11&&i===4)draw11();setCalculations(calculations);updateCalc();const ds=[...document.querySelectorAll('.step')],full=()=>ds.every(d=>d.open)
 ds.forEach(d=>d.ontoggle=()=>{updateCalc();$('#all').textContent=full()?'Alle zuklappen':'Alle aufklappen'})
-$('#all').onclick=()=>{const open=!full();ds.forEach(d=>d.open=open)}
+window.updateTraining(i);$('#all').onclick=()=>{const open=!full();ds.forEach(d=>d.open=open)}
 }
 function advance(b){const d=b.closest("details").nextElementSibling;d.open=true;d.querySelector("summary").focus({preventScroll:true});d.scrollIntoView({block:"start"})}
 const summary10=$('main>section p').textContent
@@ -968,6 +1028,277 @@ function switchSheet(){
  show(0)
  window.scrollTo(0,0)
 }
+;(()=>{
+const [P,S,M]=[[{"g": "g1", "id": "p1", "stem": "Wie oft tritt 0 als Nullstelle von X³(X − 2) auf?", "why": "Der Faktor X hat den Exponenten 3.", "src": "Blatt 10 · Aufgabe 1", "type": "fill", "accept": ["3"], "answer": "3", "n": 1}, {"g": "g1", "id": "p2", "stem": "Wie viele freie Variablen bleiben bei Ax = 0?", "why": "Die zwei unabhängigen Bedingungen lassen von vier Variablen zwei frei.", "src": "Blatt 10 · Aufgabe 1", "type": "fill", "accept": ["2"], "answer": "2", "n": 1}, {"g": "g1", "id": "p3", "stem": "Welche Blockgrößen gehören bei A zur Null?", "why": "Zwei Blöcke belegen zusammen drei Plätze.", "src": "Blatt 10 · Aufgabe 1", "type": "single", "opts": [{"t": "3", "why": "Ein Block ergäbe nur eine Eigenrichtung."}, {"t": "2 und 1", "why": "Die Größen summieren sich zu drei."}, {"t": "1, 1 und 1", "why": "Dafür bräuchtest du drei unabhängige Eigenvektoren."}], "ans": 1, "n": 1}, {"g": "g1", "id": "p4", "stem": "Für Av₂ = v₁ ≠ 0 und Av₁ = 0 gehört v₂ zum Kern von A², aber nicht zum Kern von A.", "why": "Av₂ = v₁ ≠ 0. Erst A²v₂ verschwindet.", "src": "Blatt 10 · Aufgabe 1", "type": "tf", "ans": 0, "opts": [{"why": "Genau. Av₂ = v₁ ≠ 0. Erst A²v₂ verschwindet."}, {"why": "Überprüfe die Aussage. Av₂ = v₁ ≠ 0. Erst A²v₂ verschwindet."}], "n": 1}, {"g": "g1", "id": "p5", "stem": "Welchen Wert hat J₁₂ für die angegebene Reihenfolge?", "why": "Die zweite Spalte kodiert Av₂ = v₁.", "src": "Blatt 10 · Aufgabe 1", "type": "fill", "accept": ["1"], "answer": "1", "n": 1}, {"g": "g1", "id": "p6", "stem": "AP = PJ genügt als Nachweis eines Basiswechsels.", "why": "Auch P = 0 erfüllt die Gleichung.", "src": "Blatt 10 · Aufgabe 1", "type": "tf", "ans": 1, "opts": [{"why": "Überprüfe die Aussage. Auch P = 0 erfüllt die Gleichung."}, {"why": "Genau. Auch P = 0 erfüllt die Gleichung."}], "n": 1}, {"g": "g1", "id": "p7", "stem": "Für Av₁ = Av₃ = 0, Av₂ = v₁ und Av₄ = 2v₄ gilt welche Auswahl für ker A?", "why": "Prüfe, welche Bilder null sind.", "src": "Blatt 10 · Aufgabe 1", "type": "multi", "opts": [{"t": "v₁", "why": "Kettenanfang mit Av₁ = 0."}, {"t": "v₂", "why": "Das Bild ist v₁."}, {"t": "v₃", "why": "Der einzelne Nullblock liefert Av₃ = 0."}, {"t": "v₄", "why": "Das Bild ist 2v₄."}], "ans": [0, 2], "n": 1}, {"g": "g1", "id": "p8", "stem": "Wie groß ist die Spur von J?", "why": "Nur der letzte Diagonaleintrag trägt etwas bei.", "src": "Blatt 10 · Aufgabe 1", "type": "fill", "accept": ["2"], "answer": "2", "n": 1}, {"g": "g2", "id": "p9", "stem": "ζ ist die Konjugation. Welchen Imaginärteil hat ζ(2 + 3i)?", "why": "Die Konjugation kehrt das Vorzeichen des Imaginärteils um.", "src": "Blatt 10 · Aufgabe 2", "type": "fill", "accept": ["-3", "−3"], "answer": "-3", "n": 2}, {"g": "g2", "id": "p10", "stem": "Für ζ = id, f(b₁) = 5 und f(b₂) = 7, was ist φ(2b₁ + 3b₂)?", "why": "2·5 + 3·7 = 31.", "src": "Blatt 10 · Aufgabe 2", "type": "fill", "accept": ["31"], "answer": "31", "n": 2}, {"g": "g2", "id": "p11", "stem": "Was garantiert die Wohldefiniertheit der Summenformel?", "why": "Nur eine Koordinatenliste ist möglich.", "src": "Blatt 10 · Aufgabe 2", "type": "single", "opts": [{"t": "Eindeutige Basisdarstellung", "why": "Jeder Vektor hat genau eine solche Entwicklung."}, {"t": "Injektivität der Abbildung f", "why": "Verschiedene Basisvektoren dürfen dasselbe Bild haben."}, {"t": "Surjektivität der Abbildung f", "why": "Die Bildmenge muss W nicht ausschöpfen."}], "ans": 0, "n": 2}, {"g": "g2", "id": "p12", "stem": "Eine ζ-semilineare Abbildung ist additiv.", "why": "ζ erhält die Addition der Koeffizienten.", "src": "Blatt 10 · Aufgabe 2", "type": "tf", "ans": 0, "opts": [{"why": "Genau. ζ erhält die Addition der Koeffizienten."}, {"why": "Überprüfe die Aussage. ζ erhält die Addition der Koeffizienten."}], "n": 2}, {"g": "g2", "id": "p13", "stem": "Welcher Faktor entsteht bei σ(ru,sv)?", "why": "Das zweite Argument ist semilinear.", "src": "Blatt 10 · Aufgabe 3", "type": "single", "opts": [{"t": "ζ(r)s", "why": "Das würde die Rollen vertauschen."}, {"t": "rs", "why": "Das gilt allgemein nur für ζ = id."}, {"t": "rζ(s)", "why": "Nur der rechte Faktor wird transformiert."}], "ans": 2, "n": 3}, {"g": "g2", "id": "p14", "stem": "Die erste alte Koordinate von 2g₁ + 3g₂ für g₁=(1,0)ᵀ, g₂=(1,1)ᵀ beträgt …", "why": "Beide Basisvektoren haben vorne eine Eins.", "src": "Blatt 10 · Aufgabe 3", "type": "fill", "accept": ["5"], "answer": "5", "n": 3}, {"g": "g2", "id": "p15", "stem": "Mγ = T⁻¹MβT ist die allgemeine Basiswechselformel für die Form.", "why": "Beide Argumente ändern ihre Koordinaten. Das liefert TᵀMβζ(T).", "src": "Blatt 10 · Aufgabe 3", "type": "tf", "ans": 1, "opts": [{"why": "Überprüfe die Aussage. Beide Argumente ändern ihre Koordinaten. Das liefert TᵀMβζ(T)."}, {"why": "Genau. Beide Argumente ändern ihre Koordinaten. Das liefert TᵀMβζ(T)."}], "n": 3}, {"g": "g2", "id": "p16", "stem": "M₁₂ = 4. Welchen Wert hat σ(3b₁,2b₂) über ℝ?", "why": "3·2·4 = 24.", "src": "Blatt 10 · Aufgabe 3", "type": "fill", "accept": ["24"], "answer": "24", "n": 3}, {"g": "g3", "id": "p17", "stem": "Welchen dritten Eintrag hat Mv₂ aus Aufgabe 4?", "why": "4·1 − 2·2 = 0.", "src": "Blatt 10 · Aufgabe 4", "type": "fill", "accept": ["0"], "answer": "0", "n": 4}, {"g": "g3", "id": "p18", "stem": "Berechne σ(v₂,v₂) aus Aufgabe 4.", "why": "(0,1,1,2) mal (−1,−1,0,−1)ᵀ ergibt −3.", "src": "Blatt 10 · Aufgabe 4", "type": "fill", "accept": ["-3", "−3"], "answer": "-3", "n": 4}, {"g": "g3", "id": "p19", "stem": "Wie groß ist σ(2v₁ − v₂,3v₂)?", "why": "3[2·(−1) − (−3)] = 3.", "src": "Blatt 10 · Aufgabe 4", "type": "fill", "accept": ["3"], "answer": "3", "n": 4}, {"g": "g3", "id": "p20", "stem": "Ein einziges negatives σ(v₂,v₂) widerlegt die positive Definitheit.", "why": "Schon σ(v₂,v₂) = −3 verletzt die Forderung.", "src": "Blatt 10 · Aufgabe 4", "type": "tf", "ans": 0, "opts": [{"why": "Genau. Schon σ(v₂,v₂) = −3 verletzt die Forderung."}, {"why": "Überprüfe die Aussage. Schon σ(v₂,v₂) = −3 verletzt die Forderung."}], "n": 4}, {"g": "g3", "id": "p21", "stem": "Was addiert tr(AᵀA) für reelles A?", "why": "Jede Spalte trägt ihre Quadratsumme bei.", "src": "Blatt 10 · Aufgabe 5", "type": "single", "opts": [{"t": "Nur die Diagonalquadrate von A", "why": "Die Spur wird erst nach der Multiplikation gebildet."}, {"t": "Alle Eintragsquadrate von A", "why": "Alle Spalten werden berücksichtigt."}, {"t": "Das Quadrat der Spur von A", "why": "Das ergäbe zusätzliche Mischterme."}], "ans": 1, "n": 5}, {"g": "g3", "id": "p22", "stem": "Für welche Messungen ist die Form auf ihrem jeweiligen Raum positiv definit?", "why": "Alle Messwerte zusammen müssen den Nullvektor erkennen.", "src": "Blatt 10 · Aufgabe 5", "type": "multi", "opts": [{"t": "Alle Einträge einer Matrix", "why": "Jeder Eintrag wird erfasst."}, {"t": "Alle Werte auf endlichem M", "why": "Damit ist jede Funktion bestimmt."}, {"t": "Nur der Grenzwert einer Folge", "why": "Viele Folgen haben Grenzwert null."}, {"t": "Beide Koordinaten in ℝ²", "why": "Nur der Ursprung hat zweimal null."}], "ans": [0, 1, 3], "n": 5}, {"g": "g3", "id": "p23", "stem": "Eine symmetrische Bilinearform mit σ(x,x) ≥ 0 ist stets ein Skalarprodukt.", "why": "Die Nullform auf ℝ ist ein Gegenbeispiel.", "src": "Blatt 10 · Aufgabe 5", "type": "tf", "ans": 1, "opts": [{"why": "Überprüfe die Aussage. Die Nullform auf ℝ ist ein Gegenbeispiel."}, {"why": "Genau. Die Nullform auf ℝ ist ein Gegenbeispiel."}], "n": 5}, {"g": "g3", "id": "p24", "stem": "Sei aₙ = 1/n. Wie groß ist lim aₙ²?", "why": "Auch das Quadrat konvergiert gegen null.", "src": "Blatt 10 · Aufgabe 5", "type": "fill", "accept": ["0"], "answer": "0", "n": 5}], [{"k": "s1", "id": "sa1", "stem": "Aufgabe 1 · Prüfe die Kette mit v₂ = (1,7,0,0)ᵀ und der Matrix A aus Aufgabe 1.", "steps": [{"ask": "Erste Komponente von Av₂?", "sol": "1 − 7 = −6.", "pts": 1, "accept": ["-6", "−6"]}, {"ask": "Dritte Komponente von Av₂?", "sol": "3·1 + 4·0 − 2·0 = 3.", "pts": 1, "accept": ["3"]}, {"ask": "Zeige, dass A²v₂ verschwindet.", "sol": "Av₂ = (−6,−6,3,−3)ᵀ. Die ersten Einträge sind gleich und −18 + 12 + 6 = 0. Beide Kernbedingungen gelten.", "pts": 1}], "n": 1}, {"k": "s2", "id": "sa2", "stem": "Aufgabe 2 · Über ℂ sei ζ die Konjugation, f(b₁)=5, f(b₂)=7. Betrachte 2b₁ + ib₂.", "steps": [{"ask": "Realteil des Bildes?", "sol": "2·5 = 10.", "pts": 1, "accept": ["10"]}, {"ask": "Imaginärteil?", "sol": "ζ(i)·7 = −7i.", "pts": 1, "accept": ["-7", "−7"]}, {"ask": "Warum ist kein anderes Bild möglich?", "sol": "Additivität und die Skalarregel erzwingen die Summe 2f(b₁) − if(b₂).", "pts": 1}], "n": 2}, {"k": "s2", "id": "sa3", "stem": "Aufgabe 3 · T hat die Spalten (1,0)ᵀ und (1,1)ᵀ. Die alte Matrix ist I₂ über ℝ.", "steps": [{"ask": "Eintrag (1,2) der neuen Matrix?", "sol": "Die Spalten haben Skalarprodukt 1.", "pts": 1, "accept": ["1"]}, {"ask": "Eintrag (2,2)?", "sol": "1² + 1² = 2.", "pts": 1, "accept": ["2"]}, {"ask": "Warum ändert sich die Matrix?", "sol": "TᵀT ist die neue Tabelle der paarweisen Skalarprodukte. Die neuen Basisvektoren sind nicht orthonormal.", "pts": 1}], "n": 3}, {"k": "s3", "id": "sa4", "stem": "Aufgabe 4 · Rechne mit den Vektoren und M aus Aufgabe 4.", "steps": [{"ask": "Vierter Eintrag von Mv₂?", "sol": "−1 + 4 − 4 = −1.", "pts": 1, "accept": ["-1", "−1"]}, {"ask": "σ(v₁,v₂)?", "sol": "Die erste minus die dritte Komponente ergibt −1.", "pts": 1, "accept": ["-1", "−1"]}, {"ask": "σ(2v₁ − v₂,v₂)?", "sol": "−2 − (−3) = 1.", "pts": 1, "accept": ["1"]}, {"ask": "Jetzt verdreifache das zweite Argument.", "sol": "Die Bilinearität liefert 3·1 = 3.", "pts": 1, "accept": ["3"]}], "n": 4}, {"k": "s3", "id": "sa5", "stem": "Aufgabe 5 · Auf M = {1,2,3} seien die Werte von f der Reihe nach 0, 0, 7.", "steps": [{"ask": "Quadratsumme nur an den ersten zwei Stellen?", "sol": "0² + 0² = 0.", "pts": 1, "accept": ["0"]}, {"ask": "Quadratsumme an allen Punkten?", "sol": "7² = 49.", "pts": 1, "accept": ["49"]}, {"ask": "Zeige allgemein, warum jeder Punkt gebraucht wird.", "sol": "Fehlt ein Punkt, wähle dort den Wert 1 und sonst überall 0. Die Funktion ist ungleich null, aber alle Messwerte sind null.", "pts": 1}], "n": 5}], [{"g": "g1", "id": "m1", "stem": "A hat das charakteristische Polynom X³(X − 2) und einen zweidimensionalen Kern. Wie viele Jordanblöcke hat A insgesamt?", "why": "Zwei zur Null, einer zur Zwei.", "src": "Blatt 10 · Aufgabe 1", "type": "fill", "accept": ["3"], "answer": "3", "n": 1}, {"g": "g1", "id": "m2", "stem": "Für Av₄ = 2v₄ und v₄ = (0,0,1,1)ᵀ, bestimme die zweite Komponente von A²v₄.", "why": "A²v₄ = 4v₄.", "src": "Blatt 10 · Aufgabe 1", "type": "fill", "accept": ["0"], "answer": "0", "n": 1}, {"g": "g1", "id": "m3", "stem": "J und A haben dasselbe charakteristische Polynom.", "why": "Ein Basiswechsel ändert die Determinante von XI − A nicht.", "src": "Blatt 10 · Aufgabe 1", "type": "tf", "ans": 0, "opts": [{"why": "Genau. Ein Basiswechsel ändert die Determinante von XI − A nicht."}, {"why": "Überprüfe die Aussage. Ein Basiswechsel ändert die Determinante von XI − A nicht."}], "n": 1}, {"g": "g1", "id": "m4", "stem": "A mit charakteristischem Polynom X³(X − 2) und zweidimensionalem Kern ist diagonalisierbar.", "why": "Die Dimension des Nullraums ist kleiner als die algebraische Vielfachheit von 0.", "src": "Blatt 10 · Aufgabe 1", "type": "tf", "ans": 1, "opts": [{"why": "Überprüfe die Aussage. Die Dimension des Nullraums ist kleiner als die algebraische Vielfachheit von 0."}, {"why": "Genau. Die Dimension des Nullraums ist kleiner als die algebraische Vielfachheit von 0."}], "n": 1}, {"g": "g2", "id": "m5", "stem": "φ(b) = i und ζ ist die Konjugation. Was ist φ(ib)?", "why": "(−i)i = 1.", "src": "Blatt 10 · Aufgabe 2", "type": "fill", "accept": ["1"], "answer": "1", "n": 2}, {"g": "g2", "id": "m6", "stem": "Mβ = I₂ über ℝ. Die zweite neue Basisspalte ist (1,2)ᵀ. Bestimme (Mγ)₂₂.", "why": "Das Skalarprodukt der Spalte mit sich selbst ist 1 + 4.", "src": "Blatt 10 · Aufgabe 3", "type": "fill", "accept": ["5"], "answer": "5", "n": 3}, {"g": "g2", "id": "m7", "stem": "Sind alle Basisbilder null, kann eine semilineare Fortsetzung trotzdem einen Wert ungleich null annehmen.", "why": "Jeder Summand enthält ein Basisbild.", "src": "Blatt 10 · Aufgabe 2", "type": "tf", "ans": 1, "opts": [{"why": "Überprüfe die Aussage. Jeder Summand enthält ein Basisbild."}, {"why": "Genau. Jeder Summand enthält ein Basisbild."}], "n": 2}, {"g": "g2", "id": "m8", "stem": "Für eine reelle Bilinearform mit symmetrischer Matrix ist auch TᵀMT symmetrisch.", "why": "Transponieren ergibt TᵀMᵀT und damit dieselbe Matrix.", "src": "Blatt 10 · Aufgabe 3", "type": "tf", "ans": 0, "opts": [{"why": "Genau. Transponieren ergibt TᵀMᵀT und damit dieselbe Matrix."}, {"why": "Überprüfe die Aussage. Transponieren ergibt TᵀMᵀT und damit dieselbe Matrix."}], "n": 3}, {"g": "g3", "id": "m9", "stem": "σ(v₁,v₂) = −1 und σ(v₂,v₂) = −3. Bestimme σ(v₁ + v₂,v₂).", "why": "Addiere −1 und −3.", "src": "Blatt 10 · Aufgabe 4", "type": "fill", "accept": ["-4", "−4"], "answer": "-4", "n": 4}, {"g": "g3", "id": "m10", "stem": "A hat die Zeilen (1,−2) und (3,0). Berechne tr(AᵀA).", "why": "1 + 4 + 9 + 0 = 14.", "src": "Blatt 10 · Aufgabe 5", "type": "fill", "accept": ["14"], "answer": "14", "n": 5}, {"g": "g3", "id": "m11", "stem": "Auf dem Raum der konstanten reellen Folgen ist das Produkt der Grenzwerte ein Skalarprodukt.", "why": "Eine konstante Folge mit Grenzwert 0 ist bereits der Nullvektor.", "src": "Blatt 10 · Aufgabe 5", "type": "tf", "ans": 0, "opts": [{"why": "Genau. Eine konstante Folge mit Grenzwert 0 ist bereits der Nullvektor."}, {"why": "Überprüfe die Aussage. Eine konstante Folge mit Grenzwert 0 ist bereits der Nullvektor."}], "n": 5}, {"g": "g3", "id": "m12", "stem": "Auf allen Funktionen von {1,2,3} genügen Messungen an 1 und 3 für positive Definitheit.", "why": "Eine nur bei 2 von null verschiedene Funktion bleibt unsichtbar.", "src": "Blatt 10 · Aufgabe 5", "type": "tf", "ans": 1, "opts": [{"why": "Überprüfe die Aussage. Eine nur bei 2 von null verschiedene Funktion bleibt unsichtbar."}, {"why": "Genau. Eine nur bei 2 von null verschiedene Funktion bleibt unsichtbar."}], "n": 5}]]
+const db=Object.fromEntries([...P,...M,...S].map(q=>[q.id,q]))
+const names=['Jordanbasis','Semilinearität','Basiswechsel','Bilinearform','Skalarprodukte']
+const key='linAlgII.blatt10.training.v1'
+let data={answers:{},errors:[],history:[],exam:null},stored=true
+try{data=JSON.parse(localStorage.getItem(key))||data}catch{stored=false}
+const dlg=document.getElementById('trainer'),bar=document.getElementById('studybar')
+const el=s=>dlg.querySelector(s), pool=n=>P.filter(q=>q.n===n)
+const ids=n=>[...pool(n).map(q=>q.id),...S[n-1].steps.map((_,i)=>'sa'+n+'-'+i)]
+const count=n=>ids(n).filter(id=>data.answers[id]).length
+const total=()=>Object.keys(data.answers).length
+const btn=(a,t,c='',extra='')=>'<button type="button" class="'+c+'" data-act="'+a+'" '+extra+'>'+t+'</button>'
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const meter=(v,n)=>'<div class="meter"><i style="width:'+100*v/n+'%"></i></div>'
+let current=1,n=1,tab=0,idx=0,retry='',feedback=null,historyIndex=0,confirming=false
+const tabs=['Selbsttest','Kurzaufgabe','Probetest','Fehlerheft','Fortschritt']
+const lessons10=[
+{
+title:'Warum fehlt ein Eigenvektor?',
+lead:'Die Null kommt dreimal im charakteristischen Polynom vor. Im Kern von A findest du aber nur zwei unabhängige Richtungen. Verfolge, was mit einem dritten Vektor passiert, wenn du A wiederholt anwendest.',
+buttons:['Start','A anwenden','A² anwenden'],
+states:[
+['v₂','(1, 7, 0, 0)ᵀ','Die erste Zeile von A ergibt 1 − 7 = −6. Das Bild ist also nicht null. Damit ist v₂ kein Eigenvektor zur Null.'],
+['Av₂ = v₁','(−6, −6, 3, −3)ᵀ','Jetzt sind die ersten beiden Einträge gleich. In der dritten Zeile ergibt sich 3·(−6) + 4·3 − 2·(−3) = 0. Die vierte Zeile liefert ebenfalls null.'],
+['A²v₂ = Av₁','(0, 0, 0, 0)ᵀ','Erst der zweite Schritt führt zu null. Deshalb bilden v₁ und v₂ eine Zweierkette. In der Basis steht v₁ zuerst, denn das Bild der zweiten Spalte ist die erste.']],
+end:'Die drei Plätze zur Null verteilen sich auf eine Zweierkette und einen einzelnen Eigenvektor. Der vierte Basisvektor gehört zum Eigenwert 2. Prüfe AP = PJ und det P ≠ 0 getrennt.',
+ask:'Eine andere 4×4-Matrix hat dasselbe charakteristische Polynom, aber ihr Kern hat Dimension 3. Braucht man wieder eine Zweierkette?',
+hint:'Wie viele unabhängige Eigenvektoren zur Null stehen diesmal zur Verfügung?',
+solution:'Nein. Drei unabhängige Eigenvektoren füllen alle drei Plätze zur Null. Zusammen mit einem Eigenvektor zum Eigenwert 2 bilden sie eine Basis. Die Matrix ist diagonalisierbar.'
+},
+{
+title:'Was passiert mit dem Faktor i?',
+lead:'Nimm eine komplexe Basis mit zwei Vektoren und den Werten f(b₁) = 5 und f(b₂) = 7. Wir betrachten denselben Vektor 2b₁ + ib₂ mit zwei verschiedenen Regeln für ζ.',
+buttons:['Identität','Konjugation'],
+states:[['ζ(i) = i','2 · 5 + i · 7 = 10 + 7i','Die Identität lässt beide Faktoren unverändert. Die Fortsetzung ist in diesem Sonderfall linear.'],['ζ(i) = −i','2 · 5 − i · 7 = 10 − 7i','Die Konjugation lässt die reelle Zahl 2 stehen und kehrt das Vorzeichen von i um. Die Basiswerte 5 und 7 bleiben gleich.']],
+end:'Für festes ζ liefern die eindeutigen Basiskoeffizienten eine eindeutige Vorschrift. Die Rechenregeln von ζ sichern die Semilinearität. Jede mögliche Fortsetzung muss dieselbe Vorschrift erfüllen.',
+ask:'Wenn zwei Basisvektoren dasselbe Bild haben, kann die Fortsetzung dann noch eindeutig sein?',
+hint:'Welche Daten legst du fest, wenn du einen Eingabevektor in der Basis darstellst?',
+solution:'Ja. Auch bei gleichen Bildwerten gibt es nur eine Liste von Koeffizienten für jeden Eingabevektor. Die Fortsetzung ist eindeutig bestimmt. Verschiedene Eingaben können dabei dasselbe Bild haben.'
+},
+{
+title:'Derselbe Vektor in zwei Basen',
+lead:'Stell dir zwei Schritte entlang g₁ = (1, 0)ᵀ und drei entlang g₂ = (1, 1)ᵀ vor. Wechsle zwischen den Beschreibungen. Der Endpunkt bleibt derselbe.',
+buttons:['Basis γ','Standardbasis β'],
+states:[['γ(u) = (2, 3)ᵀ','2g₁ + 3g₂','Der erste Summand führt zwei Einheiten nach rechts. Der zweite führt drei nach rechts und drei nach oben.'],['β(u) = (5, 3)ᵀ','2 · (1, 0)ᵀ + 3 · (1, 1)ᵀ','Die erste Koordinate wächst auf 2 + 3 = 5. Die zweite bleibt 3. Die Matrix T hat g₁ und g₂ als Spalten und führt genau diese Umrechnung aus.']],
+end:'In σ(u,v) setzt du den Basiswechsel zweimal ein. Links entsteht durch Transponieren Tᵀ, rechts durch Semilinearität ζ(T). Dazwischen steht die bisherige Wertetabelle Mβ.',
+ask:'Wie lautet γ(u), wenn β(u) = (1, 3)ᵀ ist?',
+hint:'Nur g₂ trägt zur zweiten Standardkoordinate bei. Wie oft brauchst du g₂?',
+solution:'Dreimal g₂ ergibt (3, 3)ᵀ. Um zum Punkt (1, 3)ᵀ zu gelangen, ziehst du zweimal g₁ ab. Somit ist γ(u) = (−2, 3)ᵀ. Die Gegenprobe ist −2 + 3 = 1.'
+},
+{
+title:'Welche Rechnung kannst du wiederverwenden?',
+lead:'Rechts steht immer v₂ oder ein Vielfaches davon. Berechne die gemeinsame Spalte Mv₂ = (−1, −1, 0, −1)ᵀ einmal. Wechsle dann die linke Eingabe.',
+buttons:['v₁','v₂','2v₁ − v₂'],
+states:[['σ(v₁, v₂)','1 · (−1) − 1 · 0 = −1','v₁ wählt die erste Komponente und zieht die dritte ab. Die dritte Komponente ist null.'],['σ(v₂, v₂)','−1 + 0 + 2 · (−1) = −3','Die letzte Komponente von v₂ ist 2. Deshalb zählt die letzte −1 doppelt.'],['σ(2v₁ − v₂, v₂)','2 · (−1) − (−3) = 1','Das Minus vor v₂ macht aus −3 einen positiven Beitrag. Für den letzten Ausdruck auf dem Blatt fehlt jetzt noch der Faktor 3 rechts.']],
+end:'Die drei Ergebnisse auf dem Blatt sind −1, −3 und 3. Die 3 entsteht erst, wenn du im letzten Ausdruck auch das rechte Argument verdreifachst.',
+ask:'Was ändert sich, wenn du beide Eingaben mit −2 multiplizierst?',
+hint:'Ziehe die Faktoren nacheinander heraus. Wie viele Faktoren erhältst du?',
+solution:'Der Wert vervierfacht sich. Wegen der Bilinearität ist σ(−2u,−2v) = (−2)·(−2)·σ(u,v) = 4σ(u,v).'
+},
+{
+title:'Welche Funktion bleibt unsichtbar?',
+lead:'Auf der Menge {1, 2, 3} messen wir nur an 1 und 2. Dort ist f jeweils null. Verändere den dritten Wert und beobachte, was die Formel erkennt.',
+end:'Bei der Spur zählen alle Matrixeinträge. Bei Funktionen müssen alle Punkte erfasst sein. Der Grenzwert einer Folge übersieht dagegen sogar einzelne beliebig große Anfangswerte. Entscheidend ist, ob ein Objekt ungleich null alle Messwerte null haben kann.',
+ask:'Würde die Grenzwertform auf dem Raum der konstanten reellen Folgen ein Skalarprodukt ergeben?',
+hint:'Welche konstante Folge hat Grenzwert null?',
+solution:'Nur die Folge (0, 0, …). Für eine konstante Folge mit Wert c ist die Form mit sich selbst gleich c². Das ist für c ≠ 0 positiv. Symmetrie und Bilinearität bleiben beim Einschränken erhalten.'
+}]
+function enrich10(i){
+ const l=lessons10[i], lab=document.createElement('div')
+ lab.className='learn10'
+ lab.innerHTML='<small>ANSCHAULICHES BEISPIEL</small><h3>'+l.title+'</h3><p>'+l.lead+'</p>'
+ if(i===4){
+ lab.insertAdjacentHTML('beforeend',"<div class=\"lab\">\n<svg viewBox=\"0 0 320 144\" width=\"360\" aria-hidden=\"true\">\n<path d=\"M15 62H305\" stroke=\"#829bb4\"/><path d=\"M256 10V114\" stroke=\"#c1cbd4\" stroke-dasharray=\"4 4\"/>\n<g fill=\"#285681\"><circle cx=\"64\" cy=\"62\" r=\"6\"/><circle cx=\"160\" cy=\"62\" r=\"6\"/></g>\n<path id=\"stem\" stroke=\"#d45423\" stroke-width=\"3\"/><circle id=\"point\" cx=\"256\" r=\"6\" fill=\"#d45423\"/>\n<g fill=\"#172942\" text-anchor=\"middle\" font-size=\"14\"><text x=\"64\" y=\"136\">f(1) = 0</text><text x=\"160\" y=\"136\">f(2) = 0</text><text x=\"256\" y=\"136\" id=\"value\"></text></g></svg>\n<label for=\"third\">Dritter Funktionswert</label><input id=\"third\" type=\"range\" min=\"-4\" max=\"4\" value=\"3\">\n<output for=\"third\">σ(f,f) = 0² + 0² = 0</output><div aria-live=\"polite\" id=\"meaning\"></div>\n</div>")
+ const slider=lab.querySelector('input')
+ function update(){
+ const v=Number(slider.value), y=62-12*v
+ lab.querySelector('#point').setAttribute('cy',y)
+ lab.querySelector('#stem').setAttribute('d','M256 62V'+y)
+ lab.querySelector('#value').textContent='f(3) = '+v
+ lab.querySelector('#meaning').textContent=v===0?'Jetzt ist f die Nullfunktion. Der Wert 0 ist zulässig.':'f(3) = '+v+' zeigt, dass f von der Nullfunktion verschieden ist. Trotzdem bleibt die Quadratsumme null. Damit scheitert die positive Definitheit.'
+ }
+ slider.oninput=update;update()
+ }else{
+ lab.insertAdjacentHTML('beforeend','<div class="switch10">'+l.buttons.map((b,k)=>'<button type="button" data-k="'+k+'">'+b+'</button>').join('')+'</div><div class="out10" aria-live="polite"></div>')
+ function change(k){
+ lab.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k))
+ const [title,expr,why]=l.states[k]
+ lab.querySelector('.out10').innerHTML='<div class="math10"><b>'+title+'</b><span>'+expr+'</span></div><p>'+why+'</p>'
+ }
+ lab.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>change(k));change(0)
+ }
+ document.querySelector('.intro').after(lab)
+ const recap=document.createElement('div')
+ recap.className='recap10'
+ recap.innerHTML='<small>DAS BLEIBT</small><p>'+l.end+'</p><details class="quick10"><summary>Kurz prüfen <span>freiwillig</span></summary><p>'+l.ask+'</p><details><summary>Hinweis</summary><p>'+l.hint+'</p></details><details><summary>Lösung vergleichen</summary><p>'+l.solution+'</p><button class="back10">Zurück zum Beispiel ↑</button></details></details>'
+ document.querySelector('article .next').before(recap)
+ recap.querySelector('button').onclick=()=>{lab.tabIndex=-1;lab.focus({preventScroll:true});lab.scrollIntoView({block:'center'})}
+}
+
+function refresh(){
+ if(is11){dlg.close();return}
+ let link=document.querySelector('.extra10')
+ if(!link){
+  enrich10(current-1)
+  link=document.createElement('div')
+  link.className='extra10'
+  document.querySelector('article .next').before(link)
+  link.onclick=route
+ }
+ link.innerHTML=data.exam?btn('tab2','Laufenden Probetest öffnen →'):btn('tab0','Weitere Übungen und Fortschritt →')
+}
+const idsAll=names.flatMap((_,i)=>ids(i+1))
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{stored=false}refresh()}
+function start(t,k=current){
+ n=k;tab=t;retry='';feedback=null;confirming=false;historyIndex=0
+ idx=Math.max(0,ids(n).findIndex(id=>!data.answers[id]&&id.startsWith(t===1?'sa':'p'))-(t===1?pool(n).length:0))
+ if(!dlg.open)dlg.showModal()
+ render()
+}
+function item(id){
+ if(db[id])return db[id]
+ const [k,i]=id.split('-'),q=db[k],s=q.steps[i]
+ return {id,n:q.n,stem:q.stem+'<br>'+s.ask,type:s.accept?'fill':'self',why:s.sol,accept:s.accept,answer:s.accept?.[0]}
+}
+const correct=(q,v)=>q.type==='fill'?String(v).trim()!==''&&q.accept.some(a=>Number(String(a).replace('−','-'))===Number(String(v).trim().replace('−','-').replace(',','.'))):q.type==='multi'?JSON.stringify(v)===JSON.stringify(q.ans):v===q.ans
+const textOpt=(q,i)=>q.type==='tf'?['Richtig','Falsch'][i]:q.opts[i].t
+function response(q,v){
+ if(q.type==='self')return ''
+ if(q.type==='fill')return '<input type="text" aria-label="Dein Ergebnis" placeholder="Zahl eingeben" autocomplete="off" value="'+esc(v)+'">'
+ return (q.type==='multi'?'<p class="muted">Mehrere Antworten möglich</p>':'')+q.opts.map((o,i)=>'<label><input name="'+q.id+'" type="'+(q.type==='multi'?'checkbox':'radio')+'" value="'+i+'" '+([v].flat().includes(i)?'checked':'')+'>'+textOpt(q,i)+'</label>').join('')
+}
+function read(q,box){
+ if(q.type==='fill')return box.querySelector('input').value.trim()
+ const vals=[...box.querySelectorAll('input:checked')].map(e=>Number(e.value))
+ return q.type==='multi'?vals:vals[0]
+}
+function explain(q,v,ok){
+ const fmt=x=>x==null||x===''||Array.isArray(x)&&!x.length?'offen':q.type==='fill'?esc(x):[x].flat().map(i=>textOpt(q,i)).join(', ')
+ return '<div class="'+(ok?'good':'bad')+'"><b>'+(ok?'Richtig':'Noch üben')+'</b>'+(q.type==='self'?'':' · Deine Antwort: '+fmt(v))+'</div><p>'+q.why+'</p>'+(q.type==='fill'&&!ok?'<b>Ergebnis: '+q.answer+'</b>':'')+(q.opts&&q.type!=='tf'?q.opts.map((o,i)=>'<p class="muted">'+([q.ans].flat().includes(i)?'✓ ':'✗ ')+textOpt(q,i)+' · '+o.why+'</p>').join(''):'')
+}
+function remember(id,ok){
+ data.errors=data.errors.filter(x=>x!==id)
+ if(!ok)data.errors.push(id)
+}
+function record(v,ok){
+ const id=active().id,old=data.answers[id]
+ feedback={ok,v}
+ if(!id.startsWith('m'))data.answers[id]={...feedback,first:old?.first??ok,tries:(old?.tries||0)+1}
+ remember(id,ok);save();render()
+}
+const list=()=>tab===1?ids(n).slice(pool(n).length):pool(n).map(q=>q.id)
+const active=()=>item(retry||list()[idx])
+function context(q){
+ if(q.id.startsWith('m'))return ''
+ if(q.n!==1&&q.n!==4)return ''
+ const rows='<span class="training-matrix">'+('1 −1 0 0 1 −1 0 0 3 0 4 −2 4 −1 4 −2').split(' ').map(t=>'<span>'+t+'</span>').join('')+'</span>'
+ const info=q.n===1?'χ<sub>A</sub>(X) = X³(X − 2)<br>Die Zweierkette steht in J zuerst, mit Av₂ = v₁.':'v₁ = (1, 0, −1, 0)ᵀ<br>v₂ = (0, 1, 1, 2)ᵀ<br>σ(u,v) = uᵀMv'
+ return '<div class="training-data"><span>'+(q.n===1?'A':'M')+' = '+rows+'</span><span class="muted">'+info+'</span></div>'
+
+}
+function exercise(){
+ const q=active(),a=feedback
+ let html=retry?btn('tab3','← Zum Fehlerheft'):'<div class="flex">'+names.map((name,i)=>btn('pick'+(i+1),'A'+(i+1),'','aria-pressed="'+(n===i+1)+'" title="'+name+'"')).join('')+'</div><h2>'+names[n-1]+'</h2><div class="flex">'+list().map((id,i)=>btn('idx'+i,(tab===1?'Schritt ':'')+(i+1)+(data.answers[id]?.ok?' ✓':data.answers[id]?' ·':''),'','aria-pressed="'+(idx===i)+'"')).join('')+'</div>'
+ html+='<div class="card"><small>AUFGABE '+q.n+' · '+(retry?'WIEDERHOLUNG':tab===1?'SCHRITT '+(idx+1)+' / '+list().length:'FRAGE '+(idx+1)+' / '+list().length)+'</small>'+context(q)+'<h3>'+q.stem+'</h3>'
+ if(a)html+=explain(q,a.v,a.ok)
+ else if(q.type==='self')html+='<p>Formuliere deinen Beweis auf Papier und vergleiche ihn mit der Lösung.</p>'+btn('reveal','Lösung zeigen','primary')+'<div hidden id="solution"><p>'+q.why+'</p><div class="flex">'+btn('yes','Mein Beweis stimmt','primary')+btn('no','Noch üben')+'</div></div>'
+ else html+=response(q)+'<p role="status"></p>'+btn('check','Antwort prüfen','primary')
+ html+='</div><div class="flex">'
+ if(a)html+=btn('again','Erneut versuchen')+(retry?btn('tab3','Weiter zum Fehlerheft','primary'):idx+1<list().length?btn('idx'+(idx+1),'Weiter →','primary'):tab===0?btn('pickshort','Zur Kurzaufgabe','primary'):btn('tab4','Zum Fortschritt','primary'))
+ return html+btn('read'+q.n,'Lösungsweg ansehen')+'</div>'
+}
+function progress(){
+ const first=Object.values(data.answers).filter(a=>a.first).length
+ return '<h2>Dein Fortschritt</h2><p>'+total()+' von '+idsAll.length+' Fragen und Teilschritten bearbeitet · '+first+' im ersten Versuch richtig.</p>'+names.map((name,i)=>{
+ const k=i+1,v=count(k),l=ids(k).length
+ return '<div class="card"><b>'+k+' · '+name+'</b> · '+v+' / '+l+meter(v,l)+'<div class="flex">'+btn('practice'+k,'Selbsttest')+btn('short'+k,'Kurzaufgabe')+'</div></div>'}).join('')+'<h3>Probetests</h3>'+(data.history.map((h,i)=>btn('history'+i,new Date(h.at).toLocaleString('de-DE')+' · '+h.score+' / 6 richtig')).join('')||'<p>Noch kein Test abgegeben.</p>')+'<p>Deine Ergebnisse bleiben in diesem Browser. Der Export enthält auch deine Antworten und Fehler.</p>'+btn('export','Fortschritt exportieren')
+}
+function errors(){
+ return '<h2>Fehlerheft</h2><p>Falsche, offene und markierte Testfragen kannst du hier gezielt wiederholen. Sobald du eine Frage richtig löst, verschwindet sie aus der Liste.</p>'+(data.errors.map(id=>{const q=item(id);return '<div class="card"><small>AUFGABE '+q.n+'</small>'+context(q)+'<h3>'+q.stem+'</h3><div class="flex">'+btn('retry'+id,'Wiederholen','primary')+btn('read'+q.n,'Zur Erklärung')+'</div></div>'}).join('')||'<div class="good">Keine offenen Wiederholungen.</div>'+btn('tab0','Zum Selbsttest'))
+}
+function begin(){
+ const mins=Number(el('select').value)
+ const paper=['tf','fill'].flatMap(type=>[1,2,3].map(g=>{
+ const a=M.filter(q=>q.type===type&&q.g==='g'+g)
+ return a[Math.floor(Math.random()*a.length)].id
+ }))
+ data.exam={paper,mins,end:mins?Date.now()+mins*60000:0,draft:{},flags:[]}
+ save();render()
+}
+function finish(auto=false){
+ const h=data.exam
+ if(!h)return
+ h.at=Date.now();h.auto=auto;h.score=0
+ for(const id of h.paper){const ok=correct(db[id],h.draft[id]);if(ok)h.score++;if(!ok||h.flags.includes(id))remember(id,false)}
+ data.history.unshift(h);data.exam=null;save();confirming=false
+ if(dlg.open&&tab===2&&!retry){historyIndex=0;tab=5;render()}
+}
+function test(){
+ const h=data.exam
+ if(!h)return '<h2>Probetest</h2><p>Je drei Richtig/Falsch- und Rechenfragen aus einem eigenen Pool von zwölf Fragen. Jede Aufgabe zählt einen Punkt. Das Format ist frei gewählt.</p><div class="card"><h3>Zeitlimit</h3><div class="flex"><select aria-label="Zeitlimit"><option value="10">10 Minuten</option><option value="20">20 Minuten</option><option value="0">Ohne Zeitlimit</option></select>'+btn('begin','Test starten','primary')+'</div><p>Der Timer läuft auch beim Schließen weiter. Bei Zeitablauf wird automatisch abgegeben. Markierte Fragen landen im Fehlerheft.</p></div>'
+ return '<h2>Probetest</h2>'+h.paper.map((id,i)=>'<div class="card" data-id="'+id+'"><div class="flex"><small>FRAGE '+(i+1)+' · A'+db[id].n+'</small>'+btn('flag'+id,h.flags.includes(id)?'Markiert ✓':'Markieren','','aria-pressed="'+h.flags.includes(id)+'"')+'</div><h3>'+db[id].stem+'</h3>'+response(db[id],h.draft[id])+'</div>').join('')+'<div id="hand">'+btn('finish','Test abgeben','primary')+'</div>'
+}
+function result(){
+ const h=data.history[historyIndex]
+ return '<h2>'+h.score+' von 6 richtig</h2><p>'+(h.auto?'Zeit abgelaufen · automatisch abgegeben':'Test abgegeben')+'</p><div class="flex">'+btn('tab3','Fehlerheft','primary')+btn('tab2','Zum Probetest')+'</div>'+h.paper.map((id,i)=>'<div class="card"><small>FRAGE '+(i+1)+(h.flags.includes(id)?' · MARKIERT':'')+'</small><h3>'+db[id].stem+'</h3>'+explain(db[id],h.draft[id],correct(db[id],h.draft[id]))+'</div>').join('')
+}
+function tick(){
+ const h=data.exam
+ if(!h?.end)return
+ const t=Math.ceil((h.end-Date.now())/1000)
+ if(t<=0)return finish(true)
+ if(el('.timer'))el('.timer').textContent='Test · '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+}
+function render(){
+ dlg.innerHTML='<div class="top"><div class="flex"><b>Blatt 10 · Training</b><span class="timer"></span>'+btn('close','Schließen')+'</div><div class="flex tabs">'+tabs.map((t,i)=>btn('tab'+i,t,'','aria-pressed="'+(i===(tab===5?2:tab))+'"')).join('')+'</div></div><div class="body">'+(stored?'':'<p class="bad">Speichern im Browser nicht möglich. Exportiere deinen Fortschritt vor dem Schließen.</p>')+(retry||tab<2?exercise():tab===2?test():tab===3?errors():tab===4?progress():result())+'</div>'
+ dlg.scrollTop=0;tick()
+}
+function route(e){
+ const b=e.target.closest('button[data-act]')
+ if(!b)return
+ const a=b.dataset.act,k=Number(a.slice(-1))
+ if(a.startsWith('tab'))return start(k)
+ if(a==='close')return dlg.close()
+ if(a.startsWith('read')){dlg.close();if(k!==current)show(k-1);document.querySelector('article').scrollIntoView();return}
+ if(a==='pickshort')return start(1,n)
+ if(a.startsWith('pick'))return start(tab,k)
+ if(a.startsWith('practice'))return start(0,k)
+ if(a.startsWith('short'))return start(1,k)
+ if(a.startsWith('idx')){idx=k;feedback=null}
+ if(a.startsWith('retry')){retry=a.slice(5);feedback=null}
+ if(a==='again')feedback=null
+ if(a==='reveal'){el('#solution').hidden=false;b.remove();return}
+ if(a==='yes'||a==='no')return record(null,a==='yes')
+ if(a==='check'){
+ const q=active(),v=read(q,dlg)
+ if(v==null||v===''||Array.isArray(v)&&!v.length){el('[role=status]').textContent='Bitte gib zuerst eine Antwort.';return}
+ return record(v,correct(q,v))
+ }
+ if(a==='begin')return begin()
+ if(a.startsWith('flag')){
+ const id=a.slice(4),f=data.exam.flags
+ if(f.includes(id))f.splice(f.indexOf(id),1);else f.push(id)
+ b.textContent=f.includes(id)?'Markiert ✓':'Markieren';b.setAttribute('aria-pressed',f.includes(id));save();return
+ }
+ if(a==='finish'){
+ const h=data.exam,blank=h.paper.filter(id=>!String(h.draft[id]??'').trim()).length
+ el('#hand').innerHTML='<p>'+blank+' von 6 Fragen offen. Jetzt abgeben?</p><div class="flex">'+btn('submit','Endgültig abgeben','primary')+btn('cancel','Zurück')+'</div>';el('#hand').scrollIntoView({block:'nearest'});return
+ }
+ if(a==='cancel'){el('#hand').innerHTML=btn('finish','Test abgeben','primary');return}
+ if(a==='submit')return finish()
+ if(a.startsWith('history')){historyIndex=Number(a.slice(7));tab=5}
+ if(a==='export'){
+ const link=document.createElement('a');link.download='Blatt-10-Fortschritt.json'
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({blatt:10,...data,fragen:db},null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);return
+ }
+ render()
+}
+dlg.oninput=e=>{
+ const box=e.target.closest('[data-id]')
+ if(!box||!data.exam)return
+ const id=box.dataset.id;data.exam.draft[id]=read(db[id],box);save()
+ const hand=el('#hand');if(hand.querySelector('[data-act=submit]'))hand.innerHTML=btn('finish','Test abgeben','primary')
+}
+dlg.onkeydown=e=>{if(e.key==='Enter'&&e.target.type==='text')el('[data-act=check]')?.click()}
+dlg.onclick=bar.onclick=route
+window.updateTraining=i=>{current=i+1;refresh()}
+setInterval(tick,1000);tick()
+})()
+;
 window.addEventListener('hashchange',switchSheet)
 switchSheet()
 </script></html>
