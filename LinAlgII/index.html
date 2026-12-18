@@ -1018,7 +1018,7 @@ function switchSheet(){
  const number=is11?11:10
  document.title='Übungsblatt '+number+' · Lineare Algebra II und Geometrie'
  $('h1 em').textContent=number
- $('main>section p').textContent=is11?sheet11.length+' Aufgaben · '+sheet11.reduce((n,t)=>n+t[3].length,0)+' Schritte · 7 interaktive Beispiele':summary10
+ $('main>section p').textContent=is11?sheet11.length+' Aufgaben · '+sheet11.reduce((n,t)=>n+t[3].length,0)+' Schritte · 12 interaktive Beispiele':summary10
  for(const a of document.querySelectorAll('#sheets a')){
   if(a.hash==='#blatt-'+number)a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')
@@ -1097,11 +1097,105 @@ ask:'Würde die Grenzwertform auf dem Raum der konstanten reellen Folgen ein Ska
 hint:'Welche konstante Folge hat Grenzwert null?',
 solution:'Nur die Folge (0, 0, …). Für eine konstante Folge mit Wert c ist die Form mit sich selbst gleich c². Das ist für c ≠ 0 positiv. Symmetrie und Bilinearität bleiben beim Einschränken erhalten.'
 }]
-function enrich10(i){
- const l=lessons10[i], lab=document.createElement('div')
+const lessons11=[
+{
+ title:'Wie misst die Matrix eine Länge?',
+ lead:'Vergleiche x = (1, t)ᵀ mit seiner üblichen Länge. Schiebe t von −1 über 0 nach 1. Was ändert sich beim Vorzeichenwechsel?',
+ label:'Zweite Koordinate t',range:[-2,2,-1,0.25],
+ evaluate(t){
+  const q=9-4*t+25*t*t
+  return ['σ(x,x) = 9 − 4t + 25t² = '+de11(q),'Länge nach σ ≈ '+de11(Math.sqrt(q))+' · Standardlänge ≈ '+de11(Math.hypot(1,t)),
+   t===0?'Für (1, 0)ᵀ bleibt nur die 9 übrig. Die Länge ist die Wurzel daraus, also 3.':'Der gemischte Term −4t trägt '+de11(-4*t)+' bei. Wechselst du von t zu −t, wechselt nur dieser Beitrag sein Vorzeichen. In der Standardlänge kommt t nur als Quadrat vor.']
+ },
+ end:'Die Matrix ist symmetrisch. Die quadratische Ergänzung ergibt (3x₁ − ⅔x₂)² + (221/9)x₂². Damit beide Summanden verschwinden, muss erst x₂ = 0 und dann x₁ = 0 gelten. Für v = (1, −1)ᵀ ist die Länge √38.',
+ ask:'Welche Länge hat 2v bezüglich σ? Musst du dafür die Matrix noch einmal ausmultiplizieren?',
+ hint:'Ziehe die 2 aus beiden Eingaben von σ(2v, 2v) heraus. Was passiert beim Wurzelziehen?',
+ solution:'Die quadrierte Länge vervierfacht sich auf 4 · 38. Die Länge selbst verdoppelt sich auf 2√38. Allgemein gilt ‖av‖ = |a| ‖v‖.'
+},
+{
+ title:'Warum gleichen sich die Diagonalen aus?',
+ lead:'Halte v = (2, 0)ᵀ fest. Verändere bei w = (t, 1)ᵀ die erste Koordinate. Orange zeigt v + w, die gestrichelte Linie die zweite Diagonale v − w.',
+ label:'Erste Koordinate t',range:[-2,2,1,0.25],
+ evaluate(t){
+  const a=(2+t)**2+1,b=(2-t)**2+1
+  return ['‖v + w‖² + ‖v − w‖²',de11(a)+' + '+de11(b)+' = '+de11(a+b),
+   'Die beiden Mischterme sind '+de11(4*t)+' und '+de11(-4*t)+'. '+(t===0?'Hier ist v · w = 0. Pythagoras gilt für jede der beiden Diagonalen.':'Sie heben sich beim Addieren auf. Die Summe der beiden Seitenquadrate ist ‖v‖² + ‖w‖² = '+de11(5+t*t)+'. Die Diagonalen liefern zusammen das Doppelte.'),
+   shape11(2,0,t,1,true)]
+ },
+ end:'Beim Ausmultiplizieren entstehen die Mischterme ±2 Re ⟨v,w⟩. Für orthogonale Vektoren verschwinden sie einzeln. Für die Parallelogrammregel reicht es, dass sie sich beim Addieren aufheben.',
+ ask:'In einem komplexen Skalarproduktraum ist ⟨v,w⟩ = i. Gilt die Gleichung von Pythagoras? Sind v und w orthogonal?',
+ hint:'Vergleiche den Realteil von i mit der Zahl i selbst.',
+ solution:'Die Gleichung gilt, denn Re(i) = 0. Orthogonal sind die Vektoren trotzdem nicht, weil ihr Skalarprodukt i ≠ 0 ist. Die Umkehrung benötigt im komplexen Fall also mehr als die Normgleichung allein.'
+},
+{
+ title:'Wann wird aus der Ungleichung eine Gleichung?',
+ lead:'Die Seiten x = (1, 2)ᵀ und y = (2, t)ᵀ spannen ein Parallelogramm auf. Seine Fläche ist |t − 4|. Ziehe t bis 4 und beobachte den Unterschied D zwischen den beiden quadrierten Seiten der Ungleichung.',
+ label:'Zweite Koordinate t',range:[-1,5,1,0.25],
+ evaluate(t){
+  const a=5*(4+t*t),b=(2+2*t)**2
+  return ['D = ‖x‖² ‖y‖² − (x · y)²',de11(a)+' − '+de11(b)+' = '+de11((t-4)**2),
+   t===4?'Jetzt ist y = 2x. Beide Vektoren liegen auf derselben Geraden, die Fläche ist null und Cauchy-Schwarz gilt mit Gleichheit.':'Die Fläche ist '+de11(Math.abs(t-4))+'. Ihr Quadrat ist genau D. Auch wenn t − 4 negativ ist, kann dieses Quadrat nie negativ werden.',
+   shape11(1,2,2,t,false)]
+ },
+ end:'Für n = 1 ist D immer null. Für n = 2 bleibt ein Quadrat, für n = 3 eine Summe aus drei Quadraten. Damit ist D jeweils mindestens null. Gleichheit gilt genau bei linear abhängigen Vektoren, auch wenn einer der Vektoren null ist.',
+ ask:'Gilt auch für y = −2x Gleichheit, obwohl die Vektoren bei x ≠ 0 in entgegengesetzte Richtungen zeigen?',
+ hint:'Auf der linken Seite von Cauchy-Schwarz steht der Betrag des Skalarprodukts.',
+ solution:'Ja. Es gilt |x · (−2x)| = 2‖x‖² und ‖x‖ ‖−2x‖ = 2‖x‖². Das Minuszeichen ändert die Richtung, aber der Betrag entfernt es.'
+},
+{
+ title:'Wie viel vom Winkel steckt in einer Koordinate?',
+ lead:'Lass x = (−1, 0, 1, 2)ᵀ unverändert. Ersetze bei y = (0, 1, 0, 1)ᵀ den letzten Eintrag durch t. Nur die vierte Stelle trägt zum Skalarprodukt bei. Bei t = 1 erhältst du wieder die Aufgabe.',
+ label:'Vierte Koordinate t',range:[-2,2,1,0.25],
+ evaluate(t){
+  const c=2*t/Math.sqrt(6*(1+t*t)),a=Math.acos(c)
+  return ['x · y = '+de11(2*t)+',  cos α ≈ '+de11(c),'α ≈ '+de11(a*180/Math.PI,2)+'°',
+   t===0?'Der Zähler ist null. Beide Vektoren haben positive Länge und stehen senkrecht aufeinander.':'Der Nenner √6 · √(1 + t²) ist positiv. '+(t>0?'Das positive Skalarprodukt ergibt einen spitzen Winkel.':'Das negative Skalarprodukt ergibt einen stumpfen Winkel.')+' Die Skizze zeigt den Winkel in der Ebene, die beide Vektoren aufspannen.',
+   '<svg viewBox="0 0 300 132" width="360" role="img" aria-label="Winkelskizze mit normierten Richtungen"><path d="M145 113H263" stroke="#264e78" stroke-width="3"/><path d="M145 113L'+(145+94*c)+' '+(113-94*Math.sin(a))+'" stroke="#db541f" stroke-width="3"/><path d="M177 113A32 32 0 0 0 '+(145+32*c)+' '+(113-32*Math.sin(a))+'" fill="none" stroke="#267366" stroke-width="2"/><text x="269" y="118">x</text><text x="'+(140+104*c)+'" y="'+(114-100*Math.sin(a))+'">y</text></svg>']
+ },
+ end:'Für die gegebenen Vektoren ist x · y = 2 und das Produkt der Längen 2√3. Damit ist α = arccos(1/√3) ≈ 54,74°. Für z berechnest du unabhängig davon die Länge √41.',
+ ask:'Welchen Winkel bilden x und 3y? Und was passiert, wenn du y durch den Nullvektor ersetzt?',
+ hint:'Vergleiche den Faktor im Zähler mit dem in der Norm von 3y.',
+ solution:'Der Faktor 3 kürzt sich heraus. Der Winkel bleibt 54,74° gerundet. Für den Nullvektor wäre der Nenner null. Ein Winkel mit ihm ist daher nicht definiert.'
+},
+{
+ title:'Was passiert beim Verschieben der Geraden?',
+ lead:'Auf der Geraden 2x₁ + x₂ = b liegen die Punkte P = (0, b) und Q = (1, b − 2). Verschiebe die Gerade, indem du b änderst. Achte auf den Unterschied zwischen den Punkten und ihrer Differenz.',
+ label:'Rechte Seite b',range:[-3,5,3,1],
+ evaluate(b){
+  return ['P = (0, '+b+') · Q = (1, '+(b-2)+')','Q − P = (1, −2)ᵀ',
+   'Für s = (2, 1)ᵀ gilt s · P = s · Q = '+b+'. '+(b===0?'Hier verläuft die Gerade durch den Ursprung.':'Beide Produkte sind von null verschieden.')+' Beim Subtrahieren bleibt immer s · (Q − P) = 2 − 2 = 0.']
+ },
+ end:'Für L = v + ℝw ist jede Punktdifferenz ein Vielfaches von w. Umgekehrt kommt w selbst als Differenz vor. Daher genügt der Test s · w = 0. In der Gleichungsform ist der Koeffizientenvektor (a₁, a₂)ᵀ eine Normale, sofern er nicht null ist.',
+ ask:'Welche Zahl muss anstelle von k stehen, damit s = (3, k)ᵀ senkrecht zur Geraden mit Richtung w = (2, −1)ᵀ steht?',
+ hint:'Der Stützvektor spielt keine Rolle. Berechne nur s · w.',
+ solution:'Es gilt s · w = 3 · 2 − k = 6 − k. Das Produkt ist genau für k = 6 null. Die Probe liefert (3, 6) · (2, −1) = 0.'
+}]
+function de11(x,digits=4){return x.toLocaleString('de-DE',{maximumFractionDigits:digits})}
+function shape11(a,b,c,d,diagonals){
+ const corners=[[0,0],[a,b],[a+c,b+d],[c,d]]
+ const scale=diagonals?44:23
+ const points=corners.map(([x,y])=>[150+scale*(x-(a+c)/2),92.5-scale*(y-(b+d)/2)].join(','))
+ return '<svg viewBox="0 '+(diagonals?'42 300 101':'0 300 185')+'"  width="360" role="img" aria-label="'+(diagonals?'Parallelogramm mit beiden Diagonalen':'Aufgespannte Fläche der beiden Vektoren')+'"><polygon points="'+points.join(' ')+'" fill="#dbe9f5" stroke="#416891" stroke-width="2"/>'+
+ (diagonals?'<path d="M'+points[0]+'L'+points[2]+'" stroke="#d45423" stroke-width="3"/><path d="M'+points[3]+'L'+points[1]+'" stroke="#203956" stroke-width="3" stroke-dasharray="6 4"/>':'<path d="M'+points[0]+'L'+points[3]+'" stroke="#d45423" stroke-width="3"/><path d="M'+points[0]+'L'+points[1]+'" stroke="#203956" stroke-width="3"/>')+
+ points.map(p=>'<circle cx="'+p.split(',')[0]+'" cy="'+p.split(',')[1]+'" r="3" fill="#203956"/>').join('')+'</svg>'
+}
+function slider11(l,lab){
+ const [min,max,value,step]=l.range
+ lab.insertAdjacentHTML('beforeend','<label for="parameter11">'+l.label+' = <b></b></label><input id="parameter11" type="range" min="'+min+'" max="'+max+'" value="'+value+'" step="'+step+'"><div class="out10" aria-live="polite"></div>')
+ const slider=lab.querySelector('input')
+ function draw(){
+  const t=Number(slider.value),[formula,result,reason,pic='']=l.evaluate(t)
+  lab.querySelector('label b').textContent=de11(t)
+  lab.querySelector('.out10').innerHTML=pic+'<div class="math10"><b>'+formula+'</b><span>'+result+'</span></div><p>'+reason+'</p>'
+ }
+ slider.oninput=draw;draw()
+}
+
+function enrichLesson(i){
+ const l=(is11?lessons11:lessons10)[i], lab=document.createElement('div')
  lab.className='learn10'
  lab.innerHTML='<small>ANSCHAULICHES BEISPIEL</small><h3>'+l.title+'</h3><p>'+l.lead+'</p>'
- if(i===4){
+ if(is11){slider11(l,lab)}else if(i===4){
  lab.insertAdjacentHTML('beforeend',"<div class=\"lab\">\n<svg viewBox=\"0 0 320 144\" width=\"360\" aria-hidden=\"true\">\n<path d=\"M15 62H305\" stroke=\"#829bb4\"/><path d=\"M256 10V114\" stroke=\"#c1cbd4\" stroke-dasharray=\"4 4\"/>\n<g fill=\"#285681\"><circle cx=\"64\" cy=\"62\" r=\"6\"/><circle cx=\"160\" cy=\"62\" r=\"6\"/></g>\n<path id=\"stem\" stroke=\"#d45423\" stroke-width=\"3\"/><circle id=\"point\" cx=\"256\" r=\"6\" fill=\"#d45423\"/>\n<g fill=\"#172942\" text-anchor=\"middle\" font-size=\"14\"><text x=\"64\" y=\"136\">f(1) = 0</text><text x=\"160\" y=\"136\">f(2) = 0</text><text x=\"256\" y=\"136\" id=\"value\"></text></g></svg>\n<label for=\"third\">Dritter Funktionswert</label><input id=\"third\" type=\"range\" min=\"-4\" max=\"4\" value=\"3\">\n<output for=\"third\">σ(f,f) = 0² + 0² = 0</output><div aria-live=\"polite\" id=\"meaning\"></div>\n</div>")
  const slider=lab.querySelector('input')
  function update(){
@@ -1130,10 +1224,10 @@ function enrich10(i){
 }
 
 function refresh(){
- if(is11){dlg.close();return}
+ if(is11){dlg.close();if(!document.querySelector('.recap10'))enrichLesson(current-1);return}
  let link=document.querySelector('.extra10')
  if(!link){
-  enrich10(current-1)
+  enrichLesson(current-1)
   link=document.createElement('div')
   link.className='extra10'
   document.querySelector('article .next').before(link)
