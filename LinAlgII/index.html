@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übungsblatt 10 · Lineare Algebra II und Geometrie</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172942;background:#fafaf7;font:16px/1.58 "Segoe UI",sans-serif}main,header{width:min(1120px,91%);margin:auto}header,.row,nav,button,summary{display:flex;align-items:center}header,.row{justify-content:space-between}header{height:74px;border-bottom:1px solid #dcdedc}strong,button,summary{font-weight:600}button{font:600 .93rem "Segoe UI",sans-serif;gap:9px;color:inherit;background:none;border:none;cursor:pointer;padding:10px 14px;border-radius:8px}button:hover,summary:hover{color:#bb451c}header button,dialog button{border:1px solid #d4d8da;background:white}header strong{display:flex;align-items:center;gap:12px;font-size:1.07rem}section{position:relative;padding:38px 0 34px;isolation:isolate}small{font-size:.79rem;letter-spacing:1.6px;font-weight:700;color:#ad421e}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.16;letter-spacing:-.04em}h1{font-size:clamp(3rem,5.6vw,4.6rem);margin:7px 0 12px}em{color:#df5727;font-style:normal}section p,footer{color:#536174}#art{position:absolute;right:0;top:0;width:44%;height:100%;z-index:-1;background:radial-gradient(#bac2cb .8px,transparent 1px) center/14px 14px;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 85%,transparent)}nav{border-bottom:1px solid #cfd5dc;gap:26px}nav button{padding:14px 12px;border-radius:0;color:#576475;border-bottom:3px solid transparent;margin-bottom:-1px;font-size:1rem}nav [aria-pressed=true]{color:#bf4316;border-color:#e55a25}article{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:38px;padding:34px 0 70px}h2{font-size:2.4rem;margin-bottom:16px}aside,.box,details.step,dialog{background:white;border:1px solid #dde1e1;border-radius:15px}aside{align-self:start;padding:22px;background:#eff4f7;border-color:#dbe4eb}h3{font-size:1.12rem;display:flex;gap:10px;align-items:center}aside details{border-bottom:1px solid #d5dfe6}aside details:last-of-type{border:none}summary{cursor:pointer;list-style:none;padding:14px 0;gap:12px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font:22px Arial;margin-left:auto;color:#53657a}details[open]>summary:after{content:"−"}aside p,dialog p{font-size:1rem;color:#394e64;padding-bottom:15px}footer{margin-top:18px;font-size:.88rem}.box{padding:21px 25px}.box small{display:block;margin-bottom:6px}.row{margin:22px 0 10px}.row button{color:#b43e12;padding-right:0}.step{margin:10px 0;padding:0 21px}.step summary{font-size:1.06rem;padding:17px 0}.step summary b{display:grid;place-items:center;min-width:30px;height:30px;background:#f0f3f6;border-radius:50%;font-size:.94rem}.step[open] b{color:white;background:#d95324}.step div{padding:0 6px 20px 42px;color:#304158}.step p+p{margin-top:10px}figure{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:14px 0;background:#f6f7fa;border-radius:10px;padding:14px 10px;text-align:center;font:1.23rem/1.5 "Cambria Math",Georgia,serif;color:#162d50;overflow-wrap:anywhere}.box figure{background:none;padding:0;margin:15px 0 0;gap:26px}.matrix{display:inline-grid;vertical-align:middle;border-inline:1.6px solid;border-radius:12px/50%;padding:2px 12px;column-gap:13px;line-height:1.29}.matrix span{text-align:right;min-width:1em}.pair{display:inline-flex;align-items:center;gap:8px}dialog{color:inherit;width:min(560px,94%);padding:24px}dialog::backdrop{background:#10203966}dialog .row{margin:0 0 14px}input{width:100%;font:inherit;padding:10px;border:1px solid #becad6;border-radius:8px;margin-bottom:14px}.next{background:#192f4b;color:white;margin:20px 0 0 auto;padding:13px 20px}.next:hover{background:#324e70;color:white}sub,sup{line-height:0}
+@media(max-width:850px){article{grid-template-columns:100%;gap:24px}nav{justify-content:space-between;gap:0}#art{width:37%}section p{max-width:60%}}
+@media(max-width:650px){header strong{font-size:.9rem;line-height:1.2;max-width:62%}header button{padding:9px}#art{width:36%;height:100px;right:-3%;top:10px}section{padding:23px 0 14px}section p{max-width:none;font-size:.95rem}h1{font-size:8vw;margin-bottom:18px}nav button{font-size:.87rem;padding:12px 4px}nav button span{display:none}nav button:before{content:'A'}nav button{gap:2px}h2{font-size:2rem}article{padding-top:23px}.box,.step{padding:14px}.step{padding-block:0}.step div{padding-left:0}figure{font-size:1.08rem}.matrix{column-gap:7px}.box figure{gap:12px}.row button{font-size:.86rem}small{font-size:.72rem}}
+.note{background:#fff4e9;border-left:3px solid #e36630;padding:12px 15px;margin-top:14px;color:#53311e}.step .lines{background:#f1f5f9;padding:14px 18px;font:1.15rem/1.5 "Cambria Math",Georgia,serif;margin:14px 0;border-radius:10px;overflow-wrap:anywhere}.lines p+p{margin-top:5px}.step div{overflow-wrap:anywhere}.step div,.box{line-height:1.69}article>div{min-width:0}aside{position:sticky;top:15px;max-height:calc(100vh - 30px);overflow:auto}.step summary{line-height:1.4}.step{scroll-margin:20px}.step[open]{border-color:#bcccd8}.step[open] summary:after{color:#c14a20}.step div .advance{padding:10px 14px;margin:17px 0 0;background:#e6edf5;color:#193859}.advance:hover{background:#d7e5f4!important}.box small{letter-spacing:1px}dialog{max-height:85vh}dialog .row{position:sticky;top:-24px;background:white;padding:8px 0}figure .pair{max-width:100%} @media(max-width:850px){aside{position:static;max-height:none}h2{overflow-wrap:anywhere}}@media(max-width:500px){.step .lines{padding:10px}.step summary{font-size:1rem}.row h3{font-size:1rem}.step div{padding-right:0}figure{padding-inline:3px}.matrix{font-size:1.02rem}}
+.intro{margin:16px 0;padding:16px 20px;background:#edf3fa;border-radius:12px}.intro small{display:block;margin-bottom:6px;color:#294c74}.intro>span{display:block;font-size:.88rem;margin-top:8px;color:#435875}.term{display:inline;padding:0;border-radius:0;font:inherit;color:#214f81;text-decoration:underline dotted;text-underline-offset:4px}.term:hover,.term:focus-visible{background:#ffeadc;color:#9e3713}.intro .lines,dialog .lines{padding:10px 0;font:1.12rem/1.6 "Cambria Math",serif}.intro .note,dialog .note{padding:12px}.intro .lines p,dialog .lines p{padding:0}aside .lines{font-size:.96rem}aside .lines p{padding-bottom:8px}
+.step .purpose,.step .reason{padding:12px 15px;border-radius:9px;background:#edf3fa;margin:0 0 16px}.step .reason{background:#edf6f1;margin:18px 0 0}.reason strong,.purpose strong{color:#21517b;margin-right:6px}.reason strong{color:#186045}.how{display:block;color:#546679;margin-bottom:6px}.step .visual{margin:18px 0;padding:16px;background:#fafbfd;border:1px solid #d5dfe9;border-radius:12px}.step .choices{padding:0;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.choices button{font-size:.9rem;border:1px solid #c6d5e4;background:white;padding:8px 11px}.choices button[aria-pressed=true]{background:#214e77;color:white;border-color:#214e77}.visual output{display:block}.visual svg{display:block;width:100%;max-width:375px;margin:12px auto}.visual text{font:14px "Segoe UI",sans-serif;fill:#223e5b;text-anchor:middle}.picrow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;margin:16px 0;font:1.15rem Georgia,serif}.gridmat{display:inline-grid;grid-template-columns:repeat(var(--cols),1fr);padding:2px 6px;border-inline:2px solid #264768;border-radius:9px/50%}.gridmat span,.node{padding:5px;text-align:center;min-width:1.6em}.node{font-size:1.4rem;background:#e6edf6;border-radius:10px;min-width:50px;padding:12px}.paint{background:#ffdebc;color:#8d3109;font-weight:700}.flow{text-align:center}.visual output p{text-align:center}@media(max-width:550px){.step .visual{padding:10px}.picrow{font-size:1rem;gap:5px}.gridmat span{padding:3px;min-width:1.35em}.gridmat{padding:2px 3px}.step .purpose,.step .reason{padding:10px}}.step .rulebox{padding:14px 18px;margin:0 0 16px;border:1px solid #d5dfe9;border-left:3px solid #507da5;border-radius:8px;background:#fcfdff}.rulebox small{display:block;color:#3a5774;letter-spacing:1px;margin-bottom:4px}.rulebox p+small{margin-top:12px}.rulebox p:first-of-type,.calcline{font:1.19rem/1.6 "Cambria Math",Georgia,serif;color:#172e4b}.inkA{color:#1454a0;font-weight:600}.inkB{color:#a0390f;font-weight:600}.step .match{padding:0}.match table{width:100%;border-collapse:collapse;text-align:center;margin:15px 0;font-variant-numeric:tabular-nums}.match td,.match th{padding:7px 3px;border:1px solid #dbe3eb}.match td{width:17%}.match .inkA{background:#edf5ff}.match .inkB{background:#fff3e9}.match .total{background:#eff6f2;font-weight:600}.match caption{text-align:left;margin-bottom:6px;font-weight:600}.match .calcline{padding:14px 10px;background:#f6f7fa;border-radius:9px;margin:12px 0;text-align:center}.calcline>span{white-space:nowrap;display:inline-block}@media(max-width:550px){.step .rulebox{padding:12px}.match .calcline,.rulebox p:first-of-type{font-size:1.08rem}.match td{width:15%}}.intro h3{margin:4px 0 8px;display:block;line-height:1.35}.step .basisExample{padding:10px 12px;border-left:3px solid #2e6887;background:#eff6fc;margin:8px 0 16px}.basisExample strong+p{margin-top:7px}.step .reason{margin:14px 0 0}.step .purpose{margin-bottom:12px}.calc{border-block:1px solid #d5dfe9;margin-top:16px}.step .calc summary{font-size:1rem;color:#204e74;padding:12px 0}.step .calc[open] summary{color:#243a53}.calc .term{display:inline}.filterCalc{display:flex;align-items:center;gap:8px;font-size:.94rem;color:#365270;cursor:pointer;margin:0 0 15px}.filterCalc input{width:18px;height:18px;accent-color:#23587d;margin:0}.step .concept{margin:10px 0 12px}.step .reason strong{display:block;color:#17553c;margin-bottom:4px}.step .concept .term,.purpose .term,.reason .term{font-weight:inherit}
+#sheets{display:flex;gap:4px;padding:4px;background:#e9edf1;border-radius:11px;margin-left:auto;margin-right:20px}
+#sheets a{padding:6px 16px;font-weight:600;color:#41546d;text-decoration:none;border-radius:8px;white-space:nowrap}
+#sheets a:hover{color:#ad421e}
+#sheets a[aria-current]{background:#192f4b;color:white}
+.visual label:has(input[type=range]){display:flex;gap:15px;margin:12px 0;align-items:center}
+.visual input[type=range]{accent-color:#ba431b;flex:1;min-width:0}
+.choices+div[aria-live]{margin-top:12px}
+.step .lines,.box .lines,.rulebox{overflow-wrap:anywhere}
+@media(max-width:760px){header{flex-wrap:wrap;height:auto;padding:12px 0;gap:12px}#sheets{order:3;margin:0;width:100%;text-align:center}#sheets a{flex:1}}
+header .portal{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 13px;border:1px solid #d4d8da;border-radius:8px;background:white;color:inherit;text-decoration:none;font:600 .93rem "Segoe UI",sans-serif}
+header .portal:hover{color:#bb451c;border-color:currentColor}
+header .portal:focus-visible{outline:3px solid #e76b36;outline-offset:3px}
+header .portal{margin-left:auto;margin-right:12px}
+#sheets{margin:0 12px 0 0}
+@media(max-width:860px){
+ header{display:grid;grid-template-columns:1fr auto;gap:10px;height:auto;padding:12px 0}
+ header strong{max-width:none}header .portal{margin:0;padding:8px}
+ #sheets{order:0;width:auto;margin:0}#sheets a{flex:1;text-align:center;padding:6px 4px}
+ header button{justify-content:center;padding:10px 6px}
+}
+@media(max-width:370px){header strong{gap:6px}header strong svg{flex:none;width:25px}#sheets a{font-size:.875rem}}
+</style>
+<header><strong><svg width="35" height="38" viewBox="0 0 36 38" fill="#192f4b"><path d="M1 27l17-9 17 9-17 9z"/><path fill="#6887ad" d="M1 19l17-9 17 9-17 9z"/><path fill="#ed632f" d="M1 11l17-9 17 9-17 9z"/></svg>Lineare Algebra II und Geometrie</strong><a class="portal" href="../index.html" aria-label="Startseite" title="Zurück zur Startseite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9v12h5v-7h4v7h5V9"/></svg><span>Startseite</span></a><div id="sheets" role="navigation" aria-label="Übungsblätter"><a href="#blatt-10">Blatt 10</a><a href="#blatt-11">Blatt 11</a></div><button onclick="lex.showModal();searchBox.focus()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>Glossar</button></header>
+<main><section><svg id="art" viewBox="0 0 450 220" aria-hidden="true"></svg><small>WS 2026/27 · LVA 405.081</small><h1>Übungsblatt <em>10</em></h1><p>5 Aufgaben · 44 Schritte · 8 interaktive Beispiele</p></section><nav aria-label="Aufgaben"></nav><article></article></main>
+<dialog id="lex"><div class="row"><h3>Glossar</h3><button onclick="lex.close()" aria-label="Schließen">×</button></div><input id="searchBox" placeholder="Begriff oder Symbol suchen" aria-label="Glossar durchsuchen"><div id="defs"></div></dialog>
+<script>
+const $=q=>document.querySelector(q)
+function plane([x,y],[a,b],[c,d],color){
+let path=''
+for(let i=0;i<=8;i++){let t=i/8;path+='M'+(x+t*a)+' '+(y+t*b)+'l'+c+' '+d+'M'+(x+t*c)+' '+(y+t*d)+'l'+a+' '+b}
+return '<g stroke="'+color+'"><path fill="'+color+'" fill-opacity=".19" d="M'+x+' '+y+'l'+a+' '+b+' '+c+' '+d+' '+(-a)+' '+(-b)+'Z"/><path fill="none" stroke-width=".7" d="'+path+'"/></g>'}
+art.innerHTML='<path d="M69 166L383 48M73 56L380 178M223 9V211" stroke="#60738e" stroke-dasharray="4 4"/>'+plane([223,198],[-111,-44],[30,-100],'#41659b')+plane([223,198],[117,-44],[30,-100],'#d84a13')+plane([253,98],[-111,-44],[117,-44],'#375882').replaceAll('none','none')
+const mat=s=>'<span class="matrix" style="grid-template-columns:repeat('+s.split('/')[0].split(' ').length+',auto)">'+s.split(/[ /]/).map(x=>'<span>'+x+'</span>').join('')+'</span>'
+const A=mat('1 −1 0 0/1 −1 0 0/3 0 4 −2/4 −1 4 −2')
+const f=(...a)=>'<figure>'+a.map(x=>'<span>'+x+'</span>').join('')+'</figure>'
+const pair=(n,m)=>'<span class="pair">'+n+' = '+m+'</span>'
+const tasks=[
+['Jordan-Normalform','2.3.12–2.3.14','Bestimme eine invertierbare Matrix P ∈ GL₄(ℝ), sodass P⁻¹AP in Jordan-Normalform ist. Das charakteristische Polynom ist gegeben.'+f(pair('A',A),'P<sub>A</sub>(X) = X⁴ − 2X³'),
+[['Eigenwerte ablesen','Klammere X³ aus. So siehst du direkt, wann das Polynom null wird.'+f('P<sub>A</sub>(X) = X³ · (X − 2)')+'Die Nullstellen sind die Eigenwerte. Der Faktor X kommt dreimal vor, X − 2 einmal. Auf der Diagonale von J brauchen wir also <strong>drei Nullen und eine Zwei</strong>.'],
+['Wie viele Blöcke gehören zur Null?','Wir suchen alle Spalten x = (a, b, c, d)ᵀ mit Ax = 0. Jede Zeile von A liefert eine Gleichung.'+f('a − b = 0','3a + 4c − 2d = 0','4a − b + 4c − 2d = 0')+'Die ersten beiden Zeilen sind gleich. Setze b = a ein, dann stimmen auch die letzten beiden Gleichungen überein. Es bleibt d = 3a/2 + 2c.<p>Du kannst a und c frei wählen. Der Kern hat also Dimension 2. Jeder Jordanblock zur Null liefert genau einen unabhängigen Eigenvektor. Drei Plätze auf zwei Blöcke verteilen sich nur als <strong>2 + 1</strong>.</p>'],
+['Eine Kette der Länge 2 finden','Für den Zweierblock suchen wir p₂ mit Ap₂ ≠ 0, aber A²p₂ = 0. So wird p₁ = Ap₂ automatisch zum Eigenvektor für 0.<p>Multipliziere A mit sich selbst. Oben heben sich die ersten beiden Zeilen auf. Die dritte Ergebniszeile ist dreimal Zeile 1 plus viermal Zeile 3 minus zweimal Zeile 4. Die vierte ergibt dasselbe.</p>'+f('A²x = (0, 0, s, s)ᵀ','s = 7a − b + 8c − 4d')+'Wähle a = 1, c = −1 und d = 0. Dann ist s = −1 − b, also passt b = −1.'+f('p₂ = (1, −1, −1, 0)ᵀ','p₁ = Ap₂ = (2, 2, −1, 1)ᵀ')+'Zur Kontrolle gilt Ap₁ = (0, 0, 6 − 4 − 2, 8 − 2 − 4 − 2)ᵀ = 0.'],
+['Die zwei übrigen Spalten ergänzen','Für den zweiten Nullblock wählen wir in Schritt 2 a = 0 und c = 1. Dann sind b = 0 und d = 2. Dieser Vektor ist kein Vielfaches von p₁.'+f('p₃ = (0, 0, 1, 2)ᵀ')+'Für den Eigenwert 2 löse Ax = 2x. Aus a − b = 2a und a − b = 2b folgt a = b = 0. Unten bleibt 4c − 2d = 2c = 2d. Wähle c = d = 1.'+f('p₄ = (0, 0, 1, 1)ᵀ')],
+['P zusammensetzen und prüfen','Schreibe p₁, p₂, p₃, p₄ in dieser Reihenfolge als Spalten. Die Eins über der Diagonale hält fest, dass Ap₂ = p₁.'+f(pair('P',mat('2 1 0 0/2 −1 0 0/−1 −1 1 1/1 0 2 1')),pair('J',mat('0 1 0 0/0 0 0 0/0 0 0 0/0 0 0 2')))+'Oben rechts steht ein Nullblock. Daher ist die Determinante das Produkt der beiden diagonalen Blockdeterminanten, also (−2 − 2) · (1 − 2) = 4 ≠ 0. P ist invertierbar.'+f('AP = (0 | p₁ | 0 | 2p₄) = PJ')+'Die Striche trennen Spalten. Multipliziere links mit P⁻¹. Damit gilt <strong>P⁻¹AP = J</strong>.']],
+[['Eigenwert λ','Ein Vektor x ≠ 0 heißt Eigenvektor, wenn Ax = λx. Die Zahl λ (Lambda) gibt an, mit welchem Faktor A ihn multipliziert. Auch λ = 0 ist erlaubt.'],['P<sub>A</sub>(X) · Polynom','P mit Index A ist das charakteristische Polynom det(XI − A). X ist eine Variable, I die Einheitsmatrix. Die Häufigkeit einer Nullstelle heißt algebraische Vielfachheit.'],['JNF · Jordanblock','Ein Jordanblock hat denselben Eigenwert auf der Diagonale, Einsen direkt darüber und sonst Nullen. In der Jordan-Normalform stehen solche Blöcke entlang der Diagonale.'],['GL₄(ℝ) und P⁻¹','Alle umkehrbaren reellen Matrizen mit vier Zeilen und vier Spalten. P⁻¹ macht P rückgängig. Die Spalten von P bilden die neue Basis.'],['Kern und Dimension','Der Kern enthält alle x mit Ax = 0. Die Dimension zählt frei wählbare Koordinaten. Unabhängige Vektoren lassen sich nicht aus den jeweils übrigen zusammensetzen.'],['Jordankette','Hier schickt A den Hauptvektor p₂ auf p₁ und p₁ auf null. A² bedeutet zweimaliges Anwenden von A.'],['det · Determinante','Eine Kennzahl einer quadratischen Matrix. Genau bei einem Wert ungleich null ist die Matrix umkehrbar. Für zwei Zeilen (a,b) und (c,d) gilt det = ad − bc.']]],
+['Semilineare Fortsetzung','3.1.2–3.1.3','Gegeben sind Vektorräume V und W über K, eine Basis B von V und ζ ∈ Aut(K). Zeige, dass jede Zuordnung f von B nach W genau eine ζ-semilineare Fortsetzung φ auf V besitzt.',
+[['Was ist schon festgelegt?','Für jeden Basisvektor b kennen wir f(b). Jeder Vektor v hat eine eindeutige Darstellung als endliche Summe von Vielfachen der Basisvektoren.'+f('v = ∑ᵢ aᵢ bᵢ')+'Semilinearität verlangt, dass Summen erhalten bleiben und jeder herausgezogene Faktor zuerst durch ζ geht.'],
+['Die Fortsetzung definieren','Ersetze bᵢ durch f(bᵢ) und aᵢ durch ζ(aᵢ).'+f('φ(v) := ∑ᵢ ζ(aᵢ) f(bᵢ)')+'Die eindeutigen Koeffizienten machen die Vorschrift eindeutig auswertbar. Für v = bⱼ ist der j-te Faktor 1, alle anderen sind 0. Da ζ(1) = 1 und ζ(0) = 0, gilt φ(bⱼ) = f(bⱼ).'],
+['Beide Rechenregeln prüfen','Schreibe w = ∑ᵢ cᵢ bᵢ. Ergänze fehlende Koeffizienten durch Nullen. Beim Addieren werden die Koeffizienten addiert. Weil ζ Summen erhält, gilt'+f('φ(v + w) = ∑ᵢ ζ(aᵢ + cᵢ) f(bᵢ)','= ∑ᵢ (ζ(aᵢ) + ζ(cᵢ)) f(bᵢ)','= φ(v) + φ(w).')+'Bei Multiplikation mit einer Zahl λ aus K nutzt du die Produktregel für ζ.'+f('φ(λv) = ∑ᵢ ζ(λaᵢ) f(bᵢ)','= ζ(λ) ∑ᵢ ζ(aᵢ) f(bᵢ) = ζ(λ)φ(v)')+'Damit existiert eine passende Abbildung.'],
+['Warum gibt es nur eine?','Nimm eine zweite semilineare Fortsetzung ψ an. Ziehe die Summe und dann die Faktoren nach den beiden Regeln heraus.'+f('ψ(v) = ∑ᵢ ζ(aᵢ) ψ(bᵢ)','= ∑ᵢ ζ(aᵢ) f(bᵢ) = φ(v)')+'Beide stimmen auf jedem v überein. Damit ist die Fortsetzung eindeutig.']],
+[['Basis B','Eine Auswahl von Vektoren, aus der jeder Vektor auf genau eine Weise als Summe von Vielfachen entsteht. Die Faktoren heißen Koeffizienten.'],['V, W und K','In einem Vektorraum kannst du Vektoren addieren und mit Zahlen aus einem Körper K multiplizieren. Ein Körper erlaubt die vier Grundrechenarten mit Division durch Zahlen ungleich null.'],['ζ ∈ Aut(K)','Zeta ist ein Automorphismus, also eine umkehrbare Abbildung von K auf sich selbst, die Addition, Multiplikation und 1 erhält. Beispiel ist die Identität, die jede Zahl unverändert lässt.'],['φ, ψ · semilinear','Phi und Psi sind Namen für Abbildungen. Semilinear bedeutet additiv mit der Regel φ(λv) = ζ(λ)φ(v). Für ζ gleich der Identität ist das gewöhnliche Linearität.'],['Fortsetzung','Eine Abbildung mit größerem Definitionsbereich, die auf allen alten Eingaben die alten Werte liefert.']]],
+['Sesquilinearformen','3.1.2 und 3.1.4','Für eine ζ-Sesquilinearform σ und zwei Basen β und γ von V sind die Koordinatenformel und die Formel für den Basiswechsel zu beweisen.'+f('σ(u,v) = β(u)ᵀ M<sub>β</sub>(σ) ζ(β(v))','M<sub>γ</sub>(σ) = Tᵀ M<sub>β</sub>(σ) ζ(T)'),
+[['Vektoren in der Basis β schreiben','Nenne die Basisvektoren b₁, …, bₙ. Setze x = β(u) und y = β(v). Das sind die Spalten mit den Faktoren, aus denen du u und v aufbaust.'+f('u = ∑ᵢ xᵢ bᵢ','v = ∑ⱼ yⱼ bⱼ')+'Die Indizes i und j laufen unabhängig von 1 bis n.'],
+['Erst links, dann rechts ausmultiplizieren','Im ersten Argument ist σ linear. Deshalb kommt xᵢ unverändert nach vorn.'+f('σ(u,v) = ∑ᵢ xᵢ σ(bᵢ,v)')+'Im zweiten Argument ist σ semilinear. Deshalb wird aus yⱼ beim Herausziehen ζ(yⱼ).'+f('σ(u,v) = ∑ᵢ ∑ⱼ xᵢ σ(bᵢ,bⱼ) ζ(yⱼ)')],
+['Die Doppelsumme als Matrixprodukt lesen','Schreibe M = M<sub>β</sub>(σ). Sein Eintrag in Zeile i und Spalte j ist σ(bᵢ,bⱼ). Der i-te Eintrag von Mζ(y) ist also genau die innere Summe. Die Zeile xᵀ gewichtet diese Einträge mit xᵢ und addiert sie.'+f('σ(u,v) = xᵀ M ζ(y)','= β(u)ᵀ M<sub>β</sub>(σ) ζ(β(v))')],
+['Die Richtung von T festlegen','T = M<sub>γβ</sub>(id<sub>V</sub>) übersetzt γ-Koordinaten in β-Koordinaten. Seine j-te Spalte beschreibt den j-ten γ-Basisvektor in β. Deshalb gilt'+f('β(u) = Tγ(u)','β(v) = Tγ(v)')],
+['Einsetzen und die neue Matrix ablesen','Setze beide Gleichungen in die erste Formel ein.'+f('σ(u,v) = (Tγ(u))ᵀ M ζ(Tγ(v))')+'Beim Transponieren kehrt sich die Reihenfolge um. Rechts erhält ζ jede Summe und jedes Produkt, also kannst du ζ auf beide Faktoren getrennt anwenden.'+f('σ(u,v) = γ(u)ᵀ [Tᵀ M ζ(T)] ζ(γ(v))')+'Setzt du für u und v den i-ten und j-ten γ-Basisvektor ein, wählen ihre Koordinaten genau den Eintrag (i,j) der Klammer aus. Das ist per Definition der entsprechende Eintrag von M<sub>γ</sub>(σ).'+f('M<sub>γ</sub>(σ) = Tᵀ M<sub>β</sub>(σ) ζ(T)')]],
+[['σ · Sesquilinearform','Sigma ordnet zwei Vektoren eine Zahl aus K zu. Summen darfst du auf beiden Seiten aufteilen. Faktoren kommen links unverändert heraus und rechts mit ζ.'],['β(u), γ(u)','Beta und Gamma bezeichnen geordnete Basen. β(u) und γ(u) sind zwei Koordinatenspalten für denselben Vektor u.'],['Mβ(σ)','Die Darstellungsmatrix sammelt die Werte der Form für alle Paare von Basisvektoren. Der erste Vektor bestimmt die Zeile, der zweite die Spalte.'],['T und idᵥ','Die Identität id lässt den Vektor unverändert. T ändert nur die Koordinaten. Das hochgestellte T in Tᵀ bedeutet transponieren.'],['ζ(T)','Wende den Körperautomorphismus ζ einzeln auf jeden Matrixeintrag an. Für Spalten gilt dasselbe.']]],
+['Eine Bilinearform auswerten','3.1.4','Gegeben sind die Matrix der Form in der Standardbasis η und zwei Spaltenvektoren. Berechne die drei Werte.'+f(pair('M<sub>η</sub>(σ)',A),pair('v₁',mat('1/0/−1/0')),pair('v₂',mat('0/1/1/2'))),
+[['Den gemeinsamen Teil berechnen','Schreibe M für die gegebene Matrix. Es gilt σ(u,v) = uᵀMv. Rechts steht jedes Mal v₂ oder ein Vielfaches davon. Rechne also zuerst Mv₂ aus. Nimm jeweils eine Zeile mal die Spalte v₂.'+f('Mv₂ = '+mat('0−1+0+0/0−1+0+0/0+0+4−4/0−1+4−4')+' = '+mat('−1/−1/0/−1'))],
+['σ(v₁,v₂) berechnen','Multipliziere passende Einträge von v₁ und Mv₂ und addiere die Produkte.'+f('1·(−1) + 0·(−1) + (−1)·0 + 0·(−1) = −1')],
+['σ(v₂,v₂) berechnen','Jetzt nimmst du links v₂. Die letzte 2 liefert einen Beitrag von −2.'+f('0·(−1) + 1·(−1) + 1·0 + 2·(−1) = −3')+'Ein negativer Wert ist hier möglich. Die gegebene Form ist kein Skalarprodukt.'],
+['σ(2v₁ − v₂, 3v₂) vereinfachen','Ziehe rechts die 3 heraus. Teile links die Differenz auf und ziehe die 2 vor den ersten Term.'+f('3σ(2v₁ − v₂,v₂)','= 3[2σ(v₁,v₂) − σ(v₂,v₂)]','= 3[2·(−1) − (−3)] = 3')+'Die drei Ergebnisse sind <strong>−1, −3 und 3</strong>.']],
+[['Bilinearform','Eine Funktion mit zwei Vektoren als Eingaben und einer Zahl als Ausgabe. Bei festgehaltener anderer Eingabe ist sie jeweils linear.'],['η · Standardbasis','Eta besteht hier aus vier Spalten mit jeweils einer 1 und sonst Nullen. Deshalb kannst du die gegebenen Koordinaten direkt verwenden.'],['uᵀMv','Zuerst ergibt Mv eine Spalte. Die Zeile uᵀ multipliziert diese Spalte zu einer Zahl. Die Reihenfolge der beiden Vektoren ist wichtig.']]],
+['Welche Formen sind Skalarprodukte?','3.1.8–3.1.10','Zeige für Matrizen, Funktionen und konvergente Folgen, dass σ symmetrisch und bilinear ist. Prüfe jeweils, ob σ ein Skalarprodukt ist.',
+[['Ein Test für alle drei Fälle','In allen drei Aufgaben werden Zahlen aus den Eingaben gewonnen, miteinander multipliziert und gegebenenfalls addiert. Nenne eine solche lineare Auswertung L. Dann gilt für reelle Zahlen r und s'+f('L(ru + sw)L(v)','= rL(u)L(v) + sL(w)L(v).')+'Das zeigt Linearität links. Da sich Zahlen beim Multiplizieren vertauschen lassen, ist das Produkt symmetrisch. Damit gilt die Linearität auch rechts. Addiert man mehrere solche Produkte, bleiben beide Eigenschaften erhalten.<p>Für ein Skalarprodukt muss zusätzlich <strong>σ(u,u) > 0 für jedes u ≠ 0</strong> gelten. Ein einziges Gegenbeispiel genügt zum Widerlegen.</p>'],
+['5a · Matrizen und Spur','Für A und B mit n Zeilen und m Spalten ist σ(A,B) = tr(AᵀB). Der j-te Diagonaleintrag entsteht aus der j-ten Spalte beider Matrizen.'+f('(AᵀB)ⱼⱼ = ∑ᵢ Aᵢⱼ Bᵢⱼ','σ(A,B) = ∑ⱼ ∑ᵢ Aᵢⱼ Bᵢⱼ')+'Dabei läuft i von 1 bis n und j von 1 bis m. Das Ablesen eines Eintrags ist linear, weil Matrizen eintragsweise addiert und skaliert werden. Schritt 1 liefert also Symmetrie und Bilinearität.'+f('σ(A,A) = ∑ⱼ ∑ᵢ (Aᵢⱼ)²')+'Ist A nicht die Nullmatrix, ist mindestens ein Quadrat positiv und keines negativ. <strong>Ja, ein Skalarprodukt.</strong>'],
+['5b · Funktionen an k Punkten','V enthält alle reellen Funktionen auf der nichtleeren Menge M. Wir werten an k verschiedenen Punkten m₁, …, mₖ aus.'+f('σ(f,g) = ∑ᵢ f(mᵢ)g(mᵢ)')+'Das Einsetzen ist linear, denn (rf + sh)(mᵢ) = rf(mᵢ) + sh(mᵢ). Nach Schritt 1 ist die Form symmetrisch und bilinear.'+f('σ(f,f) = ∑ᵢ f(mᵢ)²')+'<p><strong>Alle Punkte erfasst.</strong> Ist f nicht die Nullfunktion, ist mindestens ein erfasster Wert ungleich null. Die Summe ist positiv.</p><p><strong>Ein Punkt fehlt.</strong> Wähle f am fehlenden Punkt gleich 1 und überall sonst gleich 0. Dann ist f ≠ 0, aber die Summe ist 0.</p><p>Also liegt <strong>genau dann ein Skalarprodukt</strong> vor, wenn M = {m₁, …, mₖ}.</p>'],
+['5c · Grenzwerte von Folgen','Für konvergente Folgen a und b setze L(a) = lim aₙ und L(b) = lim bₙ. Alle Grenzwerte hier gelten für n gegen unendlich. Nach der Produktregel für Grenzwerte existiert der gesuchte Wert.'+f('σ(a,b) = lim (aₙ bₙ) = L(a)L(b)')+'Die Summen- und Faktorregel geben L(ra + sb) = rL(a) + sL(b). Schritt 1 zeigt wieder Symmetrie und Bilinearität.<p>Betrachte a = (1, 0, 0, …). Wegen der ersten 1 ist a kein Nullvektor. Trotzdem ist der Grenzwert 0.</p>'+f('σ(a,a) = L(a)² = 0')+'Somit fehlt positive Definitheit. <strong>Kein Skalarprodukt.</strong>']],
+[['Symmetrie','Vertauschen ändert nichts am Ergebnis, also σ(u,v) = σ(v,u).'],['Skalarprodukt','Eine symmetrische reelle Bilinearform, die positiv definit ist. Das bedeutet σ(v,v) > 0 für jeden Vektor außer dem Nullvektor.'],['tr · Spur','Die Summe der Einträge links oben bis rechts unten auf der Hauptdiagonale einer quadratischen Matrix.'],['f(mᵢ)','Der Wert der Funktion f am i-ten ausgewählten Punkt. Die Nullfunktion ist an jeder Stelle gleich 0.'],['lim · Grenzwert','Eine Folge konvergiert gegen eine Zahl, wenn ab einem hinreichend großen Index alle ihre Werte beliebig nah an dieser Zahl liegen. ℕ ist die Menge der natürlichen Zahlen.']]]
+]
+const base=[['ᵀ · Transponieren','Zeilen und Spalten tauschen ihre Rollen. (a,b)ᵀ ist eine Spalte mit a über b. Auf dem Blatt steht das kleine t links oben.'],['∈, ≠, :=, →','∈ bedeutet „ist Element von“, ≠ heißt „ungleich“, := definiert einen Ausdruck. V → W bedeutet, dass Eingaben aus V Werte in W erhalten.'],['ℝ, ℝ⁴ und ×','ℝ bezeichnet die reellen Zahlen, ℝ⁴ die Spalten aus vier reellen Zahlen. n × m gibt Zeilen- und Spaltenzahl an. V × V enthält alle geordneten Vektorpaare.'],['∑ und Indizes','∑ heißt addieren. ∑ᵢ aᵢ bᵢ steht für a₁b₁ + a₂b₂ + … über alle angegebenen Positionen i. Nebeneinanderstehende Faktoren werden multipliziert.'],['Matrix mal Vektor','Multipliziere in jeder Zeile den ersten Eintrag mit dem ersten Vektoreintrag, den zweiten mit dem zweiten und so weiter. Addiere diese Produkte pro Zeile. Bei zwei Matrizen geschieht das für jede rechte Spalte.']]
+const note=s=>'<p class="note">'+s+'</p>'
+const m=s=>f(mat(s))
+const eq=(...xs)=>'<div class="lines">'+xs.map(x=>'<p>'+x+'</p>').join('')+'</div>'
+const one=tasks[0]
+one[3]=[
+['Was suchen wir überhaupt?', 'Eine Matrix ist eine Rechenvorschrift. Gibst du A eine Spalte x mit vier Zahlen, bekommst du eine neue Spalte Ax. Wir suchen vier neue Grundvektoren, mit denen diese Vorschrift besonders einfach aussieht.'+f('P = (v₁ | v₂ | v₃ | v₄)','J = P⁻¹AP')+'P übersetzt neue Koordinaten in die alten. A rechnet in den alten Koordinaten. P⁻¹ übersetzt zurück. Lies das Produkt deshalb von rechts nach links.'+note('Einfach wäre, wenn A jeden Grundvektor nur mit einer Zahl multipliziert. Solche Vektoren heißen Eigenvektoren. Hier finden wir nur drei unabhängige. Für den vierten Platz brauchen wir eine Kette.')],
+one[3][0],
+['Warum rechnen wir mit A − 2E?', 'Ein Eigenvektor zum Eigenwert 2 soll nach dem Anwenden von A genau doppelt so groß sein. E ist die Einheitsmatrix. Sie lässt x unverändert, also ist 2Ex dasselbe wie 2x.'+eq('Ax = 2x','Ax − 2Ex = 0','(A − 2E)x = 0')+'E hat Einsen auf der Diagonale und sonst Nullen. Ziehe deshalb nur dort 2 ab. Aus 1, −1, 4, −2 werden −1, −3, 2, −4.'+m('−1 −1 0 0/1 −3 0 0/3 0 2 −2/4 −1 4 −4')+note('Wir schreiben x = (a,b,c,d)ᵀ. Eine Zeile wie (3,0,2,−2) steht hier für 3a + 2c − 2d = 0. Die rechte Seite bleibt bei allen Umformungen null. Deshalb lassen wir sie weg.')],
+['Gauß für 2 · die erste Spalte bereinigen','Beim Gauß-Verfahren ersetzt du Gleichungen durch einfachere mit denselben Lösungen. Z₁ bedeutet „Zeile 1“. Wir wollen unter der ersten −1 nur Nullen.'+eq('Z₂ ← Z₂ + Z₁','Z₃ ← Z₃ + 3Z₁','Z₄ ← Z₄ + 4Z₁')+'Das Zeichen ← bedeutet „ersetze durch“. Rechne immer die ganze Zeile. Zum Beispiel wird Zeile 2 zu (1 − 1, −3 − 1, 0, 0) = (0,−4,0,0).'+m('−1 −1 0 0/0 −4 0 0/0 −3 2 −2/0 −5 4 −4')+'Teile Z₂ durch −4. Jetzt steht dort (0,1,0,0). Damit kannst du die zweite Spalte in den übrigen Zeilen auf null bringen.'+eq('Z₁ ← Z₁ + Z₂','Z₃ ← Z₃ + 3Z₂','Z₄ ← Z₄ + 5Z₂')+m('−1 0 0 0/0 1 0 0/0 0 2 −2/0 0 4 −4')],
+['Den Eigenvektor für 2 ablesen','Z₄ ist das Doppelte von Z₃. Subtrahiere 2Z₃ von Z₄, dann teile Z₃ durch 2 und multipliziere Z₁ mit −1.'+m('1 0 0 0/0 1 0 0/0 0 1 −1/0 0 0 0')+eq('Zeile 1 ergibt a = 0.','Zeile 2 ergibt b = 0.','Zeile 3 ergibt c − d = 0, also c = d.','Zeile 4 sagt nur 0 = 0.')+'Du darfst d frei wählen. Setze d = 1, damit der Vektor nicht null ist. Diesen Eigenvektor nennen wir w, weil er später die letzte Spalte wird.'+f('w = (0,0,1,1)ᵀ','Aw = (0,0,2,2)ᵀ = 2w')+note('Die 2 kommt im Polynom einmal vor. Das ist die algebraische Vielfachheit 1. Es gibt eine freie Variable und damit einen unabhängigen Eigenvektor. Das ist die geometrische Vielfachheit 1. Also gibt es einen 1er-Block.')],
+['Gauß für 0 · den Kern finden','Setze jetzt 0 statt 2 ein. A − 0E ist einfach A. Wir suchen also alle Lösungen von Ax = 0. Diese Menge heißt Kern von A.'+f(A)+eq('Z₂ ← Z₂ − Z₁','Z₃ ← Z₃ − 3Z₁','Z₄ ← Z₄ − 4Z₁')+m('1 −1 0 0/0 0 0 0/0 3 4 −2/0 3 4 −2')+'Die letzten beiden Zeilen sind gleich. Ziehe Z₃ von Z₄ ab. Tausche dann Z₂ und Z₃, sodass die leeren Zeilen unten stehen.'+m('1 −1 0 0/0 3 4 −2/0 0 0 0/0 0 0 0')+'Teile die zweite Zeile durch 3 und addiere die neue zweite Zeile zur ersten. So verschwindet die −1.'+m('1 0 4/3 −2/3/0 1 4/3 −2/3/0 0 0 0/0 0 0 0'.replaceAll('4/3','⁴⁄₃').replaceAll('2/3','²⁄₃'))],
+['Aus zwei freien Zahlen zwei Vektoren bauen','Die erste Zeile sagt a + 4c/3 − 2d/3 = 0. Bringe die letzten beiden Terme nach rechts. In der zweiten Zeile steht dasselbe mit b.'+f('a = b = −4c/3 + 2d/3')+'c und d kannst du unabhängig wählen. Probiere einmal nur c = 1 und einmal nur d = 1.'+eq('c = 1, d = 0 ergibt u = (−4/3, −4/3, 1, 0)ᵀ.','c = 0, d = 1 ergibt z = (2/3, 2/3, 0, 1)ᵀ.')+'Jede Lösung ist x = cu + dz. Die letzten zwei Einträge zeigen, dass keiner dieser Vektoren ein Vielfaches des anderen ist.'+note('Algebraische Vielfachheit 3 bedeutet drei Plätze für 0. Geometrische Vielfachheit 2 bedeutet zwei Blöcke, denn in jedem Block startet genau eine Eigenvektorkette. Nur 2 + 1 passt.')],
+['Warum brauchen wir A²?', 'Im Zweierblock steht eine Eins über der Diagonale. Lies seine Spalten von links nach rechts.'+f(pair('J₂(0)',mat('0 1/0 0')))+eq('Erste Spalte (0,0)ᵀ bedeutet Av₁ = 0.','Zweite Spalte (1,0)ᵀ bedeutet Av₂ = v₁.')+'Wenn du A zweimal auf v₂ anwendest, kommst du über v₁ zu null. Wir brauchen also A²v₂ = 0 und gleichzeitig Av₂ ≠ 0. Das nennt man einen Hauptvektor der Stufe 2.'+note('Ein gewöhnlicher Eigenvektor für 0 wäre schon nach dem ersten Schritt null. Er könnte die zweite Position der Kette nicht füllen.')],
+['A² ausrechnen und vereinfachen','A² bedeutet A · A. Bezeichne die Originalzeilen von A mit Z₁ bis Z₄. Die erste Zeile von A² ist 1Z₁ − 1Z₂ = 0, weil die ersten beiden Zeilen gleich sind. Für Zeile 2 gilt dasselbe.'+eq('Zeile 3 ist 3Z₁ + 4Z₃ − 2Z₄.','= (3,−3,0,0) + (12,0,16,−8) − (8,−2,8,−4)','= (7,−1,8,−4).')+'Zeile 4 beginnt mit 4Z₁ − Z₂. Weil Z₁ = Z₂, ist das ebenfalls 3Z₁. Die übrigen Terme bleiben gleich.'+f(pair('A²',mat('0 0 0 0/0 0 0 0/7 −1 8 −4/7 −1 8 −4')))+'Es gibt nur eine echte Bedingung. Löse sie nach a auf.'+eq('7a − b + 8c − 4d = 0','7a = b − 8c + 4d','a = b/7 − 8c/7 + 4d/7')],
+['Wie kommt man auf (1,7,0,0)ᵀ?', 'Setze c = d = 0, damit nur a = b/7 übrig bleibt. Mit b = 1 bekommst du (1/7,1,0,0)ᵀ. Multipliziere alles mit 7, um den Bruch loszuwerden.'+f('v₂ = (1,7,0,0)ᵀ')+'Jetzt muss Av₂ von null verschieden sein. Rechne Zeile für Zeile. Die letzten beiden Einträge von v₂ sind null und tragen deshalb nichts bei.'+eq('1·1 − 1·7 = −6','1·1 − 1·7 = −6','3·1 + 0·7 = 3','4·1 − 1·7 = −3')+f('v₁ = Av₂ = (−6,−6,3,−3)ᵀ')+'Probe für den nächsten Schritt der Kette.'+eq('Av₁ = (−6 + 6, −6 + 6, −18 + 12 + 6, −24 + 6 + 12 + 6)ᵀ','= (0,0,0,0)ᵀ')],
+['Welcher Eigenvektor fehlt noch?', 'v₁ belegt schon einen Platz im Kern. Aus Schritt 7 kennen wir u und z. Vergleiche die letzten beiden Einträge von v₁ mit denen von u und z.'+f('v₁ = 3u − 3z')+'Weil der Anteil von z ungleich null ist, kann v₁ kein Vielfaches von u sein. Wir dürfen also u als zweiten unabhängigen Eigenvektor nehmen. Multipliziere ihn mit 3, damit die Brüche verschwinden.'+f('v₃ = 3u = (−4,−4,3,0)ᵀ','v₄ = w = (0,0,1,1)ᵀ')+'Probe für v₃. Die ersten beiden Zeilen geben −4 + 4 = 0. Unten erhältst du −12 + 12 = 0 und −16 + 4 + 12 = 0.'],
+['P und J in der richtigen Reihenfolge','Die Kette steht zuerst. Schreibe erst v₁ und dann v₂, weil Av₂ = v₁. Danach kommen die beiden einzelnen Blöcke für 0 und 2.'+f(pair('P',mat('−6 1 −4 0/−6 7 −4 0/3 0 3 1/−3 0 0 1')),pair('J',mat('0 1 0 0/0 0 0 0/0 0 0 0/0 0 0 2')))+eq('AP = (Av₁ | Av₂ | Av₃ | Av₄)','= (0 | v₁ | 0 | 2v₄) = PJ')+'Warum ergibt PJ dasselbe? Zum Beispiel ist die zweite Spalte von J gleich (1,0,0,0)ᵀ. Multipliziere P damit und du erhältst genau die erste Spalte von P.'],
+['Die Determinante 36 nachrechnen','Wir müssen noch prüfen, ob P umkehrbar ist. Für die Rechnung darfst du ein Vielfaches einer Zeile von einer anderen abziehen, ohne die Determinante zu ändern. Ersetze Z₃ durch Z₃ − Z₄.'+m('−6 1 −4 0/−6 7 −4 0/6 0 3 0/−3 0 0 1')+'In Spalte 4 steht nur eine 1. Bei der Entwicklung nach dieser Spalte streichst du ihre Zeile und Spalte. Das Vorzeichen ist positiv, weil 4 + 4 gerade ist. Ziehe im Rest zusätzlich Z₁ von Z₂ ab.'+m('−6 1 −4/0 6 0/6 0 3')+'Entwickle jetzt nach Zeile 2. Die 6 steht bei (2,2), also wieder mit Plus. Für die übrigen vier Zahlen gilt „Hauptdiagonale malnehmen minus Gegendiagonale malnehmen“.'+eq('det P = 6 · [(−6)·3 − (−4)·6]','= 6 · (−18 + 24) = 36 ≠ 0')+note('Damit existiert P⁻¹. Multipliziere AP = PJ von links mit P⁻¹. Weil P⁻¹P = E, bleibt P⁻¹AP = J. Damit sind beide Anforderungen erfüllt.')]
+]
+
+const two=tasks[1]
+two[3]=[
+['Was heißt „genau eine Fortsetzung“?', 'Stell dir eine Wertetabelle vor. Für jeden Basisvektor b steht darin schon ein Wert f(b). Die Aufgabe verlangt eine Vorschrift φ (Phi), die für <strong>jeden</strong> Vektor in V funktioniert und die alten Werte beibehält.'+eq('Existenz: Wir bauen eine passende Vorschrift.','Eindeutigkeit: Wir zeigen, dass jede passende Vorschrift dasselbe Ergebnis liefern muss.')+'Die Basis kann sogar unendlich sein. Für einen einzelnen Vektor brauchen wir immer nur endlich viele Basisvektoren.'],
+['Ein Beispiel mit zwei Basisvektoren','Nimm V = ℝ² und W = ℝ. Die Basis besteht aus b₁ = (1,0)ᵀ und b₂ = (0,1)ᵀ. Die Tabelle gibt f(b₁) = 5 und f(b₂) = 7 vor. Hier lassen wir ζ jede Zahl unverändert.'+eq('v = (2,3)ᵀ = 2b₁ + 3b₂','φ(v) = 2·5 + 3·7 = 31')+'Die Zahlen 2 und 3 sagen, wie oft die Basisvektoren vorkommen. Genau dieselben Zahlen gewichten hier ihre Bilder. Im allgemeinen Fall müssen wir vorher ζ auf die Zahlen anwenden.'],
+['Was macht ζ mit den Zahlen?', 'ζ (Zeta) ist eine umkehrbare Rechenvorschrift auf dem Zahlkörper K. Als Automorphismus darf sie durch Plus und Mal gezogen werden.'+eq('ζ(r + s) = ζ(r) + ζ(s)','ζ(rs) = ζ(r)ζ(s)','ζ(0) = 0 und ζ(1) = 1')+'Bei einer semilinearen Abbildung bleiben Summen erhalten. Beim Herausziehen einer Zahl α wird diese durch ζ verändert.'+eq('φ(v + w) = φ(v) + φ(w)','φ(αv) = ζ(α)φ(v)')+note('ζ rechnet mit Zahlen aus K. φ nimmt Vektoren aus V entgegen. Deshalb steht ζ vor dem Faktor und φ vor dem Vektor.')],
+['Existenz · die Formel herleiten', 'Schreibe v = λ₁b₁ + … + λₙbₙ. Die λᵢ (Lambda) sind die Zahlen vor den Basisvektoren. Die gewünschten Regeln lassen nur eine mögliche Rechnung zu.'+eq('φ(v) = φ(λ₁b₁ + … + λₙbₙ)','= φ(λ₁b₁) + … + φ(λₙbₙ)','= ζ(λ₁)φ(b₁) + … + ζ(λₙ)φ(bₙ)','= ζ(λ₁)f(b₁) + … + ζ(λₙ)f(bₙ)')+'Wir definieren φ durch diese letzte Zeile. Das Summenzeichen kürzt die lange Addition ab.'+f('φ(v) := ∑ᵢ ζ(λᵢ) f(bᵢ)')+'Jeder Vektor hat eindeutige Basiskoeffizienten. Deshalb kann dieselbe Eingabe keine zwei verschiedenen Ergebnisse liefern. Jetzt prüfen wir die Regeln wirklich.'],
+['Additivität · warum darf man die Summe teilen?', 'Schreibe w = ∑ᵢ μᵢ bᵢ mit μᵢ (My) als zweiter Liste von Zahlen. Nutze dieselben Basisvektoren wie bei v und ergänze fehlende Faktoren durch null.'+eq('v + w = ∑ᵢ (λᵢ + μᵢ)bᵢ','φ(v + w) = ∑ᵢ ζ(λᵢ + μᵢ)f(bᵢ)')+'Jetzt benutze die Plusregel von ζ. Multipliziere danach die Klammer aus.'+eq('= ∑ᵢ [ζ(λᵢ) + ζ(μᵢ)] f(bᵢ)','= ∑ᵢ ζ(λᵢ)f(bᵢ) + ∑ᵢ ζ(μᵢ)f(bᵢ)','= φ(v) + φ(w)')+'Die erste Summe enthält genau die Faktoren von v, die zweite genau die von w.'],
+['Semilinearität · einen Faktor herausziehen','Multipliziere den ganzen Vektor v mit einer beliebigen Zahl α aus K. Dadurch wird aus jedem λᵢ der Faktor αλᵢ.'+eq('φ(αv) = ∑ᵢ ζ(αλᵢ)f(bᵢ)','= ∑ᵢ ζ(α)ζ(λᵢ)f(bᵢ)','= ζ(α) ∑ᵢ ζ(λᵢ)f(bᵢ)','= ζ(α)φ(v)')+'Zuerst haben wir die Produktregel für ζ verwendet. Dann konnten wir ζ(α) ausklammern, weil es in jedem Summanden gleich ist.'],
+['Fortsetzung · bleiben die alten Werte erhalten?', 'Setze als Eingabe nur bⱼ ein. Der Buchstabe j markiert einen beliebigen festen Basisvektor. Sein eigener Faktor ist 1, alle anderen Faktoren sind 0.'+f('φ(bⱼ) = ζ(1) f(bⱼ) = f(bⱼ)')+'Alle anderen Summanden verschwinden wegen ζ(0) = 0. Somit hat die neue Abbildung die vorgegebenen Werte. Damit ist der Existenzteil abgeschlossen.'],
+['Eindeutigkeit · könnte eine zweite Lösung anders sein?', 'Nenne eine beliebige weitere Fortsetzung ψ (Psi). Weil auch sie semilinear sein soll, können wir zuerst die Summe aufteilen und dann die Faktoren herausziehen.'+eq('ψ(v) = ψ(∑ᵢ λᵢ bᵢ)','= ∑ᵢ ψ(λᵢ bᵢ)','= ∑ᵢ ζ(λᵢ)ψ(bᵢ)','= ∑ᵢ ζ(λᵢ)f(bᵢ) = φ(v)')+note('Die vorletzte Gleichheit nutzt, dass auch ψ die alten Werte trifft. Da v beliebig war, stimmen die beiden Abbildungen überall überein. Also ist ψ = φ.')]
+]
+const three=tasks[2][3]
+three.unshift(['Was beschreibt die Matrix einer Form?', 'Eine Form σ nimmt zwei Vektoren und liefert eine Zahl. Die Matrix ist eine Tabelle von Ergebnissen. Bei zwei Basisvektoren sieht sie so aus.'+m('σ(b₁,b₁) σ(b₁,b₂)/σ(b₂,b₁) σ(b₂,b₂)')+'Links in σ steht der Vektor der Zeile, rechts der Vektor der Spalte. Beispiel mit gewöhnlicher Linearität und der Standardbasis in ℝ².'+f(pair('M',mat('2 3/5 7')),'σ(b₁,b₂) = 3','σ(b₂,b₁) = 5')+note('Die beiden Werte können verschieden sein. Darum ist wichtig, welcher Vektor links und welcher rechts steht.')])
+three.splice(2,0,['Die Rechnung einmal ohne Summenzeichen','Mit zwei Basisvektoren ist u = x₁b₁ + x₂b₂ und v = y₁b₁ + y₂b₂. Überlege zuerst, was mit dem ersten Argument passiert.'+eq('σ(u,v) = x₁σ(b₁,v) + x₂σ(b₂,v)')+'Setze nun v in jeden der beiden Terme ein. Die zweite Stelle ist ζ-semilinear. Daher bekommen nur die y-Faktoren ein ζ.'+eq('σ(b₁,v) = ζ(y₁)σ(b₁,b₁) + ζ(y₂)σ(b₁,b₂)','σ(b₂,v) = ζ(y₁)σ(b₂,b₁) + ζ(y₂)σ(b₂,b₂)')+'In der Beispieltabelle von Schritt 1 mit ζ als Identität, x = (1,2)ᵀ und y = (3,1)ᵀ ergibt das'+eq('σ(b₁,v) = 3·2 + 1·3 = 9','σ(b₂,v) = 3·5 + 1·7 = 22','σ(u,v) = 1·9 + 2·22 = 53')])
+three.splice(-1,0,['Basiswechsel mit konkreten Zahlen','Sei β die Standardbasis. Die neue Basis γ besteht aus g₁ = (1,0)ᵀ und g₂ = (1,1)ᵀ. Schreibe diese Spalten nebeneinander.'+f(pair('T',mat('1 1/0 1')))+'Die Angabe γ(u) = (2,3)ᵀ heißt „zweimal g₁ plus dreimal g₂“. In den alten Koordinaten ist das'+eq('2·(1,0)ᵀ + 3·(1,1)ᵀ = (5,3)ᵀ','Tγ(u) = (5,3)ᵀ = β(u)')+note('u ist derselbe Vektor geblieben. Nur die Zahlen, mit denen wir ihn beschreiben, haben sich geändert. Genau das bedeutet id im Ausdruck für T.')],['Warum steht links Tᵀ und rechts ζ(T)?','Schreibe zur Abkürzung p = γ(u) und q = γ(v). Die alten Spalten heißen dann Tp und Tq. Links brauchen wir eine Zeile. Beim Transponieren eines Produkts dreht sich die Reihenfolge um.'+eq('(Tp)ᵀ = pᵀTᵀ')+'Rechts steht ζ(Tq). Jeder Eintrag von Tq ist eine Summe von Produkten. Für die erste Zeile mit zwei Einträgen gilt beispielsweise'+eq('ζ(T₁₁q₁ + T₁₂q₂)','= ζ(T₁₁)ζ(q₁) + ζ(T₁₂)ζ(q₂)')+'Dieselbe Rechnung gilt für jede Zeile. Daher ist ζ(Tq) = ζ(T)ζ(q).'])
+const four=tasks[3][3]
+four.unshift(['Was bedeuten die zwei Eingaben?', 'Die Standardbasis η gibt die üblichen vier Koordinaten an. M ist die Tabelle der Bilinearform. Weil beide Stellen linear sind, gilt die Formel aus Aufgabe 3 mit ζ als Identität.'+f('σ(u,v) = uᵀ M v')+'Rechne von rechts. Eine Matrix mit vier Zeilen mal eine Spalte ergibt vier Zahlen. Danach multiplizierst du mit einer Zeile von links und bekommst eine einzige Zahl.'+note('Obwohl dieselbe Matrix wie in Aufgabe 1 vorkommt, brauchen wir hier keine Eigenwerte. Die Frage lautet nur, welchen Zahlenwert die Form für ein bestimmtes Paar liefert.')])
+four[1][1]+=eq('Zeile 1: 1·0 − 1·1 + 0·1 + 0·2 = −1','Zeile 2: dieselbe Rechnung, also −1','Zeile 3: 3·0 + 0·1 + 4·1 − 2·2 = 0','Zeile 4: 4·0 − 1·1 + 4·1 − 2·2 = −1')
+four[2][1]+=note('Die −1 an dritter Stelle von v₁ trifft auf die 0 an dritter Stelle von Mv₂. Ihr Produkt ist daher 0.')
+four[4][1]+=eq('2·(−1) − (−3) = −2 + 3 = 1','3·1 = 3')
+four.push(['Probe ohne Ausklammern','Berechne zuerst die beiden Eingaben einzeln. Verdopple jeden Eintrag von v₁ und ziehe dann den entsprechenden Eintrag von v₂ ab.'+eq('2v₁ − v₂ = (2,−1,−3,−2)ᵀ','3v₂ = (0,3,3,6)ᵀ','M(3v₂) = (−3,−3,0,−3)ᵀ')+'Multipliziere die passenden Einträge und addiere.'+f('2·(−3) + (−1)·(−3) + (−3)·0 + (−2)·(−3)','= −6 + 3 + 0 + 6 = 3')+'Beide Rechenwege liefern denselben Wert.'])
+
+const five=tasks[4][3]
+five[0][1]='Eine lineare Auswertung L macht aus einer Eingabe eine Zahl. Beispiele sind das Ablesen eines Matrixeintrags, das Einsetzen eines Punktes in eine Funktion und das Bilden eines Grenzwertes. Linear bedeutet, dass L(ru + sw) = rL(u) + sL(w) gilt. Dabei sind u und w zwei Eingaben und r und s Zahlen.<p>'+five[0][1]+'</p>'+note('Warum genügt es, links zu rechnen? Wenn σ symmetrisch ist, gilt σ(u,rv + sw) = σ(rv + sw,u) = rσ(v,u) + sσ(w,u) = rσ(u,v) + sσ(u,w). Vertausche also, rechne links und vertausche zurück.')
+five.splice(1,0,['5a · Was summiert die Spur?', 'Nimm zum Ausprobieren zwei kleine Matrizen. Die hochgestellte T-Markierung vertauscht Zeilen und Spalten.'+f(pair('A',mat('1 2/3 4')),pair('B',mat('5 6/7 8')),pair('Aᵀ',mat('1 3/2 4')))+'Für die Spur brauchst du nur die beiden Diagonaleinträge von AᵀB.'+eq('Oben links: 1·5 + 3·7 = 26','Unten rechts: 2·6 + 4·8 = 44','tr(AᵀB) = 26 + 44 = 70')+'Jede Zahl aus A wurde genau einmal mit der Zahl an derselben Stelle in B multipliziert. Darum können wir in der allgemeinen Rechnung alle Positionen einzeln durchgehen.'])
+five.splice(3,0,['5b · Warum hängt es von M ab?', 'Nimm M = {1,2,3}. Die Formel soll nur an den Punkten 1 und 2 nachsehen. Wähle eine Funktion mit f(1) = f(2) = 0 und f(3) = 5.'+eq('σ(f,f) = f(1)² + f(2)² = 0² + 0² = 0')+'Die Funktion ist trotzdem nicht überall null. Der einzige von null verschiedene Wert wurde übersehen. Nimm jetzt auch den Punkt 3 dazu.'+f('0² + 0² + 5² = 25')+'Jetzt wird die Funktion erkannt. Für den Beweis müssen wir dieses Argument auf jede beliebige Menge übertragen.'])
+five.splice(5,0,['5c · Folge und Grenzwert unterscheiden','Eine Folge ist eine geordnete Liste von Zahlen. aₙ ist die Zahl an Position n. Zwei Folgen können verschiedene Anfangswerte haben und trotzdem gegen dieselbe Zahl laufen.'+eq('a = (1, 0, 0, 0, …)','b = (0, 0, 0, 0, …)')+'a und b unterscheiden sich am ersten Platz. Beide sind ab dem zweiten Platz gleich null. Ihr Grenzwert ist daher 0.'+note('Bei der positiven Definitheit zählt der ganze Vektor. Hier ist der Vektor die komplette Folge. Nur b ist der Nullvektor. Der Grenzwert allein kann die beiden Folgen nicht unterscheiden.')])
+five.push(['Alle drei Entscheidungen im Überblick','<strong>5a · Ja.</strong> Jeder Matrixeintrag geht mit seinem Quadrat ein.<p><strong>5b · Genau dann, wenn M = {m₁,…,mₖ}.</strong> Fehlt ein Punkt, kann dort ein Funktionswert unbemerkt bleiben.</p><p><strong>5c · Nein.</strong> Eine von null verschiedene Folge kann Grenzwert null haben.</p>'])
+one[4].splice(1,0,['E · Einheitsmatrix','E hat Einsen auf der Hauptdiagonale und sonst Nullen. Ex = x. Manche Bücher schreiben I.'],['Gauß-Verfahren','Gleichungen umformen, bis sich die Unbekannten ablesen lassen. Du darfst Zeilen tauschen, mit einer Zahl ungleich null multiplizieren oder ein Vielfaches einer anderen Zeile addieren.'],['Vielfachheiten','Die algebraische Vielfachheit zählt die Plätze eines Eigenwerts auf der Diagonale von J. Die geometrische zählt die unabhängigen Eigenvektoren zu diesem Wert und damit die Blöcke.'])
+one[4].find(t=>t[0]==='Jordankette')[1]='A schickt v₂ auf v₁ und v₁ auf null. Die Kette liefert zwei Spalten von P. A² heißt A zweimal anwenden.'
+base.push(['≠, >, ← und |','≠ heißt ungleich und > größer als. ← markiert das Ersetzen einer Zeile. | trennt in (v₁ | v₂) die Spalten.'],['λ, μ, α, ζ, φ, ψ','Lambda, My und Alpha stehen hier für Zahlen. Zeta wirkt auf Zahlen. Phi und Psi sind Abbildungen auf Vektoren.'],['∅, {…} und ℕ','∅ ist die leere Menge. Geschweifte Klammern fassen Elemente zu einer Menge zusammen. ℕ enthält die natürlichen Zahlen.'],['Linearität und Skalar','Ein Skalar ist eine Zahl, mit der man einen Vektor multipliziert. Eine lineare Abbildung erhält Summen und lässt skalare Faktoren unverändert herausziehen.'],['0 · Nullvektor','Eine einzelne 0 kann auch den Vektor mit lauter Nullen meinen. Bei Funktionen ist das die überall verschwindende Funktion, bei Folgen die Folge mit lauter Nullen.'],['Abbildung f und Bild f(b)','Eine Abbildung ordnet jeder erlaubten Eingabe genau eine Ausgabe zu. Diese Ausgabe heißt Bild. f: B → W ordnet jedem b aus B ein Element f(b) aus W zu.'])
+const goals=['Von den Eigenwerten über Gauß bis zur Jordanbasis','Von vorgegebenen Werten zum eindeutigen Beweis','Von der Wertetabelle zur Basiswechselformel','Drei Werte mit einem gemeinsamen Matrixprodukt','Symmetrie, Bilinearität und positive Definitheit prüfen']
+
+
+const bi=['Bilinear · Bilinearform','„Bi“ bedeutet zwei. σ(u,v) nimmt zwei Vektoren und liefert eine Zahl. Halte v fest und ändere nur u. Summen darfst du aufteilen und Zahlen vorziehen. Das muss auch umgekehrt gelten, wenn du u festhältst und v änderst.'+eq('Links: σ(u+w,v) = σ(u,v) + σ(w,v)','σ(2u,v) = 2σ(u,v)','Rechts: σ(u,v+w) = σ(u,v) + σ(u,w)','σ(u,2v) = 2σ(u,v)')+'Die Faktorregel gilt für jede Zahl, nicht nur für 2. Beispiel mit σ(x,y) = x·y auf ℝ. Bei (2,3) erhältst du 6. Verdopple nur die erste Zahl und du bekommst 12. Verdopple beide und du bekommst 24.'+note('Gegenbeispiel: x + y ist nicht bilinear. Bei festem y = 3 ergibt 2 + 3 den Wert 5. Verdoppelst du x, liefert 4 + 3 nur 7 statt 10.')]
+const lin=['Linear · Linearität','Eine Vorschrift L ist linear, wenn zwei Regeln für alle Eingaben gelten. Erstens kannst du Summen aufteilen. Zweitens kannst du Zahlen vorziehen.'+eq('L(u + v) = L(u) + L(v)','L(αu) = αL(u)')+'Beispiel L(x) = 3x. Für 2 + 4 ergibt sich 3·6 = 18, genauso wie 3·2 + 3·4. Bei L(x) = 3x + 1 scheitert die Regel schon bei null, denn L(0) = 1.']
+const arg=['Argument · Eingabe','In σ(u,v) heißt u das erste und v das zweite Argument. „v festhalten“ bedeutet, dass du in allen verglichenen Rechnungen rechts denselben Wert einsetzt.']
+const semi=['Semilinear','Summen bleiben wie bei einer linearen Abbildung erhalten. Ziehst du aber einen Faktor α heraus, wendest du zuerst ζ auf ihn an. Also φ(αv) = ζ(α)φ(v). Lässt ζ alle Zahlen gleich, ist das gewöhnliche Linearität.']
+const addit=['Additivität','Es ist egal, ob du vor oder nach dem Anwenden addierst. Für L(x) = 2x ist L(3 + 4) = 14 und L(3) + L(4) = 6 + 8 = 14. Die Regel muss für alle Eingaben gelten.']
+const pos=['Positiv definit','Setze denselben Vektor zweimal ein. Für jeden Vektor v außer dem Nullvektor muss σ(v,v) strikt größer als null sein. Ein einziger Vektor v ≠ 0 mit Ergebnis 0 oder einem negativen Ergebnis widerlegt die Eigenschaft.']
+const vec=['Vektor','Ein Objekt, das du mit anderen Vektoren addieren und mit Zahlen multiplizieren kannst. In Aufgabe 1 ist es eine Zahlenspalte. In Aufgabe 5 spielen auch Matrizen, Funktionen oder Folgen diese Rolle.']
+const matrix=['Matrix','Eine rechteckige Anordnung von Zahlen. Eine Zeile liest du von links nach rechts, eine Spalte von oben nach unten. Bei 4 × 4 gibt es vier Zeilen und vier Spalten.']
+const free=['Freie Variable','Eine Unbekannte, deren Wert du selbst wählen darfst. Bei a = 2b ist b frei. Wählst du b = 3, steht a = 6 fest.']
+const ind=['Linear unabhängig','Kein Vektor der Gruppe lässt sich aus Vielfachen der übrigen zusammenbauen. Zum Beispiel sind (1,0)ᵀ und (0,1)ᵀ unabhängig. (1,0)ᵀ und (2,0)ᵀ sind abhängig, denn der zweite ist das Doppelte des ersten.']
+const sum=['Linearkombination','Eine Summe von Vielfachen von Vektoren. In 2u + 3v sind die Faktoren 2 und 3 die Koeffizienten.']
+const defs0=tasks.map(t=>t[4].slice())
+tasks[3][4][0]=bi
+tasks[3][4].push(lin,arg)
+tasks[4][4].unshift(bi,lin,pos)
+tasks[1][4].unshift(lin,semi,addit)
+tasks[2][4].push(lin,semi,arg)
+base.push(vec,matrix,free,ind,sum)
+const basics=[
+'<strong>Eigenvektor und Eigenwert.</strong> Wenn A aus einem Vektor x ≠ 0 ein Vielfaches von x macht, heißt x Eigenvektor. Der Faktor heißt Eigenwert. Bei Ax = 2x ist es die 2.',
+'<strong>Linear</strong> heißt, du darfst Summen aufteilen und Faktoren unverändert vorziehen. Bei <strong>semilinear</strong> geht jeder herausgezogene Faktor zuerst durch die Abbildung ζ.',
+'<strong>Sesquilinear</strong> heißt hier, dass du links Faktoren unverändert herausziehen darfst. Rechts wendest du vorher ζ auf den Faktor an. Summen darfst du auf beiden Seiten aufteilen.',
+'<strong>Bilinear</strong> heißt, dass du auf jeder Seite einzeln Summen aufteilen und Faktoren herausziehen darfst. Die jeweils andere Eingabe bleibt dabei gleich.'+eq('σ(2u + w, v) = 2σ(u,v) + σ(w,v)','σ(u, 3v) = 3σ(u,v)')+'Genau diese beiden Regeln brauchst du beim letzten Ausdruck.',
+'<strong>Bilinear</strong> bedeutet linear in jeder Eingabe einzeln. Halte eine Seite fest. Auf der anderen darfst du Summen aufteilen und Faktoren herausziehen. <strong>Symmetrisch</strong> bedeutet, dass du die Eingaben vertauschen darfst.'+note('Beispiel σ(x,y) = x·y. Aus 2·3 = 6 wird bei doppeltem x der Wert 4·3 = 12. Verdoppelst du auch y, ergibt sich 4·6 = 24.')]
+const [a,b,c,d,e]=defs0; a.splice(1,3)
+const links=[
+['bilinear(?:form)?(?:en|e|er|es)?',bi],['linear unabhängig(?:e|en|er)?',ind],['linear(?:ität|e|en|er|es)?',lin],['semilinear(?:ität|e|en|er|es)?',semi],['sesquilinear(?:form)?(?:en|e|er)?',c[0]],['argument(?:e|en)?',arg],['additiv(?:ität)?',addit],['symmetri(?:e|sch|sche|schen)',e[0]],['positiv(?:e|en)? definit(?:heit|e|en)?',pos],['skalarprodukt(?:e|en|s)?',e[1]],['eigen(?:wert|vektor)(?:en|e|s)?',a[0]],['jordan(?:block|blöcke|normalform)|jordan-normalform|JNF',a[2]],['kern(?:s)?',a[4]],['dimension',a[4]],['hauptvektor(?:en)?|jordankette',a[5]],['determinante',a[6]],['invertierbar(?:e|en)?',a[3]],['vektor(?:en|s)?',vec],['matri(?:x|zen)',matrix],['freie(?:n)? variable(?:n)?',free],['basis|basisvektor(?:en)?',b[0]],['vektorräume|vektorraum|körper',b[1]],['automorphismus',b[2]],['fortsetzung',b[4]],['koeffizient(?:en)?|linearkombination',sum],['spur',e[2]],['grenzwert(?:e|en)?|konvergente(?:n)?',e[4]],['standardbasis',d[1]],['einheitsmatrix',one[4][1]],['vielfachheit(?:en)?',one[4][3]],['gauß-verfahren',one[4][2]],['basiswechsel',c[3]],['skalar(?:e|en)?',base[8]]]
+const pattern=new RegExp('(?<![a-zäöüß])('+links.map(l=>l[0]).join('|')+')(?![a-zäöüß])','gi')
+function explainTerms(i){
+const basics=is11?ideas11:originalIdeas
+const pattern=is11?pattern11:originalPattern
+const links=is11?[...links11,...originalLinks]:originalLinks
+const intro=document.createElement('section')
+intro.className='intro'
+intro.innerHTML='<small>DIE IDEE</small><div>'+basics[i]+'</div><span>Gepunktet unterstrichene Begriffe kannst du anklicken.</span>'
+$('.box').after(intro)
+const nodes=[]
+for(const root of document.querySelectorAll('.box,.intro>div,.step>div')){
+const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+while(walk.nextNode())if(!walk.currentNode.parentElement.closest('button,figure,.lines,.visual,.rulebox,.calcline,table'))nodes.push(walk.currentNode)
+}
+for(const n of nodes){
+const parts=n.data.split(pattern)
+if(parts.length<2)continue
+n.replaceWith(...parts.map((word,j)=>{
+if(j%2===0)return word
+const def=links.find(([r])=>new RegExp('^('+r+')$','i').test(word))[1]
+const el=document.createElement('button')
+el.type='button';el.className='term';el.textContent=word;el.title='Erklärung anzeigen'
+el.onclick=()=>{searchBox.value='';defs.innerHTML=entries([def]);lex.showModal();lex.scrollTop=0}
+return el
+}))
+}}
+lex.addEventListener('close',()=>{searchBox.value='';searchBox.oninput()})
+
+
+const guides=[
+ [
+  [
+   "Welche vier Spalten suchen wir für P?",
+   "Wenn du P direkt erraten wolltest, müsstest du 16 Zahlen finden. Einfacher wird es, wenn du die Gleichung J = P⁻¹AP von links mit P multiplizierst. Dann steht dort PJ = AP. Das können wir Spalte für Spalte lesen.",
+   "Ein Beispiel für die letzte Spalte. Steht dort in J der Vektor (0,0,0,2)ᵀ, dann nimmt PJ zweimal die letzte Spalte von P. AP dagegen wendet A auf diese Spalte an. Gesucht wäre also ein Vektor, den A verdoppelt. Solche einfachen Beziehungen nutzen wir für alle vier Spalten.",
+   "Statt 16 Zahlen zu raten, suchen wir Spalten, die A besonders einfach verändert. Welche Faktoren dabei vorkommen können, verrät das vorgegebene Polynom."
+  ],
+  [
+   "Wie oft stehen 0 und 2 auf der Diagonale von J?",
+   "Ein Eigenvektor soll Ax = λx erfüllen. Das geht für x ≠ 0 genau dann, wenn A − λE nicht umkehrbar ist. Wäre sie umkehrbar, ließe sich (A − λE)x = 0 nur durch x = 0 lösen.",
+   "Die Determinante erkennt genau diesen Fall. Sie ist dann null. Das charakteristische Polynom enthält diese Determinante bereits als Funktion von λ. Darum suchen wir seine Nullstellen. Jeder Diagonalplatz eines Jordanblocks trägt einen Faktor X − λ bei.",
+   "X³(X − 2) reserviert drei Plätze für 0 und einen für 2. Wir beginnen mit 2, weil dort nur eine einzige Spalte zu finden ist."
+  ],
+  [
+   "Warum ziehen wir bei λ = 2 nur auf der Diagonale 2 ab?",
+   "Wir wollen alle Vektoren finden, die A verdoppelt. Vergleiche dazu die erste Zahl von Ax mit der ersten Zahl von 2x. Links steht a − b, rechts 2a. Nach dem Subtrahieren steht dort −a − b = 0.",
+   "In Zeile 1 ziehen wir 2a ab, in Zeile 2 entsprechend 2b, dann 2c und 2d. Die Faktoren von a, b, c und d stehen in diesen Zeilen jeweils auf der Diagonale. Genau diese vier Änderungen schreibt man kurz als A − 2E.",
+   "Jede Zeile ist jetzt eine Bedingung an denselben Vektor. Wir vereinfachen die Bedingungen so, dass wir die Zahlen des Vektors ablesen können."
+  ],
+  [
+   "Wie verschwinden die Zahlen unter der ersten −1?",
+   "In der ersten Gleichung steht −a, in der zweiten +a. Addierst du die Gleichungen, verschwindet a und nur −4b = 0 bleibt stehen. So erfährst du etwas über b, obwohl du a noch gar nicht kennst.",
+   "Das funktioniert, weil beide rechten Seiten null sind. Wer beide alten Gleichungen erfüllt, erfüllt auch ihre Summe. Umgekehrt bekommst du durch Abziehen der ersten Gleichung die alte zweite zurück. Wir behalten also genau dieselben Lösungen.",
+   "Nach dem Eliminieren kennen wir a = b = 0. Die letzten Gleichungen betreffen nur noch c und d."
+  ],
+  [
+   "Warum dürfen wir für d einfach 1 wählen?",
+   "Die letzte echte Bedingung lautet c = d. Damit sind etwa (0,0,1,1)ᵀ und (0,0,5,5)ᵀ beide möglich. Der zweite Vektor ist aber fünfmal der erste. Er liefert keine weitere unabhängige Richtung.",
+   "Wir brauchen eine Richtung für den einen Platz zur 2. Der Wert 1 spart Rechenarbeit. Die Wahl 0 würde dagegen alle vier Einträge null machen. Mit einer Nullspalte könnte P keine Basis sein.",
+   "Die Spalte w = (0,0,1,1)ᵀ steht fest. Für die drei Plätze zur 0 müssen wir erst herausfinden, wie viele unabhängige Richtungen es gibt."
+  ],
+  [
+   "Welche Gleichungen bleiben bei Ax = 0 übrig?",
+   "Beim Eigenwert 0 lautet die Bedingung Ax = 0·x = 0. Gesucht sind also alle Eingaben, die A auf den Nullvektor abbildet. Diese Menge heißt Kern.",
+   "Die ersten beiden Zeilen verlangen beide a = b. Setzt du das unten ein, wird aus 4a − b + 4c − 2d genau 3a + 4c − 2d. Das ist schon die dritte Gleichung. Vier Zeilen liefern hier nur zwei verschiedene Bedingungen.",
+   "Du darfst c und d wählen. Danach sind a und b festgelegt. Diese zwei Freiheiten nutzen wir, um zwei unabhängige Vektoren zu bauen."
+  ],
+  [
+   "Warum brauchen wir für die drei Nullen zwei Blöcke?",
+   "Jede Lösung hängt von c und d ab. Mit (c,d) = (1,0) siehst du nur den Beitrag von c. Mit (0,1) siehst du nur den von d. Zusammen ergeben sie jede Lösung cu + dz.",
+   "Wieso zählt das die Blöcke? Ein Zweierblock zur 0 macht aus (r,s)ᵀ den Vektor (s,0)ᵀ. Damit er null wird, muss s = 0 sein, nur r bleibt frei. Auch ein längerer Nullblock schiebt alle Einträge bis auf den ersten weiter. Pro Block bleibt also genau eine freie Zahl.",
+   "Zwei freie Zahlen bedeuten zwei Blöcke. Drei Plätze lassen sich nur als 2 + 1 aufteilen. Im Zweierblock fehlt uns noch ein Vektor, der kein Eigenvektor ist."
+  ],
+  [
+   "Was bedeutet die 1 über der Diagonale im Zweierblock?",
+   "Im Zweierblock soll die erste Spalte beim Anwenden von A verschwinden. Die zweite soll zuerst zur ersten werden. Die Eins oben rechts sagt genau, dass dabei einmal die erste Spalte entsteht.",
+   "Wenn wir v₁ zuerst beliebig aus dem Kern wählen, kann es passieren, dass kein v₂ auf dieses v₁ abgebildet wird. Deshalb suchen wir rückwärts. Wir finden zuerst v₂ und legen dann v₁ = Av₂ fest. So passen die beiden sicher zusammen.",
+   "Der gesuchte Vektor erfüllt A²v₂ = 0, aber Av₂ ≠ 0. Die erste Bedingung liefert Kandidaten, die zweite sortiert ungeeignete aus."
+  ],
+  [
+   "Wie wird aus A²x = 0 eine einzige Gleichung?",
+   "Einmal A anwenden reicht diesmal nicht. Wir fragen, welche Eingaben nach zwei Anwendungen verschwinden. Dasselbe x erst mit A und dann wieder mit A zu multiplizieren, ergibt A(Ax) = (A·A)x.",
+   "In A² sind die ersten beiden Zeilen null. Die unteren beiden geben dieselbe Zahl aus. Nennen wir sie s, dann lautet die Ausgabe (0,0,s,s)ᵀ. Alle vier Einträge sind genau dann null, wenn s null ist.",
+   "Wir müssen nur 7a − b + 8c − 4d = 0 erfüllen. Die drei freien Zahlen dürfen wir so wählen, dass die Rechnung einfach wird."
+  ],
+  [
+   "Woher kommt die 7 in v₂ = (1,7,0,0)ᵀ?",
+   "Wir wollen eine Lösung von A²x = 0, die noch nicht in Ax = 0 steckt. Aus Schritt 6 wissen wir, dass im Kern a = b gelten muss. Eine Lösung mit a ≠ b ist also besonders praktisch.",
+   "Setze c = d = 0. Dann muss b = 7a gelten. Mit a = 1 bekommst du b = 7 und damit sicher a ≠ b. Die 7 kommt aus der Gleichung, die 1 haben wir frei gewählt.",
+   "Wir erhalten v₂ = (1,7,0,0)ᵀ und v₁ = (−6,−6,3,−3)ᵀ. Die Kette steht. Der einzelne Nullblock braucht noch einen Eigenvektor."
+  ],
+  [
+   "Warum nehmen wir v₃ = (−4,−4,3,0)ᵀ?",
+   "Der erste Kettenvektor v₁ liegt bereits im Kern. Für den einzelnen Nullblock brauchen wir einen weiteren Kernvektor, der kein Vielfaches von v₁ ist. Sonst könnten wir dieselbe Richtung zweimal einsetzen, aber damit keine neue Richtung beschreiben.",
+   "Nimm u = (−4/3,−4/3,1,0)ᵀ aus Schritt 7. Seine letzte Zahl ist 0, die von v₁ ist −3. Um −3 durch Multiplikation zu 0 zu machen, bräuchten wir den Faktor 0. Damit wären aber auch alle anderen Einträge null. Also ist u unabhängig von v₁. Die Multiplikation mit 3 entfernt nur die Brüche.",
+   "Wir haben die vier Spalten. Jetzt müssen wir ihre Reihenfolge so wählen, dass die Eins im Zweierblock an der richtigen Stelle steht."
+  ],
+  [
+   "In welcher Reihenfolge kommen die Vektoren in P?",
+   "Wir setzen v₃ = 3u und v₄ = w. Die Spalte j von J ist eine Anleitung dafür, wie man Avⱼ aus den Spalten von P zusammensetzt. Beispielsweise bedeutet (1,0,0,0)ᵀ als zweite Spalte, dass Av₂ genau v₁ sein soll.",
+   "Vertauschen wir v₁ und v₂, stünde an zweiter Stelle ein Vektor, den A auf null schickt. Das würde der Eins oben rechts widersprechen. Deshalb kommt der Vektor, der zuerst verschwindet, ganz nach links.",
+   "AP und PJ haben dieselben vier Spalten. Für den letzten Schritt brauchen wir noch die Gewissheit, dass P eine Umkehrung besitzt."
+  ],
+  [
+   "Wie zeigt die Zahl 36, dass unsere Matrix P funktioniert?",
+   "Aus AP = PJ allein folgt noch nicht, dass P brauchbar ist. Selbst die Nullmatrix P würde diese Gleichung erfüllen. Mit ihr könnte man aber aus der Ausgabe keine ursprünglichen Koordinaten zurückgewinnen.",
+   "Die Determinante prüft, ob die vier Spalten wirklich unabhängig sind. Wir erzeugen Nullen, weil bei der Entwicklung jeder Eintrag mit einem kleineren Determinantenwert multipliziert wird. Wo null steht, fällt die ganze Teilrechnung weg.",
+   "det P = 36 ist ungleich null. Daher gibt es P⁻¹. Links mit P⁻¹ multiplizieren hebt P auf der rechten Seite auf. Übrig bleibt P⁻¹AP = J."
+  ]
+ ],
+ [
+  [
+   "Was ist bei einer Fortsetzung schon vorgegeben?",
+   "Die Zuordnung f kennt nur die einzelnen Basisvektoren. Wenn b₁ und b₂ Basisvektoren sind, darfst du f(b₁) und f(b₂) nachschlagen. Für b₁ + b₂ gibt es in dieser Tabelle keinen eigenen Eintrag.",
+   "Eine Fortsetzung φ soll auch solche Eingaben annehmen. Ohne weitere Regeln könnten wir ihnen beliebige Werte geben. Die Forderung, dass φ Summen erhält, legt aber bereits φ(b₁ + b₂) = f(b₁) + f(b₂) fest.",
+   "Wir wollen herausfinden, ob die Regeln auch alle anderen Werte festlegen. Dazu betrachten wir erst einen Vektor mit zwei Anteilen."
+  ],
+  [
+   "Wie erhält man aus zwei bekannten Werten die Zahl 31?",
+   "Wir wählen b₁ = (1,0)ᵀ und b₂ = (0,1)ᵀ. Die Tabelle gibt f(b₁) = 5 und f(b₂) = 7 vor. Der Vektor (2,3)ᵀ besteht aus zwei Schritten in Richtung b₁ und drei in Richtung b₂. Die Eingabe ist also dieselbe wie b₁ + b₁ + b₂ + b₂ + b₂.",
+   "Wenn die Abbildung Summen erhält, bekommt jeder dieser Schritte seinen bekannten Wert. So entsteht 5 + 5 + 7 + 7 + 7. Das erklärt sowohl die Multiplikationen als auch das Pluszeichen.",
+   "31 ist durch die Tabelle erzwungen. Bei beliebigen Faktoren reicht wiederholtes Addieren aber nicht aus. Dafür brauchen wir die Regel mit ζ."
+  ],
+  [
+   "Wann wende ich ζ an und wann φ?",
+   "Eine Zahl vor einem Vektor kann etwa ein Bruch oder eine komplexe Zahl sein. Die Regel für Summen sagt uns nicht in jedem Zahlkörper, was wir mit jedem solchen Faktor tun sollen. Die Aufgabe gibt uns dafür ζ vor.",
+   "Ein Beispiel, bei dem der Unterschied sichtbar ist, ist die komplexe Konjugation. Dabei wird aus i die Zahl −i, wobei i² = −1 gilt. Dann ist φ(i·b) = −i·φ(b). Der Basiswert bleibt derselbe, nur die Zahl davor wird anders behandelt.",
+   "Wir wissen jetzt, was mit einem einzelnen Summanden λᵢbᵢ geschehen muss. Für einen ganzen Vektor addieren wir die so erhaltenen Werte."
+  ],
+  [
+   "Wie lautet die Vorschrift für einen beliebigen Vektor?",
+   "Eine Basis ist hier entscheidend, weil ein Vektor genau eine Darstellung mit diesen Basisvektoren hat. Bei zwei verschiedenen Darstellungen müsste man erst beweisen, dass beide zum gleichen Ergebnis führen.",
+   "Wir benutzen die Regeln zunächst als Bauanleitung. Zerlege v, verändere die Faktoren mit ζ, schlage die Basiswerte bei f nach und addiere alles. Damit ist für jede Eingabe eine Ausgabe festgelegt.",
+   "Bis hierher haben wir einen Kandidaten. Wir dürfen die gewünschten Eigenschaften noch nicht voraussetzen. Jetzt testen wir die Formel an Summen, an Vielfachen und an den ursprünglichen Eingaben."
+  ],
+  [
+   "Warum gilt φ(v + w) = φ(v) + φ(w)?",
+   "Es gibt zwei Wege. Wir können erst die Vektoren addieren und dann die neue Formel anwenden. Oder wir können beide Werte einzeln berechnen und danach addieren. Additivität bedeutet, dass es keinen Unterschied macht.",
+   "Betrachte nur die Richtung bᵢ. Auf dem ersten Weg steht dort ζ(λᵢ + μᵢ), auf dem zweiten ζ(λᵢ) + ζ(μᵢ). Weil ζ als Automorphismus Summen erhält, sind diese Faktoren gleich. Der zugehörige Wert f(bᵢ) ist auf beiden Wegen derselbe.",
+   "Das klappt für jeden Basisanteil, also auch für ihre Summe. Als Nächstes vergleichen wir die beiden Wege für die Multiplikation mit einer Zahl."
+  ],
+  [
+   "Wie kommt ζ(α) vor die ganze Summe?",
+   "Wenn du v mit α multiplizierst, bekommt jeder Basisanteil denselben zusätzlichen Faktor α. Die Frage ist, ob im Ergebnis ebenfalls ein gemeinsamer Faktor vor der gesamten Summe steht.",
+   "Die Vorschrift schickt αλᵢ auf ζ(αλᵢ). Die Produktregel zerlegt das in ζ(α)ζ(λᵢ). Der erste Teil hängt nicht vom Platz i ab. Er steht also vor jedem Summanden und darf ausgeklammert werden.",
+   "In der Klammer bleibt exakt die Definition von φ(v). Damit gilt φ(αv) = ζ(α)φ(v). Jetzt fehlt noch der Vergleich mit f auf der Basis."
+  ],
+  [
+   "Warum gilt auf der Basis wieder φ(bⱼ) = f(bⱼ)?",
+   "Auch eine Vorschrift, die immer null liefert, erfüllt beide Rechenregeln. Falls die Tabelle irgendwo eine 5 enthält, wäre diese Vorschrift trotzdem falsch. Darum prüfen wir die vorgegebenen Werte separat.",
+   "Setze etwa b₂ ein. Seine Darstellung ist 0·b₁ + 1·b₂ + 0·b₃ + … . Weil ζ die Zahlen 0 und 1 unverändert lässt, bleibt nur f(b₂) stehen. Mit j statt 2 prüfen wir alle Basisvektoren auf einmal.",
+   "Damit existiert tatsächlich eine passende Fortsetzung. Offen ist nur noch, ob zwei verschiedene Vorschriften diese Bedingungen erfüllen könnten."
+  ],
+  [
+   "Könnte eine zweite Vorschrift andere Werte liefern?",
+   "Eine zweite Lösung könnte sich nur bei einem Vektor außerhalb der Basis unterscheiden. Aber auch dieser Vektor lässt sich aus den bekannten Basisvektoren zusammensetzen.",
+   "Nenne die zweite Lösung ψ. Diesmal dürfen wir ihre Rechenregeln benutzen, weil wir voraussetzen, dass sie eine Lösung ist. Beim Aufteilen jeder Eingabe landen wir zwangsläufig wieder bei den vorgegebenen Tabellenwerten.",
+   "Für jeden Vektor ist ψ(v) = φ(v). Die Formel hat uns zuerst eine Lösung geliefert. Jetzt wissen wir zusätzlich, dass keine andere möglich ist."
+  ]
+ ],
+ [
+  [
+   "Welche Zahl steht in Zeile i und Spalte j?",
+   "Eine gewöhnliche Wertetabelle für alle Vektorpaare wäre viel zu groß. Die Rechenregeln von σ erlauben uns aber, jede Eingabe in Basisanteile zu zerlegen. Wir müssen also nur die Ergebnisse für die Paare von Basisvektoren kennen.",
+   "Nimm als Beispiel die Tabelle mit den Zeilen (2,3) und (5,7). Für jedes Paar brauchen wir zwei Angaben. Die erste Eingabe legt die Zeile fest, die zweite die Spalte. So bedeutet der Wert 3 an Position (1,2), dass σ(b₁,b₂) = 3 gilt. Er ist in diesem Beispiel vorgegeben.",
+   "Wir wissen, wo die Grundwerte stehen. Um einen beliebigen Vektor zu verwenden, müssen wir seine Anteile in diesen Basisrichtungen kennen."
+  ],
+  [
+   "Was bedeuten die Zahlen in β(u) und β(v)?",
+   "Die Tabelle versteht zunächst nur Eingaben wie b₁ und b₂. Wenn etwa u = b₁ + 2b₂ ist, verrät uns die Spalte β(u) = (1,2)ᵀ, wie viel jede dieser Richtungen zu u beiträgt.",
+   "Wir trennen die Zahlen von den Vektoren, weil wir die Zahlen später vor σ ziehen können. Die Vektoren bleiben als Argumente von σ stehen. Genau dann lassen sich die benötigten Werte in der Tabelle nachschlagen.",
+   "Jetzt haben wir zwei Zahlenlisten. Die erste gehört zu den Zeilen, die zweite zu den Spalten. Wir probieren das mit einer kleinen Tabelle aus."
+  ],
+  [
+   "Wie wird aus den vier Tabellenwerten die Zahl 53?",
+   "Nimm u = b₁ + 2b₂ und v = 3b₁ + b₂. Halte v fest. Welche Zahl bekämen wir, wenn links nur b₁ stünde? Die erste Zeile sagt, dass b₁ rechts den Wert 2 und b₂ rechts den Wert 3 liefert. Mit drei Anteilen von b₁ ergibt sich 3·2 + 1·3 = 9.",
+   "In der zweiten Zeile erhalten wir entsprechend 3·5 + 1·7 = 22. Die 9 ist also σ(b₁,v) und die 22 ist σ(b₂,v). Weil links u = b₁ + 2b₂ steht, brauchen wir einmal den ersten Wert und zweimal den zweiten.",
+   "Damit ist 53 erklärt. Hier ließ ζ alle Zahlen gleich. In der allgemeinen Formel müssen wir berücksichtigen, dass ζ die Faktoren der zweiten Eingabe ändern kann."
+  ],
+  [
+   "Warum stehen in der Formel zwei Summenzeichen?",
+   "Bei zwei Basisvektoren treffen zwei Anteile von u auf zwei Anteile von v. Das gibt vier Paare, auch die beiden gemischten Paare (b₁,b₂) und (b₂,b₁). Eine einzige Summe nur über gleiche Positionen würde diese beiden Beiträge verlieren.",
+   "Wir halten zunächst den Zeilenindex i fest und laufen mit j durch alle Spalten. Danach wiederholen wir das für jede Zeile. Der Faktor xᵢ kommt aus der linearen ersten Eingabe. Der Faktor yⱼ kommt aus der semilinearen zweiten Eingabe und wird deshalb zu ζ(yⱼ).",
+   "Jeder Tabellenwert kommt genau einmal vor. Jetzt können wir dieselbe Rechnung als Matrixprodukt schreiben."
+  ],
+  [
+   "Wo steckt die Doppelsumme in xᵀMζ(y)?",
+   "In der Rechnung mit Zahlen haben wir den Zwischenwert (9,22)ᵀ erhalten. Genau solche Spalten erzeugt eine Matrix, wenn man sie mit einer Spalte von rechts multipliziert.",
+   "Bei Mζ(y) ist die i-te Zahl der fertige Wert σ(bᵢ,v). Jetzt fehlt nur noch die Information, wie oft bᵢ links gebraucht wird. Die Zeile xᵀ liefert dafür die Faktoren und addiert die Produkte zu einer Zahl.",
+   "Damit gilt σ(u,v) = xᵀMζ(y). Beim Basiswechsel soll sich diese Zahl nicht ändern, auch wenn wir u und v mit anderen Koordinaten beschreiben."
+  ],
+  [
+   "In welche Richtung rechnet T um?",
+   "Für die Basis β kennen wir bereits die Matrix. Jetzt bekommen wir die Zahlen für u und v in einer anderen Basis γ. Würden wir sie direkt in die alte Matrix einsetzen, würden die Zahlen als Anteile der falschen Basisvektoren gelesen.",
+   "Betrachte eine γ-Spalte, die nur an Stelle j eine 1 hat. Sie beschreibt genau den j-ten γ-Basisvektor. Die Multiplikation mit T wählt Spalte j von T aus. Dort müssen also die β-Koordinaten dieses Basisvektors stehen.",
+   "T wandelt γ-Koordinaten in β-Koordinaten um. Das Symbol id bedeutet, dass der Vektor selbst dabei unverändert bleibt."
+  ],
+  [
+   "Warum beschreiben (2,3)ᵀ und (5,3)ᵀ denselben Punkt?",
+   "In den üblichen Koordinaten bedeutet die zweite Zahl „so viele Schritte nach oben“. In der neuen Basis bedeutet sie „so viele Schritte schräg nach rechts oben“. Darum können dieselben Zahlen in zwei Basen verschiedene Punkte beschreiben.",
+   "Wir nehmen g₁ = (1,0)ᵀ und g₂ = (1,1)ᵀ als neue Basis. Die neue Angabe (2,3)ᵀ enthält drei schräge Schritte. Jeder davon trägt auch 1 zur horizontalen Strecke bei. Zu den zwei reinen Rechtsschritten kommen daher drei weitere hinzu.",
+   "Beide Wege enden bei (5,3)ᵀ in der Standardbasis. Damit ist klar, warum T in dieser Richtung eingesetzt wird. Jetzt müssen wir T in beiden Eingaben der Formel unterbringen."
+  ],
+  [
+   "Warum steht links Tᵀ und rechts ζ(T)?",
+   "In der ersten Formel steht links eine transponierte Spalte, rechts eine durch ζ veränderte Spalte. Wenn wir dort jeweils T einsetzen, ist es Teil der jeweiligen Spalte. Es muss also dieselbe Rechenoperation mitmachen.",
+   "Links wird aus der Spalte Tp eine Zeile. Die Zeile pᵀ muss deshalb ganz links stehen, Tᵀ folgt dahinter. Rechts enthält jede Zahl von Tq eine Summe von Produkten. Weil ζ beides erhält, können wir ζ auf T und q getrennt anwenden.",
+   "Am äußeren Rand stehen jetzt nur die γ-Koordinaten. Dazwischen stehen Tᵀ, die alte Matrix und ζ(T). Wir prüfen noch, warum gerade diese drei Faktoren die neue Tabelle bilden."
+  ],
+  [
+   "Wie liest man die Matrix in der neuen Basis ab?",
+   "Wir wollen wissen, ob das Produkt in der Mitte wirklich den richtigen Wert an jeder Position hat. Dazu reicht es, nacheinander die einzelnen Paare von γ-Basisvektoren einzusetzen.",
+   "Für das Paar (g₁,g₂) steht links eine Zeile mit einer einzigen 1 an Stelle 1. Sie wählt die erste Zeile aus. Rechts wählt die 1 an Stelle 2 die zweite Spalte. ζ ändert dabei weder 0 noch 1. Übrig bleibt genau der Wert an Position (1,2).",
+   "Das funktioniert für jedes Paar (gᵢ,gⱼ). Weil die Einträge an allen Stellen stimmen, gilt Mγ(σ) = Tᵀ Mβ(σ) ζ(T)."
+  ]
+ ],
+ [
+  [
+   "Was rechne ich bei σ(v₁,v₂) zuerst aus?",
+   "Stell dir vor, rechts steht v₂ schon fest. Links probieren wir zunächst nur die vier Standardbasisvektoren e₁ bis e₄ aus. e₁ = (1,0,0,0)ᵀ wählt die erste Zeile der Matrix aus, e₂ die zweite und so weiter.",
+   "Die erste Zahl von Mv₂ ist genau σ(e₁,v₂), die zweite σ(e₂,v₂) und so weiter. Die Spalte enthält also vier fertige Antworten für vier einfache linke Eingaben. Jede andere linke Eingabe lässt sich aus diesen vier Basisvektoren zusammensetzen.",
+   "Wir rechnen Mv₂ zuerst, weil wir diese vier Antworten mehrfach verwenden können. Man könnte auch mit v₁ᵀM beginnen. Dann müsste man für die nächste linke Eingabe neu anfangen."
+  ],
+  [
+   "Wie entstehen die vier Zahlen in Mv₂?",
+   "Schau nur auf die erste Zeile. Dort stehen die vier Werte, die σ liefert, wenn links e₁ und rechts jeweils e₁, e₂, e₃ oder e₄ steht. Aber rechts wollen wir v₂ einsetzen. Wie kombinieren wir die vier Werte?",
+   "v₂ = (0,1,1,2)ᵀ bedeutet v₂ = e₂ + e₃ + 2e₄. Weil die zweite Eingabe linear ist, gilt σ(e₁,v₂) = σ(e₁,e₂) + σ(e₁,e₃) + 2σ(e₁,e₄). Aus Zeile 1 liest du −1 + 0 + 2·0 = −1 ab. Für die anderen Zeilen gilt dieselbe Regel.",
+   "Die Zahlen −1, −1, 0 und −1 gehören der Reihe nach zu e₁, e₂, e₃ und e₄ auf der linken Seite. Jetzt müssen wir nur noch die passenden davon auswählen."
+  ],
+  [
+   "Wie ergibt sich σ(v₁,v₂) = −1?",
+   "Was fordert die linke Eingabe v₁ = (1,0,−1,0)ᵀ? Sie bedeutet „nimm e₁ und ziehe e₃ ab“. Die beiden Nullen sagen, dass e₂ und e₄ nicht gebraucht werden.",
+   "Weil σ links linear ist, dürfen wir dieselbe Subtraktion mit den fertigen Antworten ausführen. Es gilt σ(e₁ − e₃,v₂) = σ(e₁,v₂) − σ(e₃,v₂). Aus Schritt 2 sind das die erste und die dritte Zahl. Wir rechnen also −1 − 0.",
+   "Das Ergebnis −1 ist der Wert für das ganze Paar (v₁,v₂). Die Rechnung mit allen vier Positionen liefert dasselbe, weil zwei Faktoren null sind."
+  ],
+  [
+   "Warum ergibt σ(v₂,v₂) diesmal −3?",
+   "Rechts bleibt v₂ stehen. Deshalb gelten die vier Antworten aus Schritt 2 weiterhin. Links steht jetzt ebenfalls v₂, also e₂ + e₃ + 2e₄. Damit wissen wir schon vor der Rechnung, welche Antworten wir brauchen.",
+   "Nimm die zweite Antwort einmal, die dritte einmal und die vierte zweimal. In Zeichen ist das σ(e₂,v₂) + σ(e₃,v₂) + 2σ(e₄,v₂). Das ergibt −1 + 0 + 2·(−1) = −3.",
+   "σ(v₂,v₂) ist negativ. Für ein Skalarprodukt wäre das unmöglich. Die Aufgabe verlangt aber nur eine Bilinearform, und deren Rechenregeln lassen negative Werte zu."
+  ],
+  [
+   "Wie helfen die Werte −1 und −3 beim letzten Ausdruck?",
+   "Die lange Eingabe besteht aus den beiden Paaren, die wir gerade berechnet haben. Um das zu erkennen, halte zuerst die linke Seite fest. Rechts steht dreimal v₂. Linearität rechts verdreifacht also den ganzen Wert.",
+   "Lass die 3 jetzt vor der Klammer stehen. Links bedeutet 2v₁ − v₂, dass wir die erste bekannte Antwort zweimal nehmen und die zweite bekannte Antwort abziehen. Weil die zweite Antwort selbst negativ ist, erhöht das Abziehen den Wert um 3.",
+   "In der Klammer steht 2·(−1) − (−3) = 1. Rechts hatten wir die Eingabe verdreifacht, daher kommt insgesamt 3 heraus. Das ist der praktische Nutzen der Bilinearität."
+  ],
+  [
+   "Wie kann ich die 3 noch einmal überprüfen?",
+   "Wir können dieselbe Aufgabe auf zwei Wegen lösen. Bisher haben wir zuerst σ aufgeteilt. Zur Kontrolle setzen wir diesmal erst die Vektoren zusammen und wenden dann die Matrixformel auf dieses neue Paar an.",
+   "Die zusammengesetzte linke Eingabe hat die Zahlen 2, −1, −3 und −2. Die rechte Eingabe ist dreimal so groß wie vorher, also verdreifacht sich jede der vier Antworten aus Schritt 2. Die neue linke Eingabe legt fest, wie wir diese vier Antworten kombinieren.",
+   "Beide Wege liefern 3. Das ist eine Kontrolle der Rechnung für dieses Beispiel. Der Grund, warum die Wege für beliebige Vektoren übereinstimmen, ist die Linearität in jeder einzelnen Eingabe."
+  ]
+ ],
+ [
+  [
+   "Welche drei Bedingungen prüfen wir in 5a, 5b und 5c?",
+   "Die Aufgabenfrage hat zwei Teile. Zuerst müssen wir zeigen, dass sich jede Regel beim Rechnen und beim Vertauschen der Eingaben wie verlangt verhält. Erst danach fragen wir, ob man damit sinnvoll Längen messen könnte.",
+   "Bei einem reellen Skalarprodukt entspricht σ(x,x) dem Quadrat der Länge von x. Ein Vektor, der nicht null ist, darf also nicht die Länge null haben. Genau deshalb prüfen wir, was passiert, wenn beide Eingaben gleich sind.",
+   "Die drei Regeln vergleichen jeweils bestimmte Zahlen aus beiden Eingaben. Wir müssen herausfinden, ob sie dabei einen ganzen Vektor übersehen können, der nicht null ist."
+  ],
+  [
+   "5a · Welche Einträge addiert die Spur?",
+   "Die Schreibweise tr(AᵀB) versteckt, welche Zahlen tatsächlich miteinander multipliziert werden. Die Spur nimmt nur die Diagonale des fertigen Produkts. Bedeutet das, dass die übrigen Einträge von A und B gar nicht zählen?",
+   "Beim Transponieren wird die erste Spalte von A zur ersten Zeile. Für den ersten Diagonaleintrag trifft sie auf die erste Spalte von B. Deshalb zählt beispielsweise auch die 3 unten links in A. Sie wird mit der 7 unten links in B multipliziert.",
+   "Alle Positionen gehen einmal ein, auch die außerhalb der Diagonale der ursprünglichen Matrizen. Die Spur wählt erst nach der Multiplikation aus."
+  ],
+  [
+   "5a · Warum ist die Summe für jede Matrix A ≠ 0 positiv?",
+   "Im kleinen Beispiel kam jede Position einmal vor. Für beliebige Größen zeigt der Index j, welche Spalte wir gerade verwenden. Innerhalb dieser Spalte läuft i durch alle Zeilen.",
+   "Bei B = A wird jeder Eintrag mit sich selbst multipliziert. Unterschiedliche Vorzeichen können sich jetzt nicht mehr gegenseitig aufheben. Selbst wenn nur ein einziger Eintrag −2 wäre, würde er 4 zur Summe beitragen.",
+   "Nur die Nullmatrix ergibt die Summe null. Zusammen mit Symmetrie und Bilinearität ist damit bewiesen, dass 5a ein Skalarprodukt ist."
+  ],
+  [
+   "5b · Was passiert, wenn wir den Punkt 3 auslassen?",
+   "Eine Funktion ist durch alle ihre Werte festgelegt. Die Summe in der Aufgabe fragt aber nur an bestimmten Stellen nach. Wir testen, ob sie dadurch eine Funktion mit der Nullfunktion verwechseln kann.",
+   "Nimm M = {1,2,3} und prüfe nur 1 und 2. Wir wählen die Funktion absichtlich so, dass jede geprüfte Stelle 0 liefert. Nur am ausgelassenen Punkt setzen wir 5 ein. Das ist erlaubt, weil V alle Funktionen auf M enthält. Die Formel sieht bei 1 und 2 genau dieselben Zahlen wie bei der Nullfunktion.",
+   "Das Beispiel zeigt, wie ein fehlender Punkt die positive Definitheit zerstört. Jetzt müssen wir klären, ob das auf jeder Menge M so ist."
+  ],
+  [
+   "5b · Müssen alle Punkte von M vorkommen?",
+   "Um eine Behauptung mit „genau dann“ zu zeigen, brauchen wir beide Richtungen. Wir müssen erklären, warum alle Punkte zusammen genügen und warum schon ein einziger fehlender Punkt ein Problem ist.",
+   "Ist f nicht die Nullfunktion, gibt es mindestens einen Punkt p mit f(p) ≠ 0. Wird p erfasst, taucht das positive Quadrat f(p)² auf. Fehlt p, dürfen wir eine Funktion wählen, die nur dort ungleich null ist. Dann liefern alle erfassten Punkte null.",
+   "Ein Skalarprodukt entsteht genau dann, wenn M aus den ausgewählten Punkten besteht. Bei einer unendlichen Menge M kann eine endliche Liste von Punkten dafür nie ausreichen."
+  ],
+  [
+   "5c · Ist eine Folge mit Grenzwert 0 immer der Nullvektor?",
+   "Eine Folge ist hier selbst ein Vektor. Um zu entscheiden, ob sie der Nullvektor ist, müssen wir jede Stelle betrachten. Um den Grenzwert zu bestimmen, dürfen wir dagegen endlich viele Anfangswerte außer Acht lassen.",
+   "Wir suchen deshalb zwei Folgen, die sich nur am Anfang unterscheiden. Die Folge (1,0,0,…) hat einen anderen ersten Eintrag als der Nullvektor. Ab dem zweiten Eintrag sind beide exakt gleich.",
+   "Der Grenzwert kann diese beiden Folgen nicht unterscheiden. Das macht die erste Folge zu einem geeigneten Gegenbeispiel für die nächste Prüfung."
+  ],
+  [
+   "5c · Warum liefert der Grenzwert kein Skalarprodukt?",
+   "Das Produkt aₙbₙ wird für jede Position einzeln gebildet. Die Formel behält davon nur den Grenzwert. Weil beide Folgen konvergieren, dürfen wir auch zuerst beide Grenzwerte bestimmen und diese dann multiplizieren.",
+   "Das erklärt zwei Eigenschaften auf einmal. Die Grenzwertbildung ist linear und die beiden erhaltenen Zahlen lassen sich beim Multiplizieren vertauschen. Für die positive Definitheit bleibt aber nur das Quadrat des Grenzwerts übrig. Es kann null sein, obwohl ein Anfangswert ungleich null ist.",
+   "Schon die Folge (1,0,0,…) widerlegt die positive Definitheit. Die Regel ist symmetrisch und bilinear, aber kein Skalarprodukt."
+  ],
+  [
+   "Wann kann das Ergebnis trotz x ≠ 0 null sein?",
+   "Die drei Fälle sehen verschieden aus, beruhen aber auf derselben Frage. Wenn alle erfassten Zahlen null sind, muss dann auch die ganze Eingabe null sein?",
+   "Bei A kennen wir jeden Eintrag, also ja. Bei f kennen wir nur die abgefragten Werte, also nur dann, wenn alle Punkte vorkommen. Bei einer Folge kennen wir nur den Grenzwert, also nein. Das unterschiedliche Ergebnis liegt daran, welche Information jeweils erhalten bleibt.",
+   "Für ähnliche Aufgaben kannst du nach der Prüfung von Symmetrie und Bilinearität gezielt nach einem Gegenbeispiel suchen. Versuche eine Eingabe ungleich null zu bauen, deren erfasste Werte alle null sind. Wenn das unmöglich ist, begründe, warum."
+  ]
+ ]
+]
+const visual=(title,body)=>'<div class="visual"><strong>'+title+'</strong>'+body+'</div>'
+const controls=(kind,names)=>'<div class="choices">'+names.map((n,j)=>'<button type="button" aria-pressed="'+(j===0)+'" onclick="changeView(this,\''+kind+'\','+j+')">'+n+'</button>').join('')+'</div><output aria-live="polite">'+renderPic(kind,0)+'</output>'
+function changeView(el,kind,j){
+for(const b of el.parentNode.children)b.setAttribute('aria-pressed',String(b===el))
+el.parentNode.nextElementSibling.innerHTML=renderPic(kind,j)
+}
+const cells=(rows,active)=>'<span class="gridmat" style="--cols:'+rows[0].length+'">'+rows.map((r,i)=>r.map((v,j)=>'<span class="'+(active(i,j)?'paint':'')+'">'+v+'</span>').join('')).join('')+'</span>'
+const rowPic=(...parts)=>'<span class="picrow">'+parts.join('')+'</span>'
+function renderPic(kind,k){
+if(kind==='row'){
+const M=[[1,-1,0,0],[1,-1,0,0],[3,0,4,-2],[4,-1,4,-2]],v=[0,1,1,2],y=[-1,-1,0,-1]
+return rowPic(cells(M,i=>i===k),'×',cells(v.map(n=>[n]),()=>true),'=',cells(y.map(n=>[n]),i=>i===k))+'Zeile '+(k+1)+' ergibt '+M[k].map((n,i)=>(n<0?'('+n+')':n)+'·'+v[i]).join(' + ')+' = <strong>'+y[k]+'</strong>.'
+}
+if(kind==='trace')return rowPic(cells([[1,3],[2,4]],i=>i===k),'×',cells([[5,6],[7,8]],(i,j)=>j===k),'=',cells([[26,30],[38,44]],(i,j)=>i===k&&j===k))+['1·5 + 3·7 = 26. Das ist der erste Beitrag zur Spur.','2·6 + 4·8 = 44. Zusammen ergeben die Beiträge 26 + 44 = 70.'][k]
+if(kind==='gauss'){
+const rs=[[-1,-1,0,0],[1,-3,0,0],[3,0,2,-2],[4,-1,4,-4]],t=k+1,fac=[1,3,4][k]
+const out=rs[t].map((x,i)=>x+fac*rs[0][i])
+return rowPic(cells(rs,i=>i===t))+'<p>Addiere das '+fac+'-Fache der ersten Zeile zur markierten Zeile.</p>'+rowPic(cells([rs[t]],()=>true),' + ',cells([rs[0].map(x=>x*fac)],()=>false),' = ',cells([out],()=>true))+'Die erste Zahl verschwindet, weil '+fac+' + '+fac+'·(−1) = 0.'
+}
+if(kind==='sample')return '<svg viewBox="0 0 310 134" role="img" aria-label="Die Funktion hat bei 1 und 2 den Wert null und bei 3 den Wert fünf."><path d="M22 104H290 M250 104V28" stroke="#90a5ba" stroke-dasharray="4 3"/>'+[0,1,2].map((n)=>'<circle cx="'+(55+n*97.5)+'" cy="'+(n===2?28:104)+'" r="7" stroke="#235584" stroke-width="2" fill="'+(n<2||k?'#235584':'white')+'"/><text x="'+(55+n*97.5)+'" y="126">'+(n+1)+'</text>').join('')+'<text x="55" y="85">f(1) = 0</text><text x="152" y="85">f(2) = 0</text><text x="192" y="32">f(3) = 5</text></svg>'+(k?'Alle drei Punkte zählen. 0² + 0² + 5² = 25.':'Nur die gefüllten Punkte zählen. Die 5 bleibt unberücksichtigt und 0² + 0² = 0.')
+if(kind==='basis'){
+let grid=''
+for(let i=0;i<=6;i++)grid+='<path d="M'+(30+i*40)+' 16V180" stroke="#dbe4ed"/><text x="'+(30+i*40)+'" y="198">'+i+'</text>'
+for(let i=0;i<=4;i++)grid+='<path d="M30 '+(180-i*40)+'H270" stroke="#dbe4ed"/><text x="14" y="'+(185-i*40)+'">'+i+'</text>'
+return '<svg viewBox="0 0 310 207" role="img" aria-label="Zwei Wege vom Ursprung zum Punkt fünf Komma drei">'+grid+'<path d="M30 20V180H275" fill="none" stroke="#697f96"/><path d="M30 180H'+(k?110:230)+'" stroke="#235584" stroke-width="5"/><path d="M'+(k?110:230)+' 180L230 60" stroke="#d95023" stroke-width="5"/>'+[1,2,3].map(n=>'<circle r="4" fill="#d95023" cx="'+(k?110+n*40:230)+'" cy="'+(180-n*40)+'"/>').join('')+'<circle cx="230" cy="60" r="5" fill="#172942"/><text x="230" y="43">u = (5, 3)ᵀ</text></svg>'+(k?'γ zählt 2 Schritte nach rechts und 3 schräg nach rechts oben. Jeder schräge Schritt erhöht beide Koordinaten um 1.':'β zählt 5 Schritte nach rechts und 3 nach oben. Wechsle zu γ und beobachte den Endpunkt.')
+}
+if(kind==='chain')return rowPic(...['v₂','v₁','0'].map((x,i)=>(i?'<span class="flow">A<br>⟶</span>':'')+'<span class="node '+(k===i?'paint':'')+'">'+x+'</span>'))+['Start mit v₂ = (1,7,0,0)ᵀ.','Einmal A anwenden ergibt v₁ = (−6,−6,3,−3)ᵀ.','Noch einmal A anwenden ergibt (0,0,0,0)ᵀ. Die Kette endet.'][k]
+if(kind==='weight')return rowPic(...[2,3].map((x,i)=>(i?' + ':'')+'<span class="node '+(i===k||k===2?'paint':'')+'">'+x+' · '+[5,7][i]+'</span>'),' = 31')+['2 Kopien von b₁ tragen zweimal den Wert 5 bei, also 10.','3 Kopien von b₂ tragen dreimal den Wert 7 bei, also 21.','Die beiden Beiträge addieren sich zu 10 + 21 = 31.'][k]
+if(kind==='bi'){
+const x=[2,4,2,4][k],y=[3,3,6,6][k]
+return '<svg viewBox="0 0 310 150" role="img" aria-label="Rechteck aus '+x*y+' Feldern">'+Array.from({length:x*y},(_,i)=>'<rect x="'+(67+i%y*29)+'" y="'+(122-28*(1+Math.floor(i/y)))+'" width="27" height="26" rx="3" fill="'+(i%y<3&&i<2*y?'#245884':'#df682e')+'"/>').join('')+'<text x="39" y="'+(126-x*14)+'">x = '+x+'</text><text x="'+(67+y*14)+'" y="141">y = '+y+'</text></svg>'+x+' · '+y+' = '+(x*y)+'. '+['Jedes Feld zählt einmal.','Doppelt so viele Zeilen ergeben doppelt so viele Felder.','Doppelt so viele Spalten ergeben doppelt so viele Felder.','Beide Seiten verdoppelt ergibt viermal so viele Felder.'][k]
+}}
+const pics={
+'0.3':['Gauß zum Ausprobieren','gauss',['Zeile 2','Zeile 3','Zeile 4']],
+'0.7':['Wie A die Kette durchläuft','chain',['Start','Einmal A','Zweimal A']],
+'1.1':['Woher kommt die 31?','weight',['Anteil von b₁','Anteil von b₂','Gesamt']],
+'2.6':['Gleicher Punkt, andere Basis','basis',['Standardbasis β','Neue Basis γ']],
+'3.0':['Bilinear am Beispiel σ(x,y) = x·y','bi',['Start','x doppelt','y doppelt','Beide doppelt']],
+'3.1':['Wähle eine Zeile von M','row',['Zeile 1','Zeile 2','Zeile 3','Zeile 4']],
+'4.1':['Welche Zahlen gehören zur Spur?','trace',['Oben links','Unten rechts']],
+'4.3':['Welche Punkte zählen?','sample',['Nur 1 und 2','Alle drei']]
+}
+const formulas=[
+[
+['Ax = λx mit x ≠ 0','Für λ = 2 suchen wir Ax = 2x. Für λ = 0 suchen wir Ax = 0.'],
+['P<sub>A</sub>(λ) = 0','Ersetze X durch λ. Dann gilt λ⁴ − 2λ³ = 0.'],
+['(A − λE)x = 0','λ = 2, x = (a,b,c,d)ᵀ. Auf der Diagonale steht jeweils Aᵢᵢ − 2.'],
+['Zᵢ neu = Zᵢ + t · Z₁','Damit in Spalte 1 null steht, muss 1 + t·(−1) = 0 gelten. Für Z₂ ist also t = 1. Bei Z₃ und Z₄ steht statt 1 die Zahl 3 bzw. 4.'],
+['Z₄ neu = Z₄ − t · Z₃','t = 4/2 = 2. Also (0,0,4,−4) − 2·(0,0,2,−2) = (0,0,0,0).'],
+['(A − λE)x = 0','λ = 0 ergibt Ax = 0. Für die dritte Zeile rechne (3,0,4,−2) − 3·(1,−1,0,0) = (0,3,4,−2).'],
+['x = (a,b,c,d)ᵀ','Setze a = b = −4c/3 + 2d/3 ein. Für c = 1 und d = 0 wird daraus −4·1/3 + 2·0/3 = −4/3.'],
+['(A − λE)v₂ = v₁ und (A − λE)v₁ = 0','Mit λ = 0 folgt Av₂ = v₁. Setze das für v₁ in Av₁ = 0 ein. Dann ist A(Av₂) = A²v₂ = 0.'],
+['(A²)ᵢⱼ = ∑ₖ Aᵢₖ · Aₖⱼ','Für i = 3 und j = 1 triffst du mit Zeile 3 auf Spalte 1. Das ergibt 3·1 + 0·1 + 4·3 − 2·4 = 7.'],
+['a = (b − 8c + 4d)/7','Für b = 7 und c = d = 0 gilt a = (7 − 8·0 + 4·0)/7 = 1.'],
+['v₁ = r·u + s·z','Die letzten beiden Einträge rechts sind r·1 + s·0 und r·0 + s·1. Vergleiche mit (−6,−6,3,−3)ᵀ. Also r = 3 und s = −3.'],
+['Spalte j von PJ = ∑ᵢ Jᵢⱼ vᵢ','Für j = 2 ergibt sich 1·v₁ + 0·v₂ + 0·v₃ + 0·v₄ = v₁. Das soll mit Av₂ übereinstimmen.'],
+['det '+mat('a b/c d')+' = a·d − b·c','Nach dem Entwickeln bleiben a = −6, b = −4, c = 6 und d = 3. Der ausgeklammerte Faktor 6 bleibt vor der Klammer.']
+],[
+['φ(b) = f(b) für jedes b aus B','Für b = b₁ muss φ(b₁) = f(b₁) gelten. Für einen Vektor wie 2b₁ + 3b₂ muss die neue Vorschrift den Wert erst bestimmen.'],
+['φ(rb₁ + sb₂) = ζ(r)f(b₁) + ζ(s)f(b₂)','r = 2, s = 3, f(b₁) = 5, f(b₂) = 7. Hier gilt ζ(r) = r und ζ(s) = s.'],
+['φ(αv) = ζ(α)φ(v)','Setze α = 3 und v = b₁. Dann ist φ(3b₁) = ζ(3)φ(b₁). Im Zahlenbeispiel ergibt das 3·5 = 15.'],
+['φ(x + y) = φ(x) + φ(y) und φ(αx) = ζ(α)φ(x)','Für zwei Summanden setze x = λ₁b₁ und y = λ₂b₂. Auf jeden Summanden wendest du anschließend die Faktorregel an.'],
+['ζ(r + s) = ζ(r) + ζ(s)','Für jede Position i setze r = λᵢ und s = μᵢ. Der Basiswert f(bᵢ) multipliziert beide Teile der Summe.'],
+['ζ(rs) = ζ(r)ζ(s)','Setze r = α und s = λᵢ. Aus ζ(αλᵢ) wird ζ(α)ζ(λᵢ).'],
+['φ(v) = ∑ᵢ ζ(λᵢ) f(bᵢ)','Setze v = bⱼ. Dann ist λⱼ = 1 und alle anderen λᵢ sind 0.'],
+['ψ(λᵢbᵢ) = ζ(λᵢ)ψ(bᵢ)','Setze für ψ(bᵢ) den vorgeschriebenen Wert f(bᵢ) ein. So wird jeder Summand zu ζ(λᵢ)f(bᵢ).']
+],[
+['Mᵢⱼ = σ(bᵢ,bⱼ)','i = 1 und j = 2 bedeutet erste Zeile, zweite Spalte. Dort steht im Beispiel M₁₂ = σ(b₁,b₂) = 3.'],
+['u = ∑ᵢ xᵢbᵢ und v = ∑ⱼ yⱼbⱼ','Bei x = (1,2)ᵀ und y = (3,1)ᵀ ist u = 1b₁ + 2b₂ und v = 3b₁ + 1b₂.'],
+['σ(u,v) = x₁σ(b₁,v) + x₂σ(b₂,v)','x₁ = 1 und x₂ = 2. Für die erste Zeile gilt σ(b₁,v) = ζ(y₁)M₁₁ + ζ(y₂)M₁₂. Hier ist das 3·2 + 1·3.'],
+['σ(ru,sv) = r · ζ(s) · σ(u,v)','Nimm als Faktoren r = xᵢ und s = yⱼ. Für u und v stehen in diesem einzelnen Term die Basisvektoren bᵢ und bⱼ.'],
+['(Mz)ᵢ = ∑ⱼ Mᵢⱼ zⱼ','Mit zⱼ = ζ(yⱼ) und Mᵢⱼ = σ(bᵢ,bⱼ) erhältst du ∑ⱼ σ(bᵢ,bⱼ)ζ(yⱼ). Das ist die innere Summe.'],
+['β(w) = Tγ(w)','Setze einmal w = u und einmal w = v ein. Du brauchst beide Ersetzungen, weil σ zwei Eingaben hat.'],
+['β(u) = Tγ(u)','T = '+mat('1 1/0 1')+' und γ(u) = '+mat('2/3')+'. Zeile 1 liefert 1·2 + 1·3 = 5, Zeile 2 liefert 0·2 + 1·3 = 3.'],
+['(AB)ᵀ = BᵀAᵀ und ζ(AB) = ζ(A)ζ(B)','Setze links A = T, B = p und rechts A = T, B = q ein. Nur beim Transponieren tauschen die Faktoren ihre Plätze.'],
+['σ(u,v) = β(u)ᵀ M<sub>β</sub>(σ) ζ(β(v))','Ersetze β(u) durch Tγ(u) und β(v) durch Tγ(v). Die Matrix M<sub>β</sub>(σ) bleibt zunächst stehen.']
+],[],
+[
+['σ(u,v) = L(u)L(v) für einen einzelnen Beitrag','Ersetze u durch ru + sw und lasse v stehen. Das gibt L(ru + sw)L(v). Die Zahlen r und s bestimmen die Anteile von u und w.'],
+['tr(C) = C₁₁ + C₂₂ für eine 2 × 2-Matrix','Setze C = AᵀB. Dann ist C₁₁ = A₁₁B₁₁ + A₂₁B₂₁ und C₂₂ = A₁₂B₁₂ + A₂₂B₂₂.'],
+['(AᵀB)ⱼⱼ = ∑ᵢ (Aᵀ)ⱼᵢ Bᵢⱼ','Beim Transponieren werden die Indizes vertauscht. Ersetze deshalb (Aᵀ)ⱼᵢ durch Aᵢⱼ. Für die Prüfung mit sich selbst setzt du danach B = A.'],
+['σ(f,g) = ∑ᵢ f(mᵢ)g(mᵢ)','Setze g = f, m₁ = 1 und m₂ = 2 ein. Du bekommst f(1)·f(1) + f(2)·f(2). Der Wert f(3) kommt darin gar nicht vor.'],
+['σ(f,f) = ∑ᵢ f(mᵢ)²','Fehlt ein Punkt p, wähle f(p) = 1 und sonst f = 0. Dann steht für jedes ausgewählte mᵢ in der Summe 0².'],
+['L(a) = lim<sub>n→∞</sub> aₙ','Für a = (1,0,0,…) gilt ab n = 2 immer aₙ = 0. Deshalb ist L(a) = 0, obwohl a₁ = 1 ist.'],
+['σ(a,b) = lim<sub>n→∞</sub> (aₙbₙ) = L(a)L(b)','Setze b = a und a = (1,0,0,…). Dann ist σ(a,a) = L(a)·L(a) = 0·0 = 0.'],
+['Für jeden Vektor x ≠ 0 muss σ(x,x) > 0 gelten.','Setze für x nacheinander eine Matrix A, eine Funktion f und eine Folge a ein. Prüfe, ob die jeweilige Summe oder das Quadrat trotz x ≠ 0 null werden kann.']
+]]
+const guideBox=(rule,sub)=>'<div class="rulebox"><small>FORMEL</small><p>'+rule+'</p><small>EINSETZEN</small><p>'+sub+'</p></div>'
+const colA=s=>'<span class="inkA">'+s+'</span>',colB=s=>'<span class="inkB">'+s+'</span>'
+const sigRule='σ('+colA('u')+', '+colB('v')+') = '+colA('uᵀ')+' · '+colB('(Mv)')
+const digit=n=>n<0?'−'+Math.abs(n):String(n)
+const factor=n=>n<0?'('+digit(n)+')':digit(n)
+const subDigits='₁₂₃₄'
+const columns=[[1,0,-1,0],[0,1,1,2]],rightCol=[-1,-1,0,-1]
+function matching(k){
+const name='v'+subDigits[k],left=columns[k],y=rightCol
+const product=left.map((n,i)=>n*y[i])
+const line=(label,list,style)=>'<tr class="'+style+'"><th scope="row">'+label+'</th>'+list.map((n,i)=>'<td>'+digit(n)+'</td>').join('')+'</tr>'
+return '<div class="match"><p>Wir nennen die rechte Spalte aus Schritt 2 kurz <strong>y = Mv₂</strong>. Das kleine i in uᵢ und yᵢ bezeichnet die Position von 1 bis 4.</p>'+
+f('σ('+name+',v₂) = '+colA(name+'ᵀ')+' · '+colB('y'),colA(mat(left.map(digit).join(' ')))+' · '+colB(mat(y.map(digit).join('/'))))+
+'<p>Die Zeile mal die Spalte ergibt eine Summe aus vier Produkten.</p>'+
+f('uᵀy = u₁y₁ + u₂y₂ + u₃y₃ + u₄y₄')+
+'<table><caption>Welche Zahlen gehören zusammen?</caption><thead><tr><th>Position i</th>'+[1,2,3,4].map(i=>'<th scope="col">'+i+'</th>').join('')+'</tr></thead><tbody>'+line('u = '+name,left,'inkA')+line('y = Mv₂',y,'inkB')+line('uᵢ · yᵢ',product,'total')+'</tbody></table>'+
+'<p>Setze die Werte aus jeder Tabellenspalte als Paar ein. Die blaue Zahl kommt aus '+name+', die orange aus Mv₂.</p>'+
+'<div class="calcline">σ('+name+',v₂) = '+left.map((n,i)=>'<span>'+colA(factor(n))+' · '+colB(factor(y[i]))+'</span>').join(' + ')+'<br>= '+product.map(factor).join(' + ')+' = <strong>'+digit(product.reduce((a,b)=>a+b,0))+'</strong></div></div>'
+}
+formulas[3]=[
+[sigRule,'M = M<sub>η</sub>(σ). Für σ(v₁,v₂) ist '+colA('u = v₁')+' und '+colB('v = v₂')+'. Deshalb berechnen wir zuerst Mv₂ und multiplizieren dann von links mit v₁ᵀ.'],
+['yᵢ = Mᵢ₁x₁ + Mᵢ₂x₂ + Mᵢ₃x₃ + Mᵢ₄x₄','x = v₂ = (0,1,1,2)ᵀ. Für jede Zeile i ergibt sich also yᵢ = Mᵢ₁·0 + Mᵢ₂·1 + Mᵢ₃·1 + Mᵢ₄·2.'],
+...[0,1].map(k=>[sigRule,colA('u = v'+subDigits[k]+' = ('+columns[k].map(digit).join(', ')+')ᵀ')+'<br>'+colB('v = v₂ = (0, 1, 1, 2)ᵀ')+'<br>Also σ(v'+subDigits[k]+',v₂) = '+colA('v'+subDigits[k]+'ᵀ')+' · '+colB('(Mv₂)')+'.']),
+['σ(au + bw, cv) = c[aσ(u,v) + bσ(w,v)]','Vergleiche 2v₁ − v₂ mit au + bw. Dann sind a = 2, u = v₁, b = −1 und w = v₂. Für 3v₂ gilt c = 3 und v = v₂.'],
+[sigRule,colA('u = 2v₁ − v₂')+' und '+colB('v = 3v₂')+'. Damit ist σ(2v₁ − v₂, 3v₂) = (2v₁ − v₂)ᵀ · M(3v₂).']
+]
+four[1][1]='Mᵢⱼ ist der Eintrag in Zeile i und Spalte j. Die vier Zahlen rechts sind bei allen Zeilen gleich. Nur die Zeile von M wechselt.'+f(pair('M',A),pair('x',mat('0/1/1/2')))+eq('y₁ = 1·0 + (−1)·1 + 0·1 + 0·2 = −1','y₂ = 1·0 + (−1)·1 + 0·1 + 0·2 = −1','y₃ = 3·0 + 0·1 + 4·1 + (−2)·2 = 0','y₄ = 4·0 + (−1)·1 + 4·1 + (−2)·2 = −1')+f('y = Mv₂ = '+mat('−1/−1/0/−1'))
+four[2][1]=matching(0)+note('An Position 3 steht in v₁ die −1. In der berechneten Spalte Mv₂ steht dort 0. Das Produkt ist deshalb (−1)·0 = 0.')
+four[3][1]=matching(1)+note('Obwohl zweimal v₂ in σ steht, ist die rechte Spalte im Produkt Mv₂. An Position 4 erhältst du deshalb 2·(−1) = −2. Der negative Gesamtwert schließt ein Skalarprodukt aus.')
+four[4][1]='Ziehe zuerst den Faktor 3 aus der rechten Eingabe. Teile dann die linke Eingabe in ihre beiden Terme auf.'+eq('σ(2v₁ − v₂, 3v₂)','= 3σ(2v₁ − v₂, v₂)','= 3[2σ(v₁,v₂) − σ(v₂,v₂)]')+'Setze für σ(v₁,v₂) das Ergebnis −1 aus Schritt 3 ein. Für σ(v₂,v₂) nimm −3 aus Schritt 4.'+eq('= 3[2·(−1) − (−3)]','= 3[−2 + 3] = 3·1 = 3')
+four[5][1]='Berechne die linke Eingabe, indem du an jeder Position die doppelte erste Zahl minus die zweite Zahl nimmst.'+eq('u = 2v₁ − v₂','= (2·1 − 0, 2·0 − 1, 2·(−1) − 1, 2·0 − 2)ᵀ','= (2,−1,−3,−2)ᵀ')+'Rechts kannst du die Spalte aus Schritt 2 mit 3 multiplizieren.'+eq('Mv = M(3v₂) = 3(Mv₂)','= 3·(−1,−1,0,−1)ᵀ = (−3,−3,0,−3)ᵀ')+'Jetzt multiplizierst du wieder gleich nummerierte Einträge und addierst.'+eq('σ(u,v) = uᵀ(Mv)','= 2·(−3) + (−1)·(−3) + (−3)·0 + (−2)·(−3)','= −6 + 3 + 0 + 6 = 3')
+
+
+const startHere=[
+'Du kennst die Matrix A. Gesucht ist P, also eine Tabelle mit vier Spalten. Wir finden diese Spalten einzeln und prüfen zum Schluss, ob sie zusammenpassen.',
+'Stell dir eine Tabelle vor, in der nur die Werte für die Basisvektoren eingetragen sind. Du sollst eine Regel finden, die daraus den Wert für jeden anderen Vektor berechnet. Dann zeigst du, dass es dafür nur eine Möglichkeit gibt.',
+'σ nimmt zwei Vektoren und gibt eine Zahl zurück. Wir wollen diese Zahl mithilfe einer Tabelle berechnen. Danach ändern wir die Basis und untersuchen, wie sich die Tabelle ändern muss, damit die Zahl gleich bleibt.',
+'Gesucht sind drei Zahlen. Die ersten beiden sind σ(v₁,v₂) und σ(v₂,v₂). Aus ihnen berechnen wir anschließend σ(2v₁ − v₂, 3v₂). Die Matrix M ist in allen drei Rechnungen dieselbe.',
+'Wir untersuchen drei verschiedene Rechenregeln. In 5a geben wir zwei Matrizen ein, in 5b zwei Funktionen und in 5c zwei Folgen. Jedes Mal kommt eine Zahl heraus. Wir prüfen, ob die jeweilige Regel ein Skalarprodukt ist.'
+]
+basics.forEach((v,i)=>basics[i]='<p>'+startHere[i]+'</p><p>'+v+'</p>')
+one[2]='Finde eine umkehrbare Matrix P, sodass J = P⁻¹AP die Jordan-Normalform hat. Die Bedingung P ∈ GL₄(ℝ) bedeutet, dass P vier Zeilen und vier Spalten hat, reelle Einträge besitzt und umkehrbar ist.'+f(pair('A',A),'P<sub>A</sub>(X) = X⁴ − 2X³')
+one[3][0][1]='Stell dir eine Matrix als Maschine vor. Eine Spalte mit vier Zahlen geht hinein und eine neue Spalte mit vier Zahlen kommt heraus. Für die Rechnung wählen wir vier Eingabespalten, bei denen sich das Ergebnis besonders einfach beschreiben lässt.'+f('P = (v₁ | v₂ | v₃ | v₄)')+'Die Striche trennen die vier Spalten. Die Namen v₁ bis v₄ bezeichnen hier die Vektoren, die wir erst noch finden müssen.'+note('In J stehen die Eigenwerte auf der Diagonale von links oben nach rechts unten. Direkt darüber dürfen Einsen stehen. Sie verbinden zwei benachbarte Spalten zu einer Kette. Die übrigen Einträge sind null.')
+formulas[0][0]=['J = P⁻¹AP','Lies von rechts nach links. P übersetzt die neuen Koordinaten in die alten. A führt die Rechnung aus. P⁻¹ übersetzt das Ergebnis zurück.']
+formulas[0][1][1]='λ ist der Platzhalter für die gesuchte Zahl. Ersetze in X⁴ − 2X³ jedes X durch λ. Jetzt suchen wir die Werte, für die λ⁴ − 2λ³ = 0 gilt.'
+formulas[0][8][1]='i bezeichnet die Zeile, j die Spalte. k läuft von 1 bis 4. Für den Eintrag in Zeile 3, Spalte 1 nimmst du (3,0,4,−2) aus Zeile 3 und (1,1,3,4)ᵀ aus Spalte 1. Das ergibt 3·1 + 0·1 + 4·3 − 2·4 = 7.'
+formulas[0][12][1]='Diese Regel gilt für eine Matrix mit zwei Zeilen und zwei Spalten. Unten verkleinern wir P schrittweise, bis wir die Regel mit a = −6, b = −4, c = 6 und d = 3 anwenden können.'
+two[2]='Auf der Basis B des Vektorraums V ist eine Zuordnung f nach W vorgegeben. Beweise, dass sie sich auf genau eine Weise zu einer ζ-semilinearen Abbildung φ von V nach W erweitern lässt. V und W verwenden Zahlen aus demselben Körper K. ζ ∈ Aut(K) heißt, dass ζ Zahlen aus K umkehrbar in Zahlen aus K übersetzt und dabei Addition und Multiplikation erhält.'
+two[3][0][1]='B ist die Teilmenge von V, auf dem wir die Werte schon kennen. W enthält die möglichen Ergebnisse. Bei f(b) setzt du b in die vorgegebene Tabelle ein. Bei φ(b) fragst du die neue Vorschrift nach dem Wert für dieselbe Eingabe.'+eq('Existenz: Wir konstruieren eine Vorschrift und prüfen ihre Regeln.','Eindeutigkeit: Wir prüfen, ob eine zweite Vorschrift irgendwo einen anderen Wert liefern könnte.')+'Auch wenn die Basis unendlich viele Vektoren enthält, brauchst du für einen einzelnen Vektor nur endlich viele davon.'
+formulas[1][1][1]='r und s sind die beiden Faktoren vor den Basisvektoren. Hier sind r = 2 und s = 3. Die Tabelle gibt f(b₁) = 5 und f(b₂) = 7 vor. Wir wählen für dieses Beispiel ζ so, dass jede Zahl unverändert bleibt.'
+formulas[1][1][0]='φ(rb₁ + sb₂) = r·f(b₁) + s·f(b₂) für ζ(x) = x'
+three[0][1]='Mit zwei Basisvektoren b₁ und b₂ gibt es vier mögliche Paare. Wir schreiben die vier Ergebnisse in eine Tabelle.'+m('σ(b₁,b₁) σ(b₁,b₂)/σ(b₂,b₁) σ(b₂,b₂)')+'Für die nächsten Schritte nehmen wir als Beispiel diese Zahlen.'+f(pair('M',mat('2 3/5 7')),'σ(b₁,b₂) = 3','σ(b₂,b₁) = 5')
+formulas[2][4][1]='z ist hier ein kurzer Name für die Spalte ζ(y). Ihr Eintrag an Position j ist ζ(yⱼ). Ersetze außerdem Mᵢⱼ durch den Tabellenwert σ(bᵢ,bⱼ).'
+formulas[2][7][1]='p steht für die Spalte γ(u), q für γ(v). In der ersten Regel setze A = T und B = p. In der zweiten Regel setze A = T und B = q.'
+tasks[3][2]='Berechne σ(v₁,v₂), σ(v₂,v₂) und σ(2v₁ − v₂, 3v₂). Gegeben sind die Matrix M = M<sub>η</sub>(σ) der Bilinearform in der Standardbasis η und die beiden Vektoren v₁ und v₂.'+f(pair('M',A),pair('v₁',mat('1/0/−1/0')),pair('v₂',mat('0/1/1/2')))
+four[0][1]='Das hochgestellte T macht aus der ersten Spalte eine waagerechte Zeile. Die zweite Spalte bleibt senkrecht. Die Klammer zeigt dir, wo du anfängst.'+f('σ(v₁,v₂) = '+colA(mat('1 0 −1 0'))+' · ',colB('('+ 'M · '+mat('0/1/1/2')+' )'))+eq('1. Rechne M · v₂. Nenne die vier Ergebnisse y₁, y₂, y₃ und y₄.','2. Rechne 1·y₁ + 0·y₂ + (−1)·y₃ + 0·y₄.')+'Die 1, 0, −1 und 0 in der zweiten Rechnung stammen direkt aus v₁. Die vier fehlenden y-Werte berechnen wir im nächsten Schritt.'
+formulas[3][0][1]='u ist der Platz für die erste Eingabe, v der Platz für die zweite. Bei σ(v₁,v₂) setzt du also '+colA('u = v₁')+' und '+colB('v = v₂')+' ein.'
+formulas[3][1][1]='i ist die Nummer der Zeile. Die vier Zahlen x₁, x₂, x₃, x₄ sind die Einträge von v₂, also 0, 1, 1, 2. Damit gilt yᵢ = Mᵢ₁·0 + Mᵢ₂·1 + Mᵢ₃·1 + Mᵢ₄·2.'
+formulas[3][4][0]='σ(u,cv) = c·σ(u,v)<br>σ(au + bw,v) = a·σ(u,v) + b·σ(w,v)'
+five[0][1]='Stell dir L als eine einzelne Messung vor. Bei einer Matrix liest du zum Beispiel den Eintrag oben links ab. Bei einer Funktion setzt du einen bestimmten Punkt ein. Bei einer Folge nimmst du den Grenzwert.'+note('Ein Beispiel für L. Hat die Matrix U oben links eine 2 und die Matrix W dort eine 5, dann steht in 3U + W oben links 3·2 + 5 = 11. Du kannst erst die Matrizen verrechnen oder erst die beiden Zahlen ablesen. Das ist hier mit linear gemeint.')+'Für eine lineare Messung L und Zahlen r und s gilt L(ru + sw) = rL(u) + sL(w). Multipliziere beide Seiten mit der unveränderten Zahl L(v).'+eq('L(ru + sw)·L(v)','= [rL(u) + sL(w)]·L(v)','= rL(u)L(v) + sL(w)L(v)')+'Das zeigt die Linearität links. Weil du zwei Zahlen beim Multiplizieren vertauschen darfst, ist L(u)L(v) = L(v)L(u). Das zeigt die Symmetrie. Vertausche also die Eingaben, um dieselbe Rechnung rechts auszuführen.'+eq('σ(u,rv + sw) = σ(rv + sw,u)','= rσ(v,u) + sσ(w,u)','= rσ(u,v) + sσ(u,w)')+'Wenn wir mehrere solcher Produkte addieren, können wir diese Regeln bei jedem Summanden einzeln anwenden. Deshalb gilt der Beweis auch für die Summen in 5a und 5b.'
+formulas[4][0][1]='u und v sind die zwei Eingaben. L(u) und L(v) sind je eine Zahl, die wir daraus ablesen. Ersetze zum Test die erste Eingabe durch ru + sw, etwa 3u + w. Die zweite Eingabe v bleibt gleich.'
+const specialLabels={'0.0':'WAS BEDEUTET DAS?','0.12':'WANN NUTZEN WIR DIE REGEL?','1.0':'WAS IST VORGEGEBEN?','2.0':'BEISPIEL','4.7':'DIE DREI FÄLLE'}
+
+
+const overview=[
+['Warum suchen wir überhaupt eine neue Basis?','A beschreibt, was mit einem Vektor passiert. In der gegebenen Matrix musst du für die meisten Ausgabewerte mehrere Eingabewerte miteinander verrechnen. Wir suchen vier neue Grundvektoren, für die sich die Wirkung von A leicht beschreiben lässt.','Bei einem Eigenvektor reicht ein Satz wie „A verdoppelt ihn“. Hier reichen die Eigenvektoren allein nicht aus. Deshalb nehmen wir zusätzlich einen Vektor, den A auf einen bereits bekannten Vektor schickt. P sammelt diese vier Vektoren. J beschreibt, was A mit ihnen macht.'],
+['Wie können wenige bekannte Werte für alle Eingaben reichen?','Stell dir vor, du kennst die Werte für einen Schritt nach rechts und einen Schritt nach oben. Wenn die Werte beim Addieren mitgehen, ist auch der Wert für „einmal rechts und einmal oben“ schon festgelegt.','Eine Basis erlaubt so eine Zerlegung für jeden Vektor. Wir leiten daraus eine Vorschrift ab, prüfen ihre Rechenregeln und zeigen dann, dass keine zweite Lösung andere Werte liefern kann. Dabei sagt ζ, was mit den Zahlen vor den Basisvektoren geschieht.'],
+['Warum kann eine Matrix eine Form beschreiben?','Eine Form nimmt zwei Vektoren und gibt eine Zahl zurück. Wir schreiben die Antworten für alle Paare von Basisvektoren in eine Tabelle. Mit den Rechenregeln der Form können wir aus diesen wenigen Antworten den Wert für jedes andere Paar zusammensetzen.','Wenn wir andere Basisvektoren wählen, stellen wir der Form andere Grundfragen. Deshalb ändern sich die Tabelleneinträge. Für dasselbe ursprüngliche Vektorpaar muss am Ende aber wieder dieselbe Zahl herauskommen. Genau das soll die zweite Formel leisten.'],
+['Was hat die Matrix M mit σ zu tun?','Jede Zahl in M ist schon ein Wert von σ. Zum Beispiel steht in Zeile 1, Spalte 2 die Zahl −1. Das bedeutet σ(e₁,e₂) = −1. Dabei ist e₁ = (1,0,0,0)ᵀ und e₂ = (0,1,0,0)ᵀ. Allgemein hat eᵢ genau an Stelle i eine 1 und sonst Nullen.','Bilinear bedeutet, dass wir auf jeder Seite einzeln zerlegen dürfen. Wenn etwa links e₁ + e₂ steht, addieren wir bei unveränderter rechter Eingabe die Antworten für e₁ und e₂. Bei 2e₁ verdoppeln wir die Antwort für e₁. Wir halten zuerst die rechte Eingabe v₂ fest. So reichen uns vier Zwischenergebnisse für alle drei Rechnungen.'],
+['Woran kann ein Skalarprodukt scheitern?','Ein Skalarprodukt erlaubt es, eine Länge zu berechnen. Setzt du zweimal denselben Vektor ein, erhältst du das Quadrat seiner Länge. Eine Eingabe, die nicht null ist, muss daher einen positiven Wert liefern.','Jede der drei Regeln verwendet bestimmte Informationen über die Eingaben. Wir prüfen zuerst die Rechenregeln. Dann fragen wir, ob sich eine Eingabe ungleich null finden lässt, die trotzdem den Wert null liefert. Schon ein einziges solches Beispiel reicht, um ein Skalarprodukt auszuschließen.']
+]
+overview.forEach(([q,a,b],i)=>basics[i]='<h3>'+q+'</h3><p>'+a+'</p><p>'+b+'</p>')
+const easy=[
+['Eigenvektor','Ein Vektor x ≠ 0, bei dem A nur mit einer Zahl multipliziert. Ax = 2x bedeutet zum Beispiel, dass jeder Eintrag doppelt so groß wird.'],
+['Kette','Hier gilt Av₂ = v₁ und Av₁ = 0. Die erste Anwendung liefert noch einen Vektor ungleich null, die zweite den Nullvektor.'],
+['Standardbasisvektor eᵢ','Eine Spalte mit einer 1 an Position i und Nullen an allen anderen Stellen. Mit ihr lässt sich genau eine Zeile oder Spalte auswählen.'],
+['Form σ','Eine Rechenregel, die zwei Vektoren als Eingaben erhält und eine Zahl ausgibt. Welche Regeln beim Zerlegen der Vektoren gelten, hängt von der Art der Form ab.'],
+['Bild eines Vektors','Der Wert, der nach dem Anwenden einer Abbildung entsteht. Bei Ax ist x die Eingabe und Ax das Bild.']
+]
+base.push(...easy)
+tasks[3][4].unshift(easy[2])
+tasks[2][4].unshift(easy[3])
+const barText=['Rechenweg','Beweis','Herleitung','Rechenweg','Begründung']
+let calculations=true
+function setCalculations(open){
+ calculations=open
+ document.querySelectorAll('details.calc').forEach(el=>el.open=open)
+}
+function updateCalc(){
+ const b=document.querySelector('#calcSwitch')
+ if(!b)return
+ const visible=[...document.querySelectorAll('details.step[open] .calc')]
+ b.checked=calculations;b.indeterminate=visible.some(d=>d.open!==calculations)
+}
+const extraWhy='<div class="basisExample"><strong>Warum darf man die Antworten addieren?</strong><p>Bilinear heißt, dass du eine Eingabe in Teile zerlegen darfst, solange die andere gleich bleibt. Die Antworten der Teile kannst du danach addieren. Ein Faktor vor einem Teil multipliziert auch dessen Antwort.</p><p>Angenommen, für eine feste rechte Eingabe w gilt σ(e₁,w) = 4 und σ(e₂,w) = 7. Dann ergibt die linke Eingabe 2e₁ + e₂ genau 2·4 + 7 = 15. Das sind Beispielzahlen. Auf dem Blatt kommen die Werte aus M.</p></div>'
+four[0][1]=extraWhy+four[0][1]
+four[2][1]=f('σ(v₁,v₂) = σ(e₁,v₂) − σ(e₃,v₂)','= (−1) − 0 = −1')+'Die Tabelle zeigt, wie die vier Einträge von v₁ dieselbe Auswahl treffen.'+four[2][1]
+four[3][1]=f('σ(v₂,v₂) = σ(e₂,v₂) + σ(e₃,v₂) + 2σ(e₄,v₂)','= (−1) + 0 + 2·(−1) = −3')+four[3][1]
+
+
+tasks.forEach((t,i)=>t[3].forEach((step,j)=>{
+const [question,motive,idea,meaning]=guides[i][j],pic=pics[i+'.'+j]
+step[0]=question
+const math=guideBox(...formulas[i][j]).replace("EINSETZEN",specialLabels[i+"."+j]||"EINSETZEN")+'<small class="how">SCHRITT FÜR SCHRITT</small>'+step[1]
+step[1]='<p class="purpose">'+motive+'</p><p class="concept">'+idea+'</p>'+(pic?visual(pic[0],controls(pic[1],pic[2])):'')+'<details class="calc" ontoggle="updateCalc()"><summary>'+barText[i]+' im Detail</summary>'+math+'</details><p class="reason"><strong>Was wir jetzt wissen</strong>'+meaning+'</p>'
+}))
+// Blatt 11 nutzt dieselben aufklappbaren Schritte und dasselbe Glossar wie Blatt 10.
+const vocab11=[]
+function term11(pattern,name,definition){
+ const entry=[name,definition]
+ vocab11.push(entry)
+ return [pattern,entry]
+}
+const links11=[
+ term11('Norm(?:en)?|Länge(?:n)?','Norm · ‖v‖','Die Länge eines Vektors. Für das gewählte Skalarprodukt gilt ‖v‖ = √⟨v,v⟩. Die Wurzel ist immer die nichtnegative Lösung. Nur der Nullvektor hat Länge 0.'),
+ term11('kanonisch(?:e|en|es|em)?(?: Skalarprodukt(?:s)?)?|Standardskalarprodukt','Kanonisches Skalarprodukt · x · y','In ℝⁿ multiplizierst du die Einträge an gleichen Stellen und addierst die Produkte. Beispiel (1,2) · (3,4) = 3 + 8 = 11. Kanonisch heißt hier die übliche Wahl.'),
+ term11('orthogonal(?:ität|e|er|en)?|senkrecht','Orthogonal · ⊥','Zwei Vektoren sind orthogonal, wenn ihr Skalarprodukt 0 ist. Für zwei von null verschiedene reelle Vektoren bedeutet das einen rechten Winkel. Der Nullvektor ist zu jedem Vektor orthogonal, hat aber keine Richtung.'),
+ term11('Skalarprodukt(?:e|en|s)?','Skalarprodukt · ⟨v,w⟩','Eine Regel, die zwei Vektoren eine Zahl zuordnet und damit Längen messbar macht. Über ℝ ist sie bilinear, symmetrisch und positiv definit. Über ℂ ist sie in einer Eingabe linear, in der anderen werden Faktoren komplex konjugiert. Beim Vertauschen wird das Ergebnis konjugiert.'),
+ term11('quadratische Ergänzung|binomische Formel','Quadratische Ergänzung','Forme eine Summe so um, dass ein vollständiges Quadrat entsteht. Aus (a − b)² = a² − 2ab + b² folgt a² − 2ab = (a − b)² − b². Der Abzug gleicht das hinzugefügte b² aus.'),
+ term11('unitär(?:er|en|e)?|euklidisch(?:er|en|e)?','Euklidisch und unitär','Ein euklidischer Vektorraum ist ein reeller Vektorraum mit Skalarprodukt. Ein unitärer Vektorraum hat komplexe Zahlen als Skalare und ein komplexes Skalarprodukt.'),
+ term11('konjugiert(?:e|en|er|es)?|Realteil|komplex(?:e|en|er|es)?','Konjugation · Realteil · Re','Für z = a + bi mit reellen a,b und i² = −1 heißt a der Realteil. Die konjugierte Zahl ist a − bi. Die Summe beider Zahlen ist 2a, weil die Anteile mit i wegfallen.'),
+ term11('Mischterm(?:e|en)?|gemischte[nr]? Terme?','Mischterm','Ein Summand, der beide Eingaben enthält. In (a + b)² = a² + 2ab + b² ist 2ab der Mischterm.'),
+ term11('Betrag(?:s)?','Betrag · |a|','Abstand einer reellen Zahl von 0. Zum Beispiel ist |−3| = 3. Daher gilt √(a²) = |a|, auch bei negativem a.'),
+ term11('Cauchy-Schwarz(?:sche)?(?: Ungleichung)?','Cauchy-Schwarz','Der Betrag des Skalarprodukts ist höchstens so groß wie das Produkt der Längen. Das begrenzt den Quotienten in der Winkelformel auf das Intervall von −1 bis 1.'),
+ term11('Kosinus|arccos|Gradmaß|Bogenmaß','Kosinus und arccos','Der Kosinus ordnet einem Winkel eine Zahl zwischen −1 und 1 zu. arccos kehrt das für Winkel von 0° bis 180° um. 180° im Gradmaß entsprechen π im Bogenmaß.'),
+ term11('Richtungsvektor(?:s|en)?|Stützvektor|Parameter(?:form)?','Gerade · v + ℝw','Der Stützvektor v zeigt vom Ursprung zu einem festen Punkt auf der Geraden. Der Richtungsvektor w ≠ 0 gibt die Laufrichtung an. Der Parameter λ ist eine frei wählbare reelle Zahl. Negative Werte führen in Gegenrichtung.'),
+ term11('Normalenvektor(?:s|en)?|Normalenform','Normalenvektor','Ein von null verschiedener Vektor, der senkrecht zur Geraden steht. In s · x = b ist s die Normale. b bestimmt bei festem s die Lage der Geraden.'),
+ term11('Äquivalenz|genau dann, wenn','Äquivalenz · ⇔','Beide Aussagen gelten unter denselben Bedingungen. Zeige zuerst, dass links rechts nach sich zieht (⇒), dann die Umkehrung (⇐).'),
+ term11('Koordinaten?|Komponenten?|Dimension(?:en)?','Koordinaten und Dimension','Die Koordinaten sind die Zahlen, mit denen du einen Vektor in einer Basis beschreibst. Die Dimension ist die Anzahl der Basisvektoren. In ℝⁿ hat jeder Vektor n Einträge.'),
+ term11('Parallelogramm(?:regel|s)?|Diagonalen?','Parallelogrammregel','Verschiebe zwei Pfeile parallel, um ein Viereck mit paarweise parallelen Gegenseiten zu schließen. Die Verbindungen gegenüberliegender Ecken heißen Diagonalen. Ihre Längenquadrate ergeben zusammen die Summe der vier Seitenquadrate.'),
+ term11('Pythagoras|pythagoreisch(?:e|en|er)?','Satz des Pythagoras','Im rechtwinkligen Dreieck ist das Quadrat der längsten Seite gleich der Summe der Quadrate der beiden anderen Seiten. Hier bilden die Vektoren v und w die beiden senkrechten Seiten.'),
+ term11('Abbildungsvorschrift|Darstellungsmatrix','Darstellungsmatrix · Mη(σ)','Die Basis η legt fest, wie wir Koordinaten lesen. Der Eintrag in Zeile i und Spalte j ist σ(ηᵢ,ηⱼ). Die Abbildungsvorschrift beschreibt, wie aus zwei beliebigen Eingaben das Ergebnis entsteht.'),
+ term11('Nullvektor(?:s)?|Ursprung','Nullvektor · Ursprung','Der Vektor, dessen Einträge alle null sind. Im Koordinatensystem zeigt er zum Ursprung. x ≠ 0 heißt, dass mindestens ein Eintrag ungleich null ist.'),
+ term11('Wurzel(?:ziehen)?|quadrieren|Quadrat(?:e|s)?','Quadrat · √ · ≈','Quadrieren heißt eine Zahl mit sich selbst multiplizieren. √a ist die nichtnegative Zahl, deren Quadrat a ergibt. ≈ bedeutet ungefähr gleich und kennzeichnet hier gerundete Werte.'),
+ term11('ausklammern|ausmultiplizieren|Faktor(?:en)?|Summand(?:en)?','Faktor · Summand · Ausklammern','Faktoren werden multipliziert, Summanden addiert. Ausmultiplizieren verteilt einen Faktor auf alle Summanden, etwa 3(x + y) = 3x + 3y. Ausklammern geht den umgekehrten Weg.'),
+ term11('Winkel(?:s)?','Winkel · α · ∠','Der kleinere Drehwinkel zwischen den Richtungen zweier Vektoren mit gemeinsamem Anfangspunkt. Gleiche Richtung ergibt 0°, entgegengesetzte Richtung 180°. Für den Nullvektor ist dieser Winkel nicht definiert.'),
+ term11('Differenzvektor(?:s)?','Differenzvektor · x − y','Ziehe die Koordinaten einzeln voneinander ab. Der Pfeil beginnt bei y und endet bei x, denn y + (x − y) = x.'),
+ term11('nichtnegativ(?:e|en)?','Ungleichungen · ≤ und ≥','a ≤ b heißt, dass a kleiner als b oder gleich b ist. a ≥ 0 bedeutet nichtnegativ, schließt also null ein. a > 0 bedeutet strikt positiv.'),
+ term11('Punktepaare','Mengenklammern · { } · ∣','{x ∈ ℝ² ∣ s · x = b} enthält alle Punkte der Ebene, für die die Gleichung rechts vom Strich gilt. Lies den Strich als „für die gilt“. Ein Punktepaar besteht aus zwei ausgewählten Punkten, die auch zusammenfallen dürfen.')
+]
+const pattern11=new RegExp('(?<![a-zäöüß])('+[...links11,...links].map(l=>l[0]).join('|')+')(?![a-zäöüß])','gi')
+const ideas11=[],sheet11=[]
+function lesson(title,question,idea,terms,steps){
+ ideas11.push(idea)
+ sheet11.push([title,'Blatt 11 · 07.01.2027',question,steps,terms.map(t=>typeof t==='number'?vocab11[t]:t)])
+}
+function stage(title,goal,why,rule,sub,work,result,example=''){
+ return [title,'<p class="purpose"><strong>Ziel</strong> · '+goal+'</p><p class="concept">'+why+'</p>'+example+
+ '<details class="calc" ontoggle="updateCalc()"><summary>Rechenweg im Detail</summary>'+guideBox(rule,sub)+
+ '<small class="how">SCHRITT FÜR SCHRITT</small>'+work+'</details><p class="reason"><strong>Was wir jetzt wissen</strong>'+result+'</p>']
+}
+function explore(title,options){
+ return visual(title,'<div class="choices">'+options.map(([label],i)=>'<button aria-pressed="'+(i===0)+'" onclick="pick11(this,'+i+')">'+label+'</button>').join('')+'</div><div aria-live="polite">'+options.map(([,body],i)=>'<div '+(i?'hidden':'')+'>'+body+'</div>').join('')+'</div>')
+}
+function pick11(btn,index){
+ Array.from(btn.parentNode.children).forEach(b=>b.setAttribute('aria-pressed',b===btn))
+ Array.from(btn.parentNode.nextElementSibling.children).forEach((el,i)=>el.hidden=i!==index)
+}
+
+
+lesson('Von der Matrix zur Länge',
+'In V = ℝ² ist die folgende Matrix gegeben.'+f(pair('M<sub>η</sub>(σ)',mat('9 −2/−2 25')))+
+'<p>a) Gib die Bilinearform σ ∶ V × V → ℝ explizit an.</p><p>b) Zeige, dass σ positiv definit ist und ein Skalarprodukt definiert.</p><p>c) Berechne die Länge von v = (1, −1)ᵀ bezüglich σ.</p>',
+'<h3>Wie misst eine Matrix Längen?</h3>Die Matrix legt fest, wie stark die einzelnen Koordinaten zählen und wie sie zusammenwirken. Erst bestimmen wir die Regel für zwei beliebige Vektoren. Dann prüfen wir, ob sie für jeden Vektor außer null eine positive quadrierte Länge liefert.',
+[17,bi,lin,base[0],base[4],e[0],pos,4,3,0,1],[
+stage('a · Was sind die beiden Eingaben?','Die vier Zahlen der Matrix in eine Rechenregel übersetzen.',
+'σ nimmt zwei Vektoren und liefert eine reelle Zahl. Wir schreiben ihre Koordinaten bezüglich η als x und y. Das hochgestellte T kippt die erste Spalte zu einer Zeile.',
+'σ(x,y) = xᵀ M y','x = (x₁,x₂)ᵀ und y = (y₁,y₂)ᵀ',
+'Wir kürzen M<sub>η</sub>(σ) mit M ab. Rechne zuerst M mal y. Multipliziere in jeder Zeile die beiden Einträge mit y₁ und y₂ und addiere.'+
+f(mat('9 −2/−2 25')+' '+mat('y₁/y₂')+' = '+mat('9y₁−2y₂/−2y₁+25y₂'))+
+'Die erste Zeile liefert den oberen Eintrag, die zweite den unteren. Das Zwischenergebnis ist wieder eine Spalte.',
+'My hat zwei Einträge. Mit xᵀ fassen wir sie gleich zu einer Zahl zusammen.'),
+stage('a · Wie entsteht die Abbildungsvorschrift?','Alle Produkte einzeln sichtbar machen.',
+'Multipliziere den oberen Eintrag mit x₁ und den unteren mit x₂. So bekommt jeder Matrixeintrag genau den Faktor xᵢ aus seiner Zeile und yⱼ aus seiner Spalte.',
+'xᵀ z = x₁z₁ + x₂z₂','z = My',
+eq('σ(x,y) = x₁(9y₁ − 2y₂) + x₂(−2y₁ + 25y₂)','= 9x₁y₁ − 2x₁y₂ − 2x₂y₁ + 25x₂y₂')+
+'Halte y fest. Dann stehen vor x₁ und x₂ feste Zahlen. Die Vorschrift ist also linear in x. Dasselbe gilt bei festem x für y. Das ist genau die Bedeutung von bilinear.',
+'σ(x,y) = 9x₁y₁ − 2x₁y₂ − 2x₂y₁ + 25x₂y₂.'),
+stage('b · Was müssen wir für ein Skalarprodukt prüfen?','Symmetrie zeigen und den Ausdruck für den Positivitätstest finden.',
+'Über ℝ brauchen wir Bilinearität, Symmetrie und positive Definitheit. Beim Vertauschen von x und y tauschen nur die beiden Mischterme ihre Plätze. Beide haben den Faktor −2.',
+'σ(x,y) = σ(y,x) und σ(x,x) > 0 für x ≠ 0','Ersetze y₁ durch x₁ und y₂ durch x₂.',
+eq('σ(x,x) = 9x₁² − 2x₁x₂ − 2x₂x₁ + 25x₂²','= 9x₁² − 4x₁x₂ + 25x₂²')+
+'Weil x₁x₂ = x₂x₁ ist, addieren sich die beiden Faktoren zu −4. Der Mischterm kann negativ sein. Wir müssen also die ganze Summe untersuchen.',
+'Die Form ist symmetrisch. Es bleibt zu zeigen, dass 9x₁² − 4x₁x₂ + 25x₂² nur im Ursprung null und sonst positiv ist.'),
+stage('b · Wie schließen wir negative Werte aus?','Den Mischterm durch quadratische Ergänzung in ein Quadrat aufnehmen.',
+'Ein reelles Quadrat ist immer mindestens null. Wir bauen zwei Quadrate, die nur gleichzeitig verschwinden können, wenn beide Koordinaten null sind.',
+'(a − b)² = a² − 2ab + b²','a = 3x₁, denn a² = 9x₁². Für −2ab = −4x₁x₂ brauchen wir b = ⅔x₂.',
+eq('(3x₁ − ⅔x₂)² = 9x₁² − 4x₁x₂ + (4/9)x₂²','25 − 4/9 = (225 − 4)/9 = 221/9','σ(x,x) = (3x₁ − ⅔x₂)² + (221/9)x₂²')+
+'Das erste Quadrat enthält bereits 4/9 des Terms x₂². Deshalb ziehen wir diesen Anteil von 25 ab. Ist x₂ ≠ 0, ist der zweite Summand positiv. Ist x₂ = 0, aber x ≠ 0, dann ist x₁ ≠ 0 und es bleibt 9x₁² > 0.',
+'Alle Fälle mit x ≠ 0 liefern einen positiven Wert. Damit ist σ positiv definit und zusammen mit a) und der Symmetrie ein Skalarprodukt.'),
+stage('c · Wie lang ist der Vektor (1, −1)ᵀ?','Aus der quadrierten Länge die Länge selbst gewinnen.',
+'Setze v in beide Eingaben ein. Achte beim Mischterm auf die beiden Minuszeichen. Ziehe erst am Ende die Wurzel.',
+'‖v‖<sub>σ</sub> = √σ(v,v)','v₁ = 1 und v₂ = −1',
+eq('σ(v,v) = 9 · 1² − 4 · 1 · (−1) + 25 · (−1)²','= 9 + 4 + 25 = 38','‖v‖<sub>σ</sub> = √38 ≈ 6,164')+
+'Zur Kontrolle liefert Mv = (11, −27)ᵀ und damit vᵀMv = 11 + 27 = 38.',
+'Die gesuchte Länge ist √38. Die vertraute Länge √2 gehört zum kanonischen Skalarprodukt.',
+explore('Wie wirkt sich die Richtung aus?',[
+['(1, −1)','9 + 4 + 25 = 38. Die Länge ist √38.'],['(1, 1)','9 − 4 + 25 = 30. Die Länge ist √30. Beide Vektoren haben im Standardskalarprodukt Länge √2.'],['(0, 0)','Alle Produkte sind null. Nur hier ist die Länge 0.']]))
+])
+lesson('Pythagoras und Parallelogramm',
+'Seien v,w ∈ V, wobei V euklidisch oder unitär ist. Zeige beide Aussagen.'+
+eq('Falls v · w = 0, gilt ‖v + w‖² = ‖v‖² + ‖w‖².','‖v + w‖² + ‖v − w‖² = 2(‖v‖² + ‖w‖²).'),
+'<h3>Ein Rechenweg für zwei Aussagen</h3>Schreibe jede quadrierte Länge als Skalarprodukt. Bei Pythagoras sind die Mischterme schon einzeln null. Bei der Parallelogrammregel heben sie sich beim Addieren auf.',
+[5,3,0,2,7,6,16,15],[
+stage('Wie multipliziert man eine Norm aus?','Die Summe in vier einzelne Skalarprodukte zerlegen.',
+'⟨v,w⟩ bedeutet dasselbe wie v · w auf dem Blatt. In beiden Eingaben dürfen wir Summen aufteilen. Das gilt auch im unitären Raum.',
+'‖z‖² = ⟨z,z⟩','z = v + w',
+eq('‖v + w‖² = ⟨v + w,v + w⟩','= ⟨v,v + w⟩ + ⟨w,v + w⟩','= ⟨v,v⟩ + ⟨v,w⟩ + ⟨w,v⟩ + ⟨w,w⟩')+
+'Teile zuerst links auf, dann in jedem der zwei Terme rechts. Der erste und letzte Term sind wieder quadrierte Längen.',
+'‖v + w‖² = ‖v‖² + ‖w‖² + ⟨v,w⟩ + ⟨w,v⟩.'),
+stage('Was ändert sich bei komplexen Zahlen?','Die beiden Mischterme in beiden Raumtypen korrekt zusammenfassen.',
+'Im reellen Fall sind die vertauschten Produkte gleich. Im komplexen Fall sind sie zueinander konjugiert. Deshalb dürfen wir dort nicht einfach das erste Produkt verdoppeln.',
+'⟨v,w⟩ + ⟨w,v⟩ = 2 Re ⟨v,w⟩','Schreibe ⟨v,w⟩ = a + bi. Dann ist ⟨w,v⟩ = a − bi.',
+eq('(a + bi) + (a − bi) = 2a','‖v + w‖² = ‖v‖² + ‖w‖² + 2 Re ⟨v,w⟩')+
+'Die Anteile mit i fallen weg. Bei einer reellen Zahl ist b ohnehin null.',
+'Wir nennen die Summe der Mischterme C. Sie ist immer reell.',
+explore('Vertausche die Eingaben', [['Reell','3 + 3 = 6. Hier genügt Verdoppeln.'],['Komplex','(3 + 2i) + (3 − 2i) = 6. Verdoppeln des ersten Terms würde fälschlich 6 + 4i liefern.'] ])),
+stage('Wann folgt der Satz des Pythagoras?','Die Voraussetzung v · w = 0 an der richtigen Stelle verwenden.',
+'Orthogonal bedeutet genau, dass das Skalarprodukt null ist. Dann ist auch das vertauschte Produkt null, weil die konjugierte Zahl zu null wieder null ist.',
+'‖v + w‖² = ‖v‖² + ‖w‖² + C','C = 2 Re 0 = 0',
+eq('‖v + w‖² = ‖v‖² + ‖w‖² + 0','= ‖v‖² + ‖w‖²')+
+'Zum Beispiel ergeben v = (3,0) und w = (0,4) das Produkt 0. Ihre Summe hat die quadrierte Länge 9 + 16 = 25.',
+'Damit ist die erste Aussage für beide Raumtypen bewiesen.'),
+stage('Wie wirkt das Minus vor w?','Die zweite Diagonale für beliebige v und w berechnen.',
+'Jetzt lassen wir die Voraussetzung der Orthogonalität weg. Ersetze w durch −w. Der Faktor −1 bleibt auch beim Konjugieren −1.',
+'‖v − w‖² = ⟨v − w,v − w⟩','Jedes Auftreten von −w liefert einen Faktor −1.',
+eq('= ⟨v,v⟩ − ⟨v,w⟩ − ⟨w,v⟩ + ⟨w,w⟩','= ‖v‖² + ‖w‖² − C')+
+'Beim letzten Produkt treffen zwei Minuszeichen aufeinander. So bleibt ‖w‖² positiv oder null.',
+'Nur die Mischterme wechseln ihr Vorzeichen. Genau das nutzen wir beim Addieren.'),
+stage('Warum gilt die Parallelogrammregel immer?','Beide Gleichungen addieren und C beseitigen.',
+'Vom gemeinsamen Startpunkt zur gegenüberliegenden Ecke führt v + w. Zwischen den Spitzen von w und v führt v − w. Das sind die beiden Diagonalen.',
+'S = ‖v‖² + ‖w‖²','Die beiden quadrierten Längen sind S + C und S − C.',
+eq('‖v + w‖² + ‖v − w‖² = (S + C) + (S − C)','= 2S = 2(‖v‖² + ‖w‖²)')+
+'Jede der beiden Seitenlängen kommt im Parallelogramm zweimal vor. Darum steht rechts der Faktor 2.',
+'Die Parallelogrammregel gilt für alle v und w, auch wenn sie nicht orthogonal sind.',
+explore('Halte v = (2,0) fest', [['w = (1,1)','Die Diagonalen (3,1) und (1,−1) liefern 10 + 2 = 12. Rechts steht 2 · (4 + 2) = 12.'],['w = (0,1)','Beide Diagonalen haben das Längenquadrat 5. Die Summe ist 10 = 2 · (4 + 1).']] ))
+])
+
+
+lesson('Cauchy-Schwarz in ℝⁿ',
+'Beweise die Cauchy-Schwarzsche Ungleichung für n = 1, 2 und 3 durch direkte Rechnung mit dem kanonischen Skalarprodukt.'+f('|x · y| ≤ ‖x‖ ‖y‖'),
+'<h3>Wie beweist man ein „kleiner oder gleich“?</h3>Ziehe die kleinere Seite von der größeren ab. Wenn sich der Rest als Summe reeller Quadrate schreiben lässt, kann er niemals negativ sein. Wir rechnen das für jede Dimension aus.',
+[9,1,8,0,14,4,7],[
+stage('Warum dürfen wir quadrieren?','Die Wurzeln aus den Normen entfernen, ohne die Aussage zu verändern.',
+'Der Betrag links und die Längen rechts sind nichtnegativ. Für solche Zahlen bleibt die Reihenfolge beim Quadrieren erhalten. Umgekehrt dürfen wir die Wurzel ziehen.',
+'|x · y| ≤ ‖x‖ ‖y‖ ⇔ (x · y)² ≤ ‖x‖² ‖y‖²','D = ‖x‖² ‖y‖² − (x · y)²',
+'Für das kanonische Skalarprodukt gilt'+eq('x · y = x₁y₁ + … + xₙyₙ','‖x‖² = x₁² + … + xₙ²','‖y‖² = y₁² + … + yₙ²')+
+'Wir teilen durch keine Länge. Deshalb erfasst der Beweis auch den Fall, dass einer der Vektoren null ist.',
+'Es genügt, für n = 1, 2, 3 jeweils D ≥ 0 zu zeigen.'),
+stage('n = 1 · Was bleibt bei einer Koordinate?','Den einfachsten Fall direkt einsetzen.',
+'Schreibe x = (a) und y = (u). Beide Vektoren bestehen aus je einer reellen Zahl.',
+'D = ‖x‖² ‖y‖² − (x · y)²','‖x‖² = a², ‖y‖² = u² und x · y = au',
+eq('D = a²u² − (au)²','= a²u² − a²u² = 0')+
+'Das Quadrat eines Produkts ist das Produkt der Quadrate. Die beiden Summanden heben sich vollständig auf.',
+'In ℝ gilt immer Gleichheit, auch bei verschiedenen Vorzeichen.'),
+stage('n = 2 · Welche Terme fallen weg?','Beide Produkte vollständig ausmultiplizieren.',
+'Nenne die Vektoren x = (a,b)ᵀ und y = (u,v)ᵀ. Achte beim Abziehen auf die ganze Klammer.',
+'D = (a² + b²)(u² + v²) − (au + bv)²','(au + bv)² = a²u² + 2abuv + b²v²',
+eq('D = a²u² + a²v² + b²u² + b²v²','− (a²u² + 2abuv + b²v²)','= a²v² + b²u² − 2abuv')+
+'Die Produkte a²u² und b²v² stehen je einmal mit Plus und einmal mit Minus da. Übrig bleiben die über Kreuz kombinierten Koordinaten und ein Mischterm.',
+'Wir müssen noch zeigen, dass a²v² + b²u² − 2abuv nie negativ ist.'),
+stage('n = 2 · Wo steckt ein Quadrat?','Die binomische Formel rückwärts anwenden.',
+'Die ersten beiden Terme sind die Quadrate von av und bu. Prüfe, ob der letzte Term genau minus zweimal ihr Produkt ist.',
+'A² − 2AB + B² = (A − B)²','A = av und B = bu, also −2AB = −2abuv',
+eq('D = (av)² − 2(av)(bu) + (bu)²','= (av − bu)² ≥ 0')+
+'Für Gleichheit muss av − bu = 0 sein. Das kannst du an den Beispielen prüfen.',
+'In ℝ² ist die Differenz ein einziges Quadrat. Damit ist die Ungleichung bewiesen.',
+explore('Nimm x = (1,2)ᵀ', [['y = (2,4)ᵀ','D = (1 · 4 − 2 · 2)² = 0. Der zweite Vektor ist das Doppelte des ersten.'],['y = (2,1)ᵀ','D = (1 · 1 − 2 · 2)² = 9. Zur Kontrolle ergibt 5 · 5 − 4² ebenfalls 9.']])),
+stage('n = 3 · Wie ordnen wir die vielen Produkte?','Den dritten Eintrag hinzufügen und wieder gleiche Terme streichen.',
+'Setze x = (a,b,c)ᵀ und y = (u,v,w)ᵀ. Beim Quadrieren der Summe erscheint jedes Paar zweimal, etwa au · bv und bv · au.',
+'D = (a² + b² + c²)(u² + v² + w²) − (au + bv + cw)²','Multipliziere erst die beiden Klammern aus, dann das Quadrat.',
+'Das Produkt der Längenquadrate enthält neun Terme.'+eq('a²u² + a²v² + a²w²','+ b²u² + b²v² + b²w²','+ c²u² + c²v² + c²w²')+
+'Das Quadrat des Skalarprodukts ergibt'+eq('a²u² + b²v² + c²w²','+ 2abuv + 2acuw + 2bcvw')+
+'Ziehe den zweiten Block vom ersten ab. a²u², b²v² und c²w² verschwinden. Ordne den Rest danach, welche zwei Positionen beteiligt sind.'+
+eq('D = (a²v² + b²u² − 2abuv)','+ (a²w² + c²u² − 2acuw)','+ (b²w² + c²v² − 2bcvw)'),
+'Jede Zeile enthält genau das Muster aus dem zweidimensionalen Fall.'),
+stage('n = 3 · Warum reichen drei Quadrate?','Für jedes Koordinatenpaar die binomische Formel anwenden.',
+'Die Paare sind (1,2), (1,3) und (2,3). Für jedes Paar multiplizierst du die Einträge über Kreuz und bildest die Differenz.',
+'(A − B)² = A² + B² − 2AB','Nimm nacheinander (av,bu), (aw,cu) und (bw,cv).',
+eq('a²v² + b²u² − 2abuv = (av − bu)²','a²w² + c²u² − 2acuw = (aw − cu)²','b²w² + c²v² − 2bcvw = (bw − cv)²')+
+'Addiere die Zeilen.'+eq('D = (av − bu)² + (aw − cu)² + (bw − cv)² ≥ 0')+
+'Damit gilt (x · y)² ≤ ‖x‖² ‖y‖². Beim Wurzelziehen entsteht links der Betrag, weil das Skalarprodukt negativ sein kann.',
+'|x · y| ≤ ‖x‖ ‖y‖ ist damit in allen drei verlangten Dimensionen direkt nachgewiesen.')
+])
+lesson('Winkel und Länge in ℝ⁴',
+'Berechne mit dem kanonischen Skalarprodukt in ℝ⁴ den Winkel zwischen x und y sowie die Norm von z.'+
+f('x = (−1, 0, 1, 2)ᵀ','y = (0, 1, 0, 1)ᵀ','z = (−1, 2, 6, 0)ᵀ'),
+'<h3>Welche Vektoren gehören zusammen?</h3>Für den Winkel brauchen wir x und y. Wir teilen ihr Skalarprodukt durch ihre Längen, damit nur die Richtungen zählen. Die zweite Frage betrifft allein z.',
+[1,10,0,9,14,base[0]],[
+stage('Was tragen die vier Positionen bei?','Den Zähler der Winkelformel bestimmen.',
+'Multipliziere die Zahlen an derselben Stelle und addiere. Jede Position mit mindestens einer Null trägt nichts bei.',
+'x · y = x₁y₁ + x₂y₂ + x₃y₃ + x₄y₄','x · y = (−1) · 0 + 0 · 1 + 1 · 0 + 2 · 1',
+eq('x · y = 0 + 0 + 0 + 2 = 2')+
+'Nur an der vierten Stelle sind beide Einträge von null verschieden. Weil das Ergebnis positiv ist, erwarten wir einen Winkel unter 90°.',
+'Das Skalarprodukt ist 2. Um daraus den Kosinus zu erhalten, teilen wir durch das Produkt der Längen.'),
+stage('Wie erhalten wir den Nenner?','Beide Längen getrennt berechnen und multiplizieren.',
+'Für die Länge eines Vektors multiplizieren wir ihn mit sich selbst und ziehen die Wurzel. Ein negativer Eintrag liefert beim Quadrieren einen positiven Beitrag.',
+'‖x‖ = √(x · x)','‖x‖ ‖y‖ = √(x · x) · √(y · y)',
+eq('x · x = (−1)² + 0² + 1² + 2² = 1 + 0 + 1 + 4 = 6','y · y = 0² + 1² + 0² + 1² = 2','√6 · √2 = √12 = √(4 · 3) = 2√3')+
+'Beide Vektoren haben positive Länge. Damit ist die Division erlaubt.',
+'Der Nenner ist 2√3.'),
+stage('Wie wird aus dem Quotienten ein Winkel?','Erst den Kosinus berechnen, dann die Umkehrfunktion anwenden.',
+'Der Winkel α zwischen zwei von null verschiedenen Vektoren liegt zwischen 0° und 180°. In diesem Bereich gehört zu jedem Kosinuswert genau ein Winkel.',
+'cos α = (x · y) / (‖x‖ ‖y‖)','cos α = 2 / (2√3) = 1/√3',
+eq('α = arccos(1/√3)','α ≈ 0,95532 rad ≈ 54,74°')+
+'Kürze die 2 oben und unten. Tippe arccos(1/√3) ein. Im Gradmaß zeigt der Rechner direkt den Winkel in Grad. Im Bogenmaß multiplizierst du die Anzeige mit 180°/π.'+
+note('Die Rechnung 2 ≤ √12 bestätigt Cauchy-Schwarz auch für dieses konkrete Paar in ℝ⁴. Der Quotient liegt also im erlaubten Bereich.'),
+'Der Winkel beträgt exakt arccos(1/√3), also ungefähr 54,74°.',
+explore('Welche Anzeige hat dein Rechner?', [['DEG','Gradmaß · 54,73561…°'],['RAD','Bogenmaß · 0,9553166… rad. Beide Anzeigen beschreiben denselben Winkel.']])),
+stage('Wie lang ist der dritte Vektor?','Die separate Normaufgabe lösen.',
+'Jetzt nehmen wir nur z. Die Einträge werden einzeln quadriert. Erst nach der Addition ziehen wir die Wurzel.',
+'‖z‖² = z · z','z = (−1,2,6,0)ᵀ',
+eq('‖z‖² = (−1)² + 2² + 6² + 0²','= 1 + 4 + 36 + 0 = 41','‖z‖ = √41 ≈ 6,40')+
+'Als Kontrolle liegt 41 zwischen 6² = 36 und 7² = 49. Die Länge muss also zwischen 6 und 7 liegen.',
+'Die gesuchte Norm ist √41.')
+])
+
+
+function lineDemo(){
+ return visual('Verschiebe x und y auf L',`
+ <svg viewBox="0 0 320 214" style="width:100%;max-width:480px;display:block;margin:auto" role="img" aria-label="Gerade mit zwei verschiebbaren Punkten und senkrechtem Vektor s">
+ <defs><pattern id="grid11" width="22" height="22" x="158" y="130" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#dae2ec" fill="none"/></pattern>
+ <marker id="arrow11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path fill="#cb4b1b" d="M0 0L10 5 0 10Z"/></marker></defs>
+ <rect width="320" height="214" fill="url(#grid11)"/>
+ <path d="M0 130H320M158 0V214" stroke="#a9b5c5"/>
+ <path d="M0 187L320 27" stroke="#28629a" stroke-width="2"/>
+ <path d="M158 108l-44 -88m0 0l0 13m0 -13l11 8M170 102l-6 -12 -12 6" stroke="#15705d" stroke-width="2.5" fill="none"/>
+ <text x="95" y="25" fill="#15705d">s</text><text x="298" y="24" fill="#28629a">L</text>
+ <line id="diff11" stroke="#cb4b1b" stroke-width="4" marker-end="url(#arrow11)"/>
+ <g id="px11"><circle r="4" fill="#cb4b1b"/><text y="-11" x="-4">x</text></g>
+ <g id="py11"><circle r="4" fill="#172942"/><text y="23" x="-4">y</text></g></svg>
+ <div>v = (0,1), w = (2,1), s = (−1,2)</div>
+ <label>λ für x <input id="lambda11" type="range" min="-3" max="3" value="2" oninput="draw11()"></label>
+ <label>μ für y <input id="mu11" type="range" min="-3" max="3" value="-1" oninput="draw11()"></label>
+ <div id="read11" aria-live="polite"></div>`)
+}
+function draw11(){
+ const x=Number($('#lambda11').value),y=Number($('#mu11').value),k=x-y
+ for(const [id,t,j] of [['px11',x,2],['py11',y,1]]){
+  const u=158+44*t,v=108-22*t
+  $('#'+id).setAttribute('transform','translate('+u+' '+v+')')
+  $('#diff11').setAttribute('x'+j,u)
+  $('#diff11').setAttribute('y'+j,v)
+ }
+ $('#diff11').style.visibility=k?'visible':'hidden'
+ $('#read11').textContent='λ = '+x+', μ = '+y+'. '+(k?'Von y nach x führt der orange Pfeil. ':'Die Punkte fallen zusammen. ')+'x − y = ('+2*k+', '+k+'). Somit ist s · (x − y) = '+(-2*k)+' + ('+2*k+') = 0.'
+}
+lesson('Orthogonal zu einer Geraden',
+'In ℝ² mit dem kanonischen Skalarprodukt sei L = v + ℝw = {v + λw ∣ λ ∈ ℝ} mit w ≠ 0. Per Definition gilt s ⊥ L, wenn s · (x − y) = 0 für alle x,y ∈ L.'+
+'<p>a) Zeige s ⊥ L ⇔ s · w = 0.</p><p>b) Ist L durch a₁x₁ + a₂x₂ = b gegeben, zeige, dass s = (a₁,a₂)ᵀ orthogonal zu L ist.</p>',
+'<h3>Warum zwei Punkte statt einem?</h3>Ein einzelner Punkt verrät auch, wo die Gerade liegt. Ziehst du zwei Punkte voneinander ab, verschwindet die gemeinsame Verschiebung. Übrig bleibt ein Pfeil entlang der Geraden.',
+[11,2,12,13,1,base[1],bi],[
+stage('a · Was bedeutet x − y auf der Geraden?','Zwei beliebige Punkte durch ihre Parameter beschreiben.',
+'Der Stützvektor v ist für alle Punkte gleich. Die beiden Parameter λ und μ geben an, wie viele Schritte wir jeweils in Richtung w gehen. Wir wählen sie unabhängig voneinander, damit wirklich jedes Punktepaar vorkommt.',
+'x = v + λw und y = v + μw','x − y = (v + λw) − (v + μw)',
+eq('x − y = v + λw − v − μw','= (λ − μ)w')+
+'Das Minus vor der zweiten Klammer ändert beide Vorzeichen. v und −v heben sich auf. Der Rest enthält zweimal w, das wir ausklammern.',
+'Jede Differenz ist ein Vielfaches von w. Bei λ = μ ist dieses Vielfache null.',lineDemo()),
+stage('a · Warum folgt aus s ⊥ L auch s · w = 0?','Für die Hinrichtung zwei Punkte finden, deren Differenz genau w ist.',
+'Wenn eine Aussage für alle Punktepaare gilt, dürfen wir ein besonders einfaches Paar wählen. Wir wollen λ − μ = 1 erreichen.',
+'s ⊥ L ⇒ s · (x − y) = 0 für alle x,y ∈ L','Nimm λ = 1 und μ = 0, also x = v + w und y = v.',
+eq('x − y = (v + w) − v = w','0 = s · (x − y) = s · w')+
+'Beide Punkte gehören zur Geraden, weil 1 und 0 erlaubte Parameter sind.',
+'Die Bedingung s · w = 0 ist notwendig. Damit steht die Richtung ⇒.'),
+stage('a · Warum reicht der Test mit w aus?','Für die Rückrichtung von einem Produkt auf alle Punktepaare schließen.',
+'Nimm jetzt s · w = 0 an. Diesmal müssen x und y beliebig bleiben, da wir die Definition für alle Paare nachweisen wollen.',
+'s · (tw) = t(s · w) für jede reelle Zahl t','Setze t = λ − μ aus Schritt 1.',
+eq('s · (x − y) = s · ((λ − μ)w)','= (λ − μ)(s · w)','= (λ − μ) · 0 = 0')+
+'Wir dürfen den Faktor herausziehen, weil das Skalarprodukt in der zweiten Eingabe linear ist. Kein Schritt verlangt λ ≠ μ.',
+'Damit gilt auch ⇐. Beide Richtungen zusammen ergeben s ⊥ L ⇔ s · w = 0.'),
+stage('b · Wo steht der Normalenvektor in der Gleichung?','Die Geradengleichung als Skalarprodukt lesen.',
+'Die Zahlen vor x₁ und x₂ sind die Koeffizienten. Setze sie in derselben Reihenfolge zu einem Vektor zusammen. Weil die Gleichung eine Gerade beschreibt, können sie nicht beide null sein.',
+'s · x = s₁x₁ + s₂x₂','s = (a₁,a₂)ᵀ und x = (x₁,x₂)ᵀ',
+eq('x ∈ L ⇔ a₁x₁ + a₂x₂ = b ⇔ s · x = b','y ∈ L ⇔ a₁y₁ + a₂y₂ = b ⇔ s · y = b')+
+'Bei zwei Nullkoeffizienten wäre 0 = b entweder immer oder nie erfüllt. Dann entstünde die ganze Ebene oder die leere Menge.',
+'Alle Punkte auf L haben dasselbe Skalarprodukt b mit s. Dieses b muss nicht null sein.'),
+stage('b · Warum verschwindet die rechte Seite b?','Die Bedingung aus der Definition für zwei beliebige Punkte erfüllen.',
+'Subtrahiere die beiden Gleichungen. Dadurch fällt der gemeinsame Wert b weg und wir erhalten das Skalarprodukt mit dem Differenzvektor.',
+'s · (x − y) = s · x − s · y','Für x,y ∈ L gilt s · x = b und s · y = b.',
+eq('s · (x − y) = a₁(x₁ − y₁) + a₂(x₂ − y₂)','= (a₁x₁ + a₂x₂) − (a₁y₁ + a₂y₂)','= b − b = 0')+
+'Die Gleichung gilt unabhängig davon, welche Punkte wir gewählt haben. Damit ist die Definition erfüllt.',
+'s = (a₁,a₂)ᵀ ist ein Normalenvektor von L. Eine Änderung von b verschiebt die Gerade parallel und erhält ihre Richtung.',
+explore('Beispiel mit 2x₁ + x₂ = b und s = (2,1)ᵀ', [['b = 3','x = (1,1), y = (0,3). Beide Produkte sind 3. Für die Differenz (1,−2) ergibt sich 2 − 2 = 0.'],['b = 0','x = (1,−2), y = (0,0). Beide Produkte sind 0. Die Differenz bleibt (1,−2).']] ))
+])
+
+
+const originalIdeas=basics,originalPattern=pattern,originalLinks=links
+let is11=false
+const entries=a=>a.map(([k,v],i)=>'<details '+(!i?'open':'')+'><summary>'+k+'</summary><p>'+v+'</p></details>').join('')
+searchBox.oninput=()=>{defs.innerHTML=entries([...new Set([bi,lin,...base,...(is11?[...vocab11,...sheet11.flatMap(t=>t[4])]:tasks.flatMap(t=>t[4]))])].sort((a,b)=>Number(b[0].toLowerCase().includes(searchBox.value.toLowerCase()))-Number(a[0].toLowerCase().includes(searchBox.value.toLowerCase()))).filter(a=>a.join(' ').toLowerCase().includes(searchBox.value.trim().toLowerCase())))||'Kein Treffer. Versuche ein kürzeres Wort.'}
+function show(i){
+const current=is11?sheet11:tasks
+const [title,ref,question,steps,terms]=current[i]
+$('nav').innerHTML=current.map((_,j)=>'<button aria-label="Aufgabe '+(j+1)+'" aria-pressed="'+(i===j)+'" onclick="show('+j+')"><span>Aufgabe</span>'+(j+1)+'</button>').join('')
+$('article').innerHTML='<div><h2>'+title+'</h2><div class="box"><small>AUFGABE '+(i+1)+' · '+steps.length+' SCHRITTE</small><p>'+question+'</p></div><div class="row"><h3>Lösungsweg</h3><button id="all">Alle aufklappen</button></div><label class="filterCalc"><input id="calcSwitch" type="checkbox" onchange="setCalculations(this.checked);updateCalc()">Formeln und Rechenwege einblenden</label>'+steps.map(([k,v],j)=>'<details class="step" '+(j?'':'open')+'><summary><b>'+(j+1)+'</b>'+k+'</summary><div>'+v+(j<steps.length-1?'<button class="advance" onclick="advance(this)">Nächster Schritt</button>':'')+'</div></details>').join('')+'<button class="next" onclick="show('+((i+1)%5)+');window.scrollTo(0,0)">'+(i===4?'Zurück zu Aufgabe 1':'Weiter zu Aufgabe '+(i+2))+'</button></div><aside><h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#385d87" stroke-width="1.8"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>Begriffe &amp; Symbole</h3>'+entries(is11?terms:[...terms,base[[0,3,3,0,3][i]]])+'<footer>'+(is11?'':'Skript · ')+ref+'</footer></aside>'
+explainTerms(i);if(is11&&i===4)draw11();setCalculations(calculations);updateCalc();const ds=[...document.querySelectorAll('.step')],full=()=>ds.every(d=>d.open)
+ds.forEach(d=>d.ontoggle=()=>{updateCalc();$('#all').textContent=full()?'Alle zuklappen':'Alle aufklappen'})
+$('#all').onclick=()=>{const open=!full();ds.forEach(d=>d.open=open)}
+}
+function advance(b){const d=b.closest("details").nextElementSibling;d.open=true;d.querySelector("summary").focus({preventScroll:true});d.scrollIntoView({block:"start"})}
+const summary10=$('main>section p').textContent
+function switchSheet(){
+ is11=location.hash==='#blatt-11'
+ const number=is11?11:10
+ document.title='Übungsblatt '+number+' · Lineare Algebra II und Geometrie'
+ $('h1 em').textContent=number
+ $('main>section p').textContent=is11?sheet11.length+' Aufgaben · '+sheet11.reduce((n,t)=>n+t[3].length,0)+' Schritte · 7 interaktive Beispiele':summary10
+ for(const a of document.querySelectorAll('#sheets a')){
+  if(a.hash==='#blatt-'+number)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ }
+ searchBox.value=''
+ searchBox.oninput()
+ show(0)
+ window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',switchSheet)
+switchSheet()
+</script></html>
+
+
+
+
+
+

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Learning · Übungsblatt 9</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172942;background:#fafaf7;font:16px/1.58 "Segoe UI",sans-serif}main,header{width:min(1120px,91%);margin:auto}header,.row,nav,button,summary{display:flex;align-items:center}header,.row{justify-content:space-between}header{height:74px;border-bottom:1px solid #dcdedc}strong,button,summary{font-weight:600}button{font:600 .93rem "Segoe UI",sans-serif;gap:9px;color:inherit;background:none;border:none;cursor:pointer;padding:10px 14px;border-radius:8px}button:hover,summary:hover{color:#bb451c}header button,dialog button{border:1px solid #d4d8da;background:white}header strong{display:flex;align-items:center;gap:12px;font-size:1.07rem}section{position:relative;padding:38px 0 34px;isolation:isolate}small{font-size:.79rem;letter-spacing:1.6px;font-weight:700;color:#ad421e}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.16;letter-spacing:-.04em}h1{font-size:clamp(3rem,5.6vw,4.6rem);margin:7px 0 12px}em{color:#df5727;font-style:normal}section p,footer{color:#536174}#art{position:absolute;right:0;top:0;width:44%;height:100%;z-index:-1;background:radial-gradient(#bac2cb .8px,transparent 1px) center/14px 14px;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 85%,transparent)}nav{border-bottom:1px solid #cfd5dc;gap:26px}nav button{padding:14px 12px;border-radius:0;color:#576475;border-bottom:3px solid transparent;margin-bottom:-1px;font-size:1rem}nav [aria-pressed=true]{color:#bf4316;border-color:#e55a25}article{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:38px;padding:34px 0 70px}h2{font-size:2.4rem;margin-bottom:16px}aside,.box,details.step,dialog{background:white;border:1px solid #dde1e1;border-radius:15px}aside{align-self:start;padding:22px;background:#eff4f7;border-color:#dbe4eb}h3{font-size:1.12rem;display:flex;gap:10px;align-items:center}aside details{border-bottom:1px solid #d5dfe6}aside details:last-of-type{border:none}summary{cursor:pointer;list-style:none;padding:14px 0;gap:12px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font:22px Arial;margin-left:auto;color:#53657a}details[open]>summary:after{content:"−"}aside p,dialog p{font-size:1rem;color:#394e64;padding-bottom:15px}footer{margin-top:18px;font-size:.88rem}.box{padding:21px 25px}.box small{display:block;margin-bottom:6px}.row{margin:22px 0 10px}.row button{color:#b43e12;padding-right:0}.step{margin:10px 0;padding:0 21px}.step summary{font-size:1.06rem;padding:17px 0}.step summary b{display:grid;place-items:center;min-width:30px;height:30px;background:#f0f3f6;border-radius:50%;font-size:.94rem}.step[open] b{color:white;background:#d95324}.step div{padding:0 6px 20px 42px;color:#304158}.step p+p{margin-top:10px}figure{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:14px 0;background:#f6f7fa;border-radius:10px;padding:14px 10px;text-align:center;font:1.23rem/1.5 "Cambria Math",Georgia,serif;color:#162d50;overflow-wrap:anywhere}.box figure{background:none;padding:0;margin:15px 0 0;gap:26px}.matrix{display:inline-grid;vertical-align:middle;border-inline:1.6px solid;border-radius:12px/50%;padding:2px 12px;column-gap:13px;line-height:1.29}.matrix span{text-align:right;min-width:1em}.pair{display:inline-flex;align-items:center;gap:8px}dialog{color:inherit;width:min(560px,94%);padding:24px}dialog::backdrop{background:#10203966}dialog .row{margin:0 0 14px}input{width:100%;font:inherit;padding:10px;border:1px solid #becad6;border-radius:8px;margin-bottom:14px}.next{background:#192f4b;color:white;margin:20px 0 0 auto;padding:13px 20px}.next:hover{background:#324e70;color:white}sub,sup{line-height:0}
+@media(max-width:850px){article{grid-template-columns:100%;gap:24px}nav{justify-content:space-between;gap:0}#art{width:37%}section p{max-width:60%}}
+@media(max-width:650px){header strong{font-size:.9rem;line-height:1.2;max-width:62%}header button{padding:9px}#art{width:36%;height:100px;right:-3%;top:10px}section{padding:23px 0 14px}section p{max-width:none;font-size:.95rem}h1{font-size:8vw;margin-bottom:18px}nav button{font-size:.87rem;padding:12px 4px}nav button span{display:none}nav button:before{content:'A'}nav button{gap:2px}h2{font-size:2rem}article{padding-top:23px}.box,.step{padding:14px}.step{padding-block:0}.step div{padding-left:0}figure{font-size:1.08rem}.matrix{column-gap:7px}.box figure{gap:12px}.row button{font-size:.86rem}small{font-size:.72rem}}
+article{grid-template-columns:minmax(0,1fr) 320px}
+.box p+p{margin-top:9px}
+.intro,.goal,.result{background:#edf3fa;border-radius:10px;padding:13px 16px}
+.intro{margin:16px 0}.intro small{display:block;color:#345a83;margin-bottom:4px}
+.result{background:#e8f5ee;color:#16543d;margin-top:12px}
+.goal{margin-bottom:10px}.step .calc summary{font-size:.98rem;color:#295782;padding:10px 0}
+.calc{border-block:1px solid #d5dfe9;margin-top:13px;padding-bottom:0}
+.calc[open]{padding-bottom:12px}.calc figure{display:block;text-align:left;padding:12px 16px;border-left:3px solid #527fa6}
+.step .advance{margin-top:10px;color:#ac3f17;padding-left:0}
+.term{display:inline;padding:0;border-bottom:1px dotted #306683;border-radius:0;font:inherit;color:inherit}
+#toggle{width:auto;margin:0 6px 0 0;accent-color:#224e72}label{cursor:pointer}
+.lab{margin-top:16px}.lab svg{display:block;width:100%;max-width:560px;margin:6px auto}
+.lab label{display:flex;align-items:center;gap:12px;font-weight:600;white-space:nowrap;margin:10px 0}
+.lab input{margin:0;min-width:0;accent-color:#205b80;flex:1;padding:0}
+.lab output{display:block;background:#f1f5fa;border-radius:8px;padding:12px;font-variant-numeric:tabular-nums}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.presets button{background:#edf3f7;padding:8px 11px}.presets [aria-pressed=true]{color:white;background:#193956}
+aside h3{margin-bottom:5px}dialog summary{border-top:1px solid #ddd}
+article{overflow-wrap:anywhere}nav{gap:12px}nav button{white-space:nowrap}
+@media(max-width:940px){article{grid-template-columns:100%}nav{justify-content:space-between;gap:0}nav button{padding-inline:6px}}
+@media(max-width:730px){nav button span,nav button:before{display:none}nav button{font-size:.95rem}#art{width:32%;top:20px}section small{letter-spacing:.7px}section p{max-width:none}.lab label{font-size:.9rem}}
+header .portal{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 13px;border:1px solid #d4d8da;border-radius:8px;background:white;color:inherit;text-decoration:none;font:600 .93rem "Segoe UI",sans-serif}
+header .portal:hover{color:#bb451c;border-color:currentColor}
+header .portal:focus-visible{outline:3px solid #e76b36;outline-offset:3px}
+header .portal{margin-left:auto;margin-right:12px}
+@media(max-width:460px){header .portal{margin-right:6px;width:42px;padding:0;flex:none}header .portal span{display:none}header strong{gap:6px}header strong svg{flex:none;width:28px}}
+</style>
+<header><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 30L33 6" stroke="#dc5825" stroke-width="3"/><g fill="#203c60"><circle cx="7" cy="17" r="4"/><circle cx="21" cy="26" r="4"/><circle cx="21" cy="6" r="4"/></g></svg>Machine Learning</strong><a class="portal" href="../index.html" aria-label="Startseite" title="Zurück zur Startseite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9v12h5v-7h4v7h5V9"/></svg><span>Startseite</span></a><button id="openGloss">Glossar</button></header>
+<main>
+<section><svg id="art" viewBox="0 0 450 220" aria-hidden="true"></svg>
+<small>UNIVERSITÄT SALZBURG</small><h1>Übungsblatt <em>9</em></h1>
+<p>Ridge- und Lasso-Regression · <span id="count"></span> Schritte</p></section>
+<nav aria-label="Teilaufgaben"></nav>
+<article></article>
+</main>
+<dialog id="lex"><div class="row"><h3>Glossar</h3><button onclick="lex.close()" aria-label="Schließen">×</button></div><input id="query" type="text" placeholder="Begriff oder Symbol suchen" aria-label="Glossar durchsuchen"><div id="defs"></div></dialog>
+<script>
+const $=q=>document.querySelector(q)
+$('#art').innerHTML='<path d="M51 185L407 35" stroke="#e65d25" stroke-width="3"/>'+[18,-24,-8,28,-34,14,0,-12,32,-27,23,9,-25,19,-9].map((r,i)=>{
+ const x=68+22*i,y=185-(x-51)*150/356
+ return '<path d="M'+x+' '+y+'v'+r+'" stroke="#7394b1" stroke-width="1.6"/><circle cx="'+x+'" cy="'+(y+r)+'" r="5.6" fill="#20436a"/>'
+}).join('')
+const terms={
+'Regression':'Aus Merkmalen eine Zahl vorhersagen, etwa den Preis einer Wohnung aus ihrer Fläche und ihrem Alter. Beim linearen Modell ist die Vorhersage eine gewichtete Summe der Merkmale.',
+'Stichprobe':'D besteht aus n beobachteten Paaren (xᵢ,yᵢ). xᵢ enthält die d Merkmale des i-ten Beispiels. yᵢ ist der gemessene Zielwert. ℝ steht für reelle Zahlen.',
+'X · Datenmatrix':'X hat n Zeilen und d Spalten. Zeile i enthält die Daten eines Beispiels. Die Spalte x<sub>:,j</sub> enthält alle n Messwerte von Merkmal j. Der Doppelpunkt bedeutet „alle Zeilen“.',
+'Gewichte':'Jedes wⱼ gibt an, um wie viel sich die Vorhersage ändert, wenn nur Merkmal j um eins steigt. ŵ bezeichnet die aus den Daten geschätzten Gewichte. ŷ = Xŵ enthält die Vorhersagen.',
+'Residuum':'Abweichung zwischen Messung und Vorhersage. Wir rechnen mit Xw − y. Die umgekehrte Reihenfolge liefert nach dem Quadrieren denselben Fehler.',
+'OLS':'Ordinary Least Squares, auf Deutsch gewöhnliche kleinste Quadrate. Wähle die Gewichte so, dass die Summe der quadrierten Abweichungen möglichst klein wird.',
+'argmin':'Das Argument, also die Eingabe, bei der eine Funktion ihren kleinsten Wert erreicht. Bei (t − 3)² ist argmin gleich 3, der Minimalwert selbst ist 0.',
+'Norm':'Die L₂-Norm ist die übliche Länge. Ihr Quadrat ‖w‖₂² ist die Summe der wⱼ². Die L₁-Norm ‖w‖₁ addiert die Beträge |wⱼ|. Für (3,−2) ergibt das 13 bzw. 5.',
+'Regularisierung':'Eine Zusatzstrafe für große Gewichte. Der Parameter λ (Lambda) steuert, wie stark die Strafe gegenüber dem Vorhersagefehler zählt. Das kann Überanpassung an zufällige Schwankungen der Trainingsdaten mindern.',
+'Ridge':'Lineare Regression mit einer Strafe für die Summe der Gewichtsquadrate. Bei orthonormalen Spalten schrumpfen alle OLS-Gewichte um denselben Faktor.',
+'Lasso':'Lineare Regression mit einer Strafe für die Summe der Beträge. Der Knick der Betragsfunktion kann einzelne Gewichte exakt auf null setzen und damit Merkmale aus dem Modell entfernen.',
+'Gradient':'∇f ist ein Spaltenvektor. Sein j-ter Eintrag ∂f/∂wⱼ misst die Steigung, wenn sich nur wⱼ ändert. Eine positive Steigung bedeutet, dass f bei einer kleinen Erhöhung dieser Koordinate wächst.',
+'Transponieren':'Das hochgestellte T vertauscht Zeilen und Spalten. xᵀy ist das Skalarprodukt, also die Summe der paarweise multiplizierten Einträge.',
+'Spaltenrang':'Anzahl linear unabhängiger Spalten. Voller Spaltenrang bedeutet, dass keine Spalte als gewichtete Summe der übrigen darstellbar ist. Dann gilt Xv ≠ 0 für jedes v ≠ 0.',
+'Inverse':'A⁻¹ macht die Multiplikation mit A rückgängig. A⁻¹A = I. Die Einheitsmatrix I hat Einsen auf der Hauptdiagonale und sonst Nullen. Es gilt Iw = w.',
+'Orthonormal':'Jede Merkmalsspalte hat Länge 1. Das Skalarprodukt verschiedener Spalten ist 0. Die Matrix aller paarweisen Skalarprodukte XᵀX ist deshalb die Einheitsmatrix I.',
+'Normalgleichung':'XᵀXŵ = Xᵀy beschreibt die OLS-Lösung. Der Restfehler steht senkrecht zu allen Merkmalsspalten. Der Name hat hier nichts mit einer Normalverteilung zu tun.',
+'Differenzierbar':'An einer solchen Stelle existiert eine eindeutige lineare Näherung. Bei |t| unterscheiden sich an t = 0 die Steigungen von links und rechts. Dort gibt es keine gewöhnliche Ableitung.',
+'Vorzeichen':'sgn(t) ist −1 für negative t, 0 bei null und +1 für positive t. Die Ableitung von |t| stimmt nur für t ≠ 0 mit sgn(t) überein.',
+'Konvex':'Die Verbindungsstrecke zwischen zwei Punkten des Graphen liegt auf oder über dem Graphen. Ein lokales Minimum ist daher global. Bei strenger Konvexität gibt es höchstens eine Minimalstelle.',
+'Soft-Thresholding':'Ziehe λ vom Betrag ab, aber gehe nie unter null. Setze danach das ursprüngliche Vorzeichen davor. Für λ = 1 wird aus −3 der Wert −2 und aus 0,7 der Wert 0.',
+'MAP':'Maximum a posteriori. Gesucht ist der Gewichtsvektor mit der größten bedingten Dichte nach Beobachtung der Daten. Die Verteilungsparameter werden dabei festgehalten.',
+'Prior':'Die angenommene Verteilung der Gewichte vor Berücksichtigung der Zielwerte. Ein um null konzentrierter Prior bevorzugt kleine Beträge.',
+'Likelihood':'Die Dichte der beobachteten Zielwerte bei festem X, betrachtet als Funktion der möglichen Gewichte w. Sie beschreibt, wie gut die Daten zum Modell passen.',
+'Posterior':'Die bedingte Verteilung von w nach Beobachtung der Daten. Nach Bayes ist ihre Dichte proportional zu Likelihood mal Priordichte.',
+'Normalverteilung':'Glockenförmige Dichte N(μ,σ²) mit Mittelwert μ und Varianz σ². Die Standardabweichung σ beschreibt die typische Streuung. Im Exponenten steht −(x − μ)²/(2σ²).',
+'Laplace-Verteilung':'Symmetrische Dichte mit einer Spitze am Zentrum. Bei Zentrum 0 und Skala b > 0 lautet sie exp(−|t|/b)/(2b). Der Betrag im Exponenten erzeugt die Lasso-Strafe.',
+'Logarithmus':'ln ist die Umkehrfunktion von exp. Aus Produkten werden Summen. Weil ln streng wächst, maximieren dieselben Gewichte eine positive Dichte und ihren Logarithmus.',
+'Subgradient':'Eine Steigung, deren Gerade den konvexen Graphen von unten berührt. Am Knick von |t| sind alle Steigungen von −1 bis +1 möglich. Enthält die Menge die 0, liegt dort ein Minimum.',
+'Kritische Punkte':'Für die Minimumsuche prüfen wir Stellen mit Steigung null und Stellen ohne eindeutige Ableitung. Bei Lasso gehören dazu die Zweigminima und der Knick bei null.'
+}
+const lessons=[]
+const F=(...rows)=>'<figure>'+rows.join('<br>')+'</figure>'
+function lesson(id,label,title,question,idea,words,steps,plot=''){
+ lessons.push({id,label,title,question,idea,words:words.split('|'),steps,plot})
+}
+
+
+
+lesson('a','Ridge','Ridge aus OLS herleiten',
+'Gegeben ist eine Stichprobe aus n Beispielen mit je d Merkmalen. X hat vollen Spaltenrang. Gesucht sind Gewichte für die lineare Vorhersage ŷ = Xŵ. Drücke die Ridge-Lösung für λ > 0 durch den OLS-Schätzer aus.'+F('ŵ<sub>Ridge</sub> = argmin<sub>w</sub> (‖Xw − y‖² + λ‖w‖₂²)'),
+'Wir leiten beide Zielfunktionen ab. Die OLS-Gleichung liefert genau den Ausdruck Xᵀy, den wir in der Ridge-Gleichung ersetzen können.',
+'Regression|Stichprobe|X · Datenmatrix|Gewichte|OLS|Ridge|Regularisierung|Norm|argmin|Gradient|Transponieren|Spaltenrang|Inverse|Normalgleichung',[
+['Was lernt das Modell?','Vorhersagefehler und Strafe unterscheiden.',
+'Jede Zeile von X beschreibt ein Beispiel. Multipliziere seine Merkmale mit den Gewichten und addiere. Das Ergebnis vergleichst du mit dem beobachteten Zielwert.',
+'Für die erste Zeile mit zwei Merkmalen gilt beispielsweise'+F('x₁ = (2, 3)ᵀ, w = (1, −1)ᵀ, y₁ = 2','ŷ₁ = 2 · 1 + 3 · (−1) = −1','(ŷ₁ − y₁)² = (−1 − 2)² = 9')+'Addiere solche Fehler über alle n Zeilen. Die Ridge-Strafe kommt nur einmal für den gesamten Vektor hinzu. Hier beträgt sie λ(1² + (−1)²) = 2λ.',
+'OLS minimiert den Fehler. Ridge berücksichtigt zusätzlich die Größe der Gewichte.'],
+['Wie entsteht die OLS-Gleichung?','Eine Beziehung zwischen ŵ<sub>OLS</sub> und den Daten finden.',
+'Wir nennen den Fehlervektor r = Xw − y. Ändert sich wⱼ um eine Einheit, ändert sich der i-te Fehler um Xᵢⱼ. Die Kettenregel multipliziert diese innere Ableitung mit der Ableitung des Quadrats.',
+F('E(w) = ‖r‖² = ∑ᵢ rᵢ²','∂E/∂wⱼ = ∑ᵢ 2rᵢ Xᵢⱼ','∇E = 2Xᵀr = 2Xᵀ(Xw − y)')+'∑ᵢ bedeutet, über alle Beispiele zu summieren. Xᵀ sammelt diese Summen für sämtliche Merkmale. Am Minimum kann keine Richtung mehr eine negative Steigung haben. Setze also den Gradienten gleich null und teile durch 2.'+F('Xᵀ(Xŵ<sub>OLS</sub> − y) = 0','XᵀXŵ<sub>OLS</sub> = Xᵀy'),
+'Die Normalgleichung erlaubt uns, Xᵀy durch XᵀXŵ<sub>OLS</sub> zu ersetzen.'],
+['Wie verändert die Strafe den Gradienten?','Die Gleichung für das Ridge-Minimum aufstellen.',
+'Die Strafe ist die Summe der quadrierten Gewichte mal λ. Beim Ableiten nach wⱼ sind alle anderen Gewichte konstant. Nur λwⱼ² trägt etwas bei.',
+F('∂(λ‖w‖₂²)/∂wⱼ = 2λwⱼ','∇F = 2Xᵀ(Xw − y) + 2λw')+'Setze ∇F = 0, teile die gesamte Gleichung durch 2 und bringe Xᵀy auf die rechte Seite.'+F('XᵀXw + λw = Xᵀy','(XᵀX + λI)w = Xᵀy')+'I ist die d × d große Einheitsmatrix. Wegen Iw = w können wir w ausklammern. λI erhöht die Diagonale von XᵀX um λ.',
+'Die neue Gleichung unterscheidet sich von der Normalgleichung durch λI.'],
+['Warum dürfen wir die Gleichung lösen?','Sicherstellen, dass wir genau ein Minimum finden.',
+'Schreibe G = XᵀX. Eine Matrix ist positiv definit, wenn vᵀGv für jeden Vektor v ≠ 0 positiv ist. Das prüfen wir für die Matrizen beider Modelle.',
+F('vᵀGv = (Xv)ᵀ(Xv) = ‖Xv‖² > 0','vᵀ(G + λI)v = ‖Xv‖² + λ‖v‖² > 0')+'Die erste Ungleichung folgt aus dem vollen Spaltenrang. In der zweiten genügt bereits λ > 0. Beide Matrizen sind invertierbar, denn ein Vektor v ≠ 0 mit Matrixprodukt null würde der positiven Ungleichung widersprechen. Die quadratischen Fehlerfunktionen sind in jeder Richtung nach oben gekrümmt.',
+'Beide stationären Stellen sind eindeutige globale Minima.'],
+['Wie schreiben wir Ridge nur mit OLS und X?','Die gesuchte Formel zusammensetzen.',
+'Multipliziere von links mit der Inversen von G + λI. Ersetze anschließend die rechte Seite mithilfe von Schritt 2. Die Reihenfolge der Matrizen bleibt erhalten.',
+F('ŵ<sub>Ridge</sub> = (G + λI)⁻¹ Xᵀy','= (G + λI)⁻¹ G ŵ<sub>OLS</sub>')+'Wenn die Spalten orthonormal sind, ist G = I. Dann wird aus G + λI einfach (1 + λ)I. Beispielsweise wird bei λ = 2 aus einem OLS-Gewicht von 3 das Ridge-Gewicht 1.',
+'Allgemein gilt ŵ<sub>Ridge</sub> = (XᵀX + λI)⁻¹ XᵀX ŵ<sub>OLS</sub>. Nur im orthonormalen Spezialfall brauchen wir hier lediglich durch 1 + λ zu teilen.']
+])
+lesson('b1','Gradient','Der Lasso-Gradient',
+'Bestimme für λ > 0 den Gradienten an allen differenzierbaren Stellen und drücke ihn durch ŵ<sub>OLS</sub> aus. Vereinfache für orthonormale Merkmalsspalten.'+F('f(w) = ½‖Xw − y‖² + λ‖w‖₁'),
+'Beim Quadrat hängt die Steigung von der Größe des Gewichts ab. Beim Betrag hängt sie außerhalb der Null nur vom Vorzeichen ab. Wir leiten beide Teile getrennt ab.',
+'Lasso|Gradient|Differenzierbar|Norm|Vorzeichen|Normalgleichung|Orthonormal|Subgradient',[
+['(i) Was macht der Faktor ½?','Den glatten Fehlerterm ableiten.',
+'Beim Ableiten des Quadrats entsteht eine 2. Die Hälfte davor hebt diese 2 auf. Im Gegensatz zu Teil a steht sie hier nur vor dem Fehler.',
+F('∇(½‖Xw − y‖²) = ½ · 2Xᵀ(Xw − y)','= XᵀXw − Xᵀy')+'Aus der OLS-Normalgleichung folgt Xᵀy = XᵀXŵ<sub>OLS</sub>. Setze das ein und klammere XᵀX aus.'+F('XᵀXw − XᵀXŵ<sub>OLS</sub> = XᵀX(w − ŵ<sub>OLS</sub>)'),
+'Der Fehlerterm liefert XᵀX(w − ŵ<sub>OLS</sub>).'],
+['(i) Wo ist der Betrag ableitbar?','Die Steigung des zweiten Terms für jedes Gewicht bestimmen.',
+'‖w‖₁ addiert |w₁| bis |w<sub>d</sub>|. Wenn wir nur wⱼ ändern, bleiben alle anderen Beträge gleich.',
+F('t < 0 ⇒ |t| = −t ⇒ Steigung −1','t > 0 ⇒ |t| = t ⇒ Steigung +1')+'Bei t = 0 stimmen die beiden einseitigen Steigungen nicht überein. Der glatte Fehlerterm addiert auf beiden Seiten dieselbe Steigung und kann den Sprung nicht beseitigen.'+F('∂(λ‖w‖₁)/∂wⱼ = λ sgn(wⱼ) für wⱼ ≠ 0'),
+'Der gewöhnliche Gradient existiert genau dann, wenn jede Koordinate von w ungleich null ist.'],
+['(i) Wie ergibt sich der gesamte Gradient?','Beide Ableitungen zu einem Vektor addieren.',
+'Schreibe sgn(w) für den Vektor der einzelnen Vorzeichen. Jede Komponente der Strafe trägt entweder +λ oder −λ bei.',
+F('∇f(w) = XᵀX(w − ŵ<sub>OLS</sub>) + λ sgn(w)')+'Beispiel für w = (−2,5)ᵀ und λ = 1. Der zweite Term ist (−1,1)ᵀ. Eine Vergrößerung von −2 in Richtung null verringert die Strafe, eine Vergrößerung von 5 erhöht sie.',
+'Dies ist die allgemeine Formel an allen differenzierbaren Stellen. Am Knick prüfen wir später beide Seiten.'],
+['(ii) Was ändert Orthonormalität?','Erkennen, warum jede Koordinate einzeln lösbar wird.',
+'Der Eintrag (j,k) von XᵀX ist das Skalarprodukt der Spalten j und k. Gleiche Spalten liefern 1, verschiedene 0. Übrig bleibt I.',
+F('XᵀX = I ⇒ ŵ<sub>OLS</sub> = Xᵀy','∇f(w) = w − ŵ<sub>OLS</sub> + λ sgn(w)','∂f/∂wⱼ = wⱼ − ŵ<sub>OLS,j</sub> + λ sgn(wⱼ)')+'In der letzten Zeile kommt kein anderes Gewicht vor. Die einzelne partielle Ableitung existiert, sobald wⱼ ≠ 0 ist, selbst wenn andere Koordinaten null sind.',
+'Die Koordinaten sind entkoppelt. Wir können d einzelne Probleme mit jeweils nur einer Variablen lösen.']
+])
+lesson('b2','Minimum','Der Knick und das Minimum',
+'Betrachte f als Funktion von wⱼ, während alle anderen Gewichte fest bleiben. Skizziere für orthonormale Spalten die Fälle A, B und C. Bestimme alle Minimalstellen und gib die Lösung für d Gewichte an.',
+'Wir verwenden t = wⱼ für das veränderliche Gewicht und c = ŵ<sub>OLS,j</sub> für seinen unbestraften Wert. Der orange Punkt zeigt das Minimum. Die gestrichelte Linie markiert den Knick bei t = 0.',
+'Kritische Punkte|Konvex|Subgradient|Soft-Thresholding|Vorzeichen|Orthonormal',[
+['(iii) Welche Funktion zeichnen wir?','Aus der Ableitung eine Kurve mit nur einer Variablen gewinnen.',
+'Die Ableitung von ½(t − c)² ist t − c. Die Ableitung von λ|t| liefert abseits der Null den fehlenden Vorzeichenterm. Alle von t unabhängigen Summanden fassen wir als Konstante K zusammen.',
+F('g(t) = ½(t − c)² + λ|t| + K','t < 0 ⇒ g′(t) = t − c − λ','t > 0 ⇒ g′(t) = t − c + λ')+'Beide Zweige sind nach oben geöffnete Parabeln. Bei t = 0 treffen sie sich ohne Lücke. Die Steigung springt von −c − λ auf −c + λ, also um 2λ. Für die Zeichnung setzen wir K = 0, weil eine Verschiebung nach oben die Minimalstelle nicht ändert.',
+'Prüfe die Nullstellen der Ableitung auf dem jeweils passenden Zweig und zusätzlich den Knick.'],
+['A · Was geschieht für c ≤ −λ?','Ein mögliches Minimum links vom Knick finden.',
+'Links ist die Steigung t − c − λ. Setze sie gleich null. Die Lösung muss negativ sein, damit sie tatsächlich zu diesem Zweig gehört.',
+F('t − c − λ = 0 ⇒ t = c + λ','c < −λ ⇒ c + λ < 0')+'Vor dieser Stelle fällt die Kurve, danach steigt sie. Rechts vom Knick bleibt die Steigung positiv. Bei c = −λ landet die Lösung genau am Knick. Dort ist die linke Steigung 0 und die rechte 2λ.',
+'Für A gilt t* = c + λ. Beispiel mit c = −2 und λ = 1 ergibt −1.'],
+['B · Warum ist für −λ < c < λ genau null optimal?','Ein Minimum ohne gewöhnliche Ableitung erkennen.',
+'Am Knick vergleichen wir die Steigung direkt links mit der direkt rechts. Eine fallende und dann steigende Kurve hat dort ihren tiefsten Punkt.',
+F('g′(0−) = −c − λ < 0','g′(0+) = −c + λ > 0')+'Links wäre die rechnerische Nullstelle c + λ positiv, rechts wäre c − λ negativ. Beide liegen also außerhalb ihres Zweigs. Die Kurve fällt überall links und steigt überall rechts. Gleichwertig enthält das Subgradientenintervall [−c − λ, −c + λ] die Null.',
+'Für B gilt t* = 0. Auch ein kleiner positiver oder negativer OLS-Wert kann vollständig verschwinden.'],
+['C · Was geschieht für c ≥ λ?','Den rechten Zweig untersuchen.',
+'Rechts ist die Steigung t − c + λ. Linkerhand ist die Steigung für c ≥ λ stets negativ, die Kurve fällt also bis zum Knick.',
+F('t − c + λ = 0 ⇒ t = c − λ','c > λ ⇒ c − λ > 0')+'Bei c > λ fällt die Kurve rechts zunächst weiter und steigt erst nach c − λ. Bei c = λ ist die linke Steigung am Knick −2λ und die rechte 0. Auch dieser Grenzfall hat sein Minimum bei null.',
+'Für C gilt t* = c − λ. Beispiel mit c = 2 und λ = 1 ergibt 1.'],
+['(iv) Wie passen die drei Fälle in eine Formel?','Die Lösung auf den gesamten Gewichtsvektor übertragen.',
+'Ziehe λ vom Betrag des OLS-Werts ab. max(0, …) wählt die größere der beiden Zahlen und verhindert einen negativen Rest. Multipliziere mit dem ursprünglichen Vorzeichen.',
+F('S<sub>λ</sub>(c) = sgn(c) · max(0, |c| − λ)','ŵ<sub>Lasso,j</sub> = S<sub>λ</sub>(ŵ<sub>OLS,j</sub>) für j = 1,…,d')+'Bei c < −λ ergibt sich −(−c − λ) = c + λ. Im mittleren Bereich einschließlich der Grenzen bleibt null. Rechts von λ ergibt sich c − λ.'+F('λ = 1, ŵ<sub>OLS</sub> = (−2 | 0,5 | 3)ᵀ','ŵ<sub>Lasso</sub> = (−1 | 0 | 2)ᵀ'),
+'Dieses Verfahren heißt Soft-Thresholding. Bei orthonormalen Spalten wenden wir es auf jeden Eintrag unabhängig an.']
+],'loss')
+
+
+lesson('c','MAP','Von Verteilungen zu Straftermen',
+'Unter welchen Verteilungsannahmen entsprechen die Minimierungsprobleme einer MAP-Schätzung?',
+'Der Vorhersagefehler stammt aus dem Modell für die Messfehler. Der Strafterm stammt aus einer Annahme über plausible Gewichte. Wir halten X und alle Verteilungsparameter fest.',
+'MAP|Likelihood|Prior|Posterior|Normalverteilung|Laplace-Verteilung|Logarithmus|OLS',[
+['Was maximiert MAP?','Die Suche nach wahrscheinlichen Gewichten in ein Minimierungsproblem übersetzen.',
+'Nach der Bayes-Regel ist die Dichte der Gewichte nach Beobachtung der Zielwerte proportional zur Likelihood mal Prior. Das Zeichen ∝ bedeutet, dass ein positiver Faktor unabhängig von w ausgelassen wurde.',
+F('p(w | X,y) ∝ p(y | X,w) · p(w)','−ln p(w | X,y) = −ln p(y | X,w) − ln p(w) + K')+'Der senkrechte Strich heißt „gegeben“. Der Logarithmus macht aus dem Produkt eine Summe. Das Minuszeichen kehrt die Reihenfolge um. Der größte Posterior liefert deshalb den kleinsten negativen Logarithmus. Die Konstante K beeinflusst die Wahl von w nicht.',
+'Wir minimieren den negativen Logarithmus der Likelihood plus den negativen Logarithmus des Priors.'],
+['Welche Annahme erzeugt den quadratischen Fehler?','Den gemeinsamen Datenterm für alle Modelle erklären.',
+'Setze y = Xw + ε. Die zufälligen Fehler εᵢ seien unabhängig und jeweils normalverteilt mit Mittelwert 0 und derselben Varianz σ² > 0. Unabhängigkeit erlaubt es, die einzelnen Dichten zu multiplizieren.',
+F('εᵢ ∼ N(0, σ²)','p(y | X,w) ∝ exp(−‖Xw − y‖² / (2σ²))','−ln p(y | X,w) = ‖Xw − y‖² / (2σ²) + K')+'Jede Beobachtung liefert ein Fehlerquadrat im Exponenten. Die Produkte der Exponentialfunktionen addieren diese Exponenten. Ohne Prior ergibt die Maximierung der Likelihood genau OLS.',
+'OLS ist hier die Maximum-Likelihood-Schätzung. Ein formal konstanter Prior ergibt dieselbe MAP-Lösung. Auf ganz ℝᵈ ist dieser Prior uneigentlich, seine Dichte lässt sich nicht auf Gesamtmasse 1 normieren.'],
+['Welcher Prior führt zu Ridge?','Die quadratische Gewichtsstrafe aus einer Normalverteilung ableiten.',
+'Wähle die Gewichte unabhängig voneinander und unabhängig von den Fehlern mit wⱼ ∼ N(0, τ²), τ² > 0. Ihr gemeinsamer negativer Logarithmus enthält die Summe der Gewichtsquadrate.',
+F('−ln p(w) = ‖w‖₂² / (2τ²) + K','F = ‖Xw − y‖² / (2σ²) + ‖w‖₂² / (2τ²)')+'Multipliziere beide Terme mit 2σ². Eine positive Skalierung der gesamten Funktion erhält ihre Minimalstelle.'+F('2σ² F = ‖Xw − y‖² + (σ²/τ²)‖w‖₂²'),
+'Ridge entspricht einem zentrierten Normalprior mit λ = σ²/τ². Eine kleinere Priorvarianz verstärkt die Strafe.'],
+['Welcher Prior führt zu Lasso?','Den Betrag und den Faktor ½ im Blatt erklären.',
+'Wähle unabhängige Gewichte mit Laplace-Verteilung um 0 und gemeinsamer Skala b > 0, unabhängig von den Fehlern. Anders als beim Normalprior steht im Exponenten der Betrag.',
+F('p(wⱼ) = exp(−|wⱼ|/b) / (2b)','−ln p(w) = ‖w‖₁ / b + K','F = ‖Xw − y‖² / (2σ²) + ‖w‖₁ / b')+'Multipliziere diesmal mit σ², damit vor dem Fehler die auf dem Blatt verlangte Hälfte stehen bleibt.'+F('σ² F = ½‖Xw − y‖² + (σ²/b)‖w‖₁'),
+'Lasso entspricht einem zentrierten Laplace-Prior mit λ = σ²/b. Die genaue Zuordnung von λ hängt von der Skalierung der Zielfunktion ab.']
+])
+lesson('d','Vergleich','Drei Kurven, drei Modelle',
+'Ordne in Abbildung 1 die drei Kurven den Schätzern zu. Ermittle λ für Ridge und Lasso. Die Spalten von X sind orthonormal. Auf der waagrechten Achse steht cⱼ = x<sub>:,j</sub>ᵀy, auf der senkrechten das geschätzte Gewicht ŵⱼ.',
+'Hier zeigt die Höhe ein geschätztes Gewicht. In b(iii) zeigte sie den Wert der zu minimierenden Funktion. Vergleiche zuerst die Form, dann lies einen gut erkennbaren Punkt ab.',
+'OLS|Orthonormal|Ridge|Lasso|Soft-Thresholding|Regularisierung',[
+['(i) Welche Kurve behält jedes Gewicht bei?','Die Referenz ohne Regularisierung identifizieren.',
+'Orthonormale Spalten bedeuten XᵀX = I. Die OLS-Normalgleichung vereinfacht sich dadurch unmittelbar.',
+F('ŵ<sub>OLS</sub> = Xᵀy','ŵ<sub>OLS,j</sub> = x<sub>:,j</sub>ᵀy = cⱼ')+'Zu cⱼ = 4 gehört also 4 und zu −4 gehört −4. Die Gerade durch den Ursprung hat Steigung 1. Das heißt, jeder Schritt nach rechts ergibt einen gleich großen Schritt nach oben.',
+'Die blau gepunktete Diagonale ist OLS.'],
+['(i–ii) Wie liest man Ridge ab?','Die Steigung in die Strafe λ umrechnen.',
+'Ridge multipliziert bei orthonormalen Spalten jeden Eingang mit demselben Faktor. Die orange gestrichelte Gerade verläuft durch (0,0) und (3,1).',
+F('ŵ<sub>Ridge,j</sub> = cⱼ / (1 + λ<sub>Ridge</sub>)','Steigung = (1 − 0)/(3 − 0) = ⅓','⅓ = 1/(1 + λ<sub>Ridge</sub>)','3 = 1 + λ<sub>Ridge</sub> ⇒ λ<sub>Ridge</sub> = 2')+'Zur Kontrolle ergibt cⱼ = −3 das Gewicht −1. Eine bloße Verkleinerung der Steigung erzeugt keine waagrechte Strecke um null.',
+'Orange gestrichelt ist Ridge mit λ = 2.'],
+['(i–ii) Was verrät die waagrechte Strecke?','Die Lasso-Schwelle an den Knicken bestimmen.',
+'Soft-Thresholding liefert genau dann null, wenn |cⱼ| ≤ λ. Die grüne Linie liegt in Abbildung 1 von −1 bis +1 auf der waagrechten Achse.',
+F('Nullbereich = [−λ, λ] = [−1, 1]','λ<sub>Lasso</sub> = 1')+'Die Schwelle ist der Abstand vom Ursprung zu einem Knick, also die halbe Breite der Strecke. Bei cⱼ = 4 bleibt 4 − 1 = 3. Bei −4 ergibt sich −4 + 1 = −3.',
+'Grün durchgezogen ist Lasso mit λ = 1. Aus dem Diagramm folgen damit beide gesuchten Regularisierungsstärken.']
+],'compare')
+
+
+﻿const fmt=x=>(x||0).toLocaleString('de-DE',{maximumFractionDigits:3})
+const soft=(c,l)=>Math.sign(c)*Math.max(0,Math.abs(c)-l)
+function lab(kind){
+ const loss=kind==='loss'
+ const range=(id,label,min,max,val,step)=>'<label>'+label+'<input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"><span id="'+id+'Val"></span></label>'
+ return '<div class="box lab"><small>'+(loss?'SKIZZEN A–C · ZIELFUNKTION':'ABBILDUNG 1 · MODELLVERGLEICH')+'</small>'+
+ (loss?'<div class="presets">'+['A','−λ','B','+λ','C'].map((l,i)=>'<button data-k="'+(i-2)+'">'+l+'</button>').join('')+'</div>':'<div class="presets"><button id="reset">Werte aus dem Blatt</button></div>')+
+ '<svg viewBox="0 0 480 296" role="img" aria-label="'+(loss?'Lasso-Zielfunktion mit markiertem Minimum':'Gewichte der drei Modelle in Abhängigkeit von c')+'"></svg>'+
+ range('coord',loss?'OLS-Wert c':'Eingang cⱼ',-4,4,loss?0:3,0.1)+
+ (loss?'':range('ridge','λ Ridge',0,4,2,0.1))+range('lambda','λ Lasso',0.1,loss?2:4,1,0.1)+
+ '<output aria-live="polite"></output></div>'
+}
+function plot(kind){
+ const loss=kind==='loss',c=+$('#coord').value,l=+$('#lambda').value,r=+($('#ridge')?.value||0),m=soft(c,l)
+ for(const el of document.querySelectorAll('.lab input'))$('#'+el.id+'Val').textContent=fmt(+el.value)
+ const g=t=>0.5*(t-c)**2+l*Math.abs(t)
+ const top=loss?Math.ceil(Math.max(g(0),g(m),g(m-1),g(m+1))+2):4
+ const X=x=>245+49*x,Y=y=>loss?263-230*y/top:148-28*y
+ let svg='<defs><clipPath id="frame"><rect x="49" y="24" width="392" height="240"/></clipPath></defs>'
+ function line(x1,y1,x2,y2,color='#dbe3eb',dash=''){
+ svg+='<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>'
+ }
+ function label(x,y,t){svg+='<text x="'+x+'" y="'+y+'" font-size="15" fill="#28425e" text-anchor="middle">'+t+'</text>'}
+ for(let i=-4;i<=4;i++){line(X(i),30,X(i),263);label(X(i),284,i)}
+ const tick=loss?Math.ceil(top/5):1
+ for(let y=loss?0:-4;y<=top;y+=tick){line(49,Y(y),441,Y(y));label(29,Y(y)+5,y)}
+ line(49,Y(0),441,Y(0),'#8296a8')
+ line(245,27,245,263,'#65798c',loss?'5 4':'')
+ label(28,18,loss?'g(t)':'ŵⱼ');label(462,284,loss?'t':'cⱼ')
+ function curve(fn,color,dash=''){
+ const pts=Array.from({length:401},(_,i)=>{const x=(i-200)/50;return X(x)+','+Y(fn(x))})
+ svg+='<polyline clip-path="url(#frame)" points="'+pts.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-dasharray="'+dash+'"/>'
+ }
+ function dot(x,y,color){svg+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="5.6" stroke="white" stroke-width="1.5" fill="'+color+'"/>'}
+ if(loss){
+ curve(g,'#235887')
+ dot(0,g(0),'#172942');dot(m,g(m),'#da531e')
+ for(const b of document.querySelectorAll('[data-k]'))b.setAttribute('aria-pressed',Math.abs(c-l*b.dataset.k)<1e-8)
+ $('.lab output').textContent='Fall '+(c<=-l?'A':c>=l?'C':'B')+' · Minimum bei t* = '+fmt(m)+'. Steigung am Knick von links '+fmt(-c-l)+', von rechts '+fmt(-c+l)+'.'
+ }else{
+ line(X(c),30,X(c),263,'#53677b','4 4')
+ for(const [fn,color,dash] of [[x=>x,'#1660bc','2 4'],[x=>x/(1+r),'#d6530c','8 5'],[x=>soft(x,l),'#168044','']]){
+ curve(fn,color,dash);dot(c,fn(c),color)
+ }
+ $('.lab output').innerHTML='Blau · OLS = '+fmt(c)+'<br>Orange · Ridge ≈ '+fmt(c/(1+r))+'<br>Grün · Lasso = '+fmt(m)
+ }
+ $('.lab svg').innerHTML=svg
+}
+function initPlot(kind){
+ const redraw=()=>plot(kind)
+ $('.lab').oninput=redraw
+ for(const btn of document.querySelectorAll('[data-k]'))btn.onclick=()=>{$('#coord').value=+btn.dataset.k*$('#lambda').value;redraw()}
+ if($('#reset'))$('#reset').onclick=()=>{for(const el of document.querySelectorAll('.lab input'))el.value=el.defaultValue;redraw()}
+ redraw()
+}
+const entries=keys=>keys.map((k,i)=>'<details '+(!i?'open':'')+'><summary>'+k+'</summary><p>'+terms[k]+'</p></details>').join('')
+function search(){
+ const q=$('#query').value.toLowerCase().trim()
+ const keys=Object.keys(terms).filter(k=>(k+' '+terms[k]).toLowerCase().includes(q))
+ keys.sort((a,b)=>Number(b.toLowerCase().includes(q))-Number(a.toLowerCase().includes(q)))
+ $('#defs').innerHTML=entries(keys)||'Kein Treffer. Versuche ein kürzeres Wort.'
+}
+function openGloss(word=''){
+ $('#query').value=word;search();$('#lex').showModal();$('#lex').scrollTop=0;$('#query').focus()
+}
+$('#query').oninput=search
+$('#openGloss').onclick=()=>openGloss()
+const aliases=Object.fromEntries(Object.keys(terms).map(k=>[k.toLowerCase(),k]))
+Object.assign(aliases,{'orthonormale':'Orthonormal','orthonormalen':'Orthonormal','gradienten':'Gradient','schätzer':'Gewichte','gewichten':'Gewichte','differenzierbaren':'Differenzierbar','vorzeichen':'Vorzeichen','normalverteilt':'Normalverteilung','λ':'Regularisierung','sgn':'Vorzeichen','normen':'Norm','einheitsmatrix':'Inverse','merkmalsspalten':'X · Datenmatrix','merkmale':'X · Datenmatrix'})
+function addTerms(){
+ const rx=new RegExp('(?<![a-zäöüß])('+Object.keys(aliases).join('|')+')(?![a-zäöüß])','gi')
+ for(const p of document.querySelectorAll('article p:not(aside p),.intro')){
+ const walk=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),nodes=[]
+ while(walk.nextNode())if(!walk.currentNode.parentElement.closest('button,small'))nodes.push(walk.currentNode)
+ for(const n of nodes){
+ const pieces=n.data.split(rx)
+ if(pieces.length>1)n.replaceWith(...pieces.map((s,i)=>{
+ if(i%2===0)return s
+ const b=document.createElement('button');b.className='term';b.textContent=s;b.title='Begriff erklären';b.onclick=()=>openGloss(aliases[s.toLowerCase()]);return b
+ }))
+ }
+ }
+}
+let expanded=true
+function render(){
+ const i=Math.max(0,lessons.findIndex(t=>t.id===location.hash.slice(1))),t=lessons[i]
+ const labels=['a','b (i–ii)','b (iii–iv)','c','d']
+ $('nav').innerHTML=lessons.map((v,j)=>'<button aria-pressed="'+(j===i)+'" data-page="'+v.id+'">'+labels[j]+'<span>'+v.label+'</span></button>').join('')
+ for(const btn of document.querySelectorAll('nav button'))btn.onclick=()=>location.hash=btn.dataset.page
+ const next=lessons[(i+1)%lessons.length]
+ $('article').innerHTML='<div><h2>'+t.title+'</h2><div class="box"><small>AUFGABE 1 · '+labels[i]+' · '+t.steps.length+' SCHRITTE</small><p>'+t.question+'</p></div><div class="intro"><small>DIE IDEE</small>'+t.idea+'</div>'+(t.plot?lab(t.plot):'')+
+ '<div class="row"><h3>Lösungsweg</h3><button id="all">Alle aufklappen</button></div><label><input id="toggle" type="checkbox" '+(expanded?'checked':'')+'>Formeln und Rechenwege einblenden</label>'+
+ t.steps.map(([title,goal,why,work,result],j)=>'<details class="step" '+(j?'':'open')+'><summary><b>'+(j+1)+'</b>'+title+'</summary><div><p class="goal"><strong>Ziel</strong> · '+goal+'</p><p>'+why+'</p><details class="calc" '+(expanded?'open':'')+'><summary>Rechenweg im Detail</summary><p>'+work.replaceAll('<figure>','</p><figure>').replaceAll('</figure>','</figure><p>')+'</p></details><p class="result"><strong>Was wir jetzt wissen</strong><br>'+result+'</p>'+(j<t.steps.length-1?'<button class="advance">Nächster Schritt →</button>':'')+'</div></details>').join('')+
+ '<button class="next">'+(i===4?'Zurück zu a':'Weiter zu '+labels[i+1])+' · '+next.label+'</button></div><aside><h3>Begriffe &amp; Symbole</h3>'+entries(t.words)+'<footer>Machine Learning · Blatt 9<br>Universität Salzburg · Florian Graf</footer></aside>'
+ if(t.plot)initPlot(t.plot)
+ addTerms()
+ const steps=Array.from(document.querySelectorAll('.step')),full=()=>steps.every(d=>d.open)
+ function sync(){
+ $('#all').textContent=full()?'Alle zuklappen':'Alle aufklappen'
+ const calcs=steps.filter(d=>d.open).map(d=>d.querySelector('.calc'))
+ $('#toggle').indeterminate=calcs.some(d=>d.open)&&calcs.some(d=>!d.open)
+ $('#toggle').checked=calcs.length?calcs.every(d=>d.open):expanded
+ }
+ $('#all').onclick=()=>{const open=!full();steps.forEach(d=>d.open=open)}
+ $('#toggle').onchange=e=>{expanded=e.target.checked;document.querySelectorAll('.calc').forEach(d=>d.open=expanded)}
+ document.querySelectorAll('.step,.calc').forEach(d=>d.ontoggle=sync)
+ document.querySelectorAll('.advance').forEach((btn,j)=>btn.onclick=()=>{steps[j+1].open=true;steps[j+1].scrollIntoView()})
+ $('.next').onclick=()=>location.hash=next.id
+ window.scrollTo(0,0)
+}
+$('#count').textContent=lessons.reduce((n,t)=>n+t.steps.length,0)
+window.addEventListener('hashchange',render)
+render()
+</script>
+</html>
